@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#13070d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>牛之恋 · 校园心动物语</title>
+    <script>
+      // 首次访问时，在解析 HTML 的阶段就预取开场的实拍照片：
+      // 这样远端网络下不必等 1.5MB 的主脚本下载完才开始取图，也不会让音频/标题大图抢先占带宽。
+      (function () {
+        try {
+          if (sessionStorage.getItem('moo-vn:intro-seen:v1') === '1') return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var ua = navigator.userAgent || '';
+          var mobile = /Android|iPhone|iPod|iPad|Mobile|HarmonyOS|OpenHarmony/i.test(ua);
+          var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+          var noHover = window.matchMedia && window.matchMedia('(hover: none)').matches;
+          var touch = (navigator.maxTouchPoints || 0) > 0;
+          if (coarse && noHover && touch) mobile = true;
+          var mode = 'auto';
+          try {
+            var saved = JSON.parse(localStorage.getItem('moo-vn:profile') || '{}');
+            if (saved && saved.settings && saved.settings.displayMode) mode = saved.settings.displayMode;
+          } catch (e) {}
+          var portrait = mode === 'portrait' || (mode !== 'landscape' && mobile);
+          var files = [
+            portrait ? 'hero_portrait.webp' : 'hero_poster.webp',
+            portrait ? 'vsign_portrait.webp' : 'vsign_poster.webp',
+            'mirror_reality.webp',
+            'neon_selfie.webp',
+            'glitch_bg.webp',
+          ];
+          for (var i = 0; i < files.length; i++) {
+            var link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'image';
+            link.type = 'image/webp';
+            link.href = '/assets/intro/images/' + files[i];
+            document.head.appendChild(link);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

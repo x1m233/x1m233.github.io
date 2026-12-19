@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 Q · 编辑部红黑白 · 只改按钮｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="title-base.css">
+<style>
+  /* ============================================================
+     方案 Q · 编辑部红黑白
+     保持原有左右构图与标题，只把控件做成杂志排版 / 印刷物：
+     - 方角、油墨黑、纸白、硬投影
+     - 主按钮纸白底 + 黑色字 + 红色硬边影；次按钮反白
+     - 气泡、黑料卡、进度卡统一成纸片与印台质感
+     ============================================================ */
+
+  .demo-q .e-top {
+    letter-spacing: .12em;
+    font-weight: 800;
+    color: #d9b8b4;
+  }
+  .demo-q .e-tag {
+    letter-spacing: .06em;
+    font-weight: 700;
+    color: #f0d7c8;
+  }
+  .demo-q .e-tag b { display: none; }
+
+  /* 眉标：盖章式纸标 */
+  .demo-q .e-eyebrow {
+    padding: 5px 11px;
+    border: 0;
+    border-radius: 0;
+    background: #fff1e5;
+    color: #260a13;
+    font-weight: 800;
+    letter-spacing: .08em;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 3px 3px 0 #e4577a;
+  }
+  .demo-q .e-eyebrow i {
+    width: 6px;
+    height: 6px;
+    border-radius: 0;
+    background: #e4577a;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* 主按钮：纸白方角 + 油墨字 + 红色硬影 */
+  .demo-q .e-btn-start {
+    height: clamp(56px, 7.6cqh, 68px);
+    border-radius: 2px;
+    padding: 0 22px 0 24px;
+    background: #fff1e5;
+    color: #240911;
+    font-size: clamp(17px, 1.42cqw, 20px);
+    font-weight: 800;
+    letter-spacing: .08em;
+    box-shadow: 6px 6px 0 #e4577a;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .demo-q .e-btn-start::after { display: none; }
+  .demo-q .e-btn-start small {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #b22845;
+    opacity: 1;
+  }
+  .demo-q .e-btn-start::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: #e4577a;
+  }
+  .demo-q .e-btn-start:hover {
+    transform: translate(-2px, -2px);
+    filter: none;
+    background: #fff8ef;
+    box-shadow: 8px 8px 0 #e4577a;
+  }
+  .demo-q .e-btn-start:active {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 #e4577a;
+  }
+
+  /* 次按钮：细方框，悬停反白 */
+  .demo-q .e-btn-continue {
+    height: clamp(44px, 5.8cqh, 52px);
+    margin-top: 11px;
+    border-radius: 2px;
+    padding: 0 22px 0 24px;
+    background: transparent;
+    border: 1.5px solid rgba(255, 241, 229, .5);
+    color: #fff1e5;
+    font-size: clamp(13.5px, 1.1cqw, 15.5px);
+    font-weight: 700;
+    letter-spacing: .06em;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .demo-q .e-btn-continue:hover:not(:disabled) {
+    background: #fff1e5;
+    color: #240911;
+    border-color: #fff1e5;
+    transform: none;
+  }
+  .demo-q .e-btn-continue:disabled {
+    opacity: .62;
+    border-style: dashed;
+  }
+  .demo-q .e-btn-continue small {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: inherit;
+    opacity: .62;
+  }
+
+  /* 小链接：目录式条目 */
+  .demo-q .e-mini-links {
+    margin: 15px 0 0 0;
+    padding-top: 10px;
+    gap: 13px;
+    width: min(100%, 300px);
+    border-top: 1px solid rgba(255, 241, 229, .22);
+    font-size: 12.5px;
+    letter-spacing: .02em;
+    color: #f0d7c8;
+  }
+  .demo-q .e-mini-links button {
+    padding: 0 0 2px;
+    border-bottom: 1.5px solid transparent;
+    letter-spacing: .04em;
+    font-weight: 700;
+  }
+  .demo-q .e-mini-links button:hover {
+    color: #ffb1c0;
+    border-bottom-color: #ffb1c0;
+  }
+  .demo-q .e-mini-links i { opacity: .35; }
+  .demo-q .e-progress {
+    margin: 9px 0 0 0;
+    font-size: 11.5px;
+    letter-spacing: .03em;
+    color: #b9999e;
+  }
+  .demo-q .e-progress b { color: #ffb1c0; font-weight: 800; }
+
+  /* 气泡：纸片 / 墨块 */
+  .demo-q .e-bubble {
+    border-radius: 2px;
+    background: #fff1e5;
+    border: 1.5px solid #230811;
+    color: #230811;
+    font-weight: 800;
+    letter-spacing: .02em;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 3px 3px 0 #e4577a;
+  }
+  .demo-q .e-bubble::before { display: none; }
+  .demo-q .e-bubble.alt { border-radius: 2px; }
+  .demo-q .e-bubble.b1 {
+    background: #230811;
+    border-color: #230811;
+    color: #fff1e5;
+    box-shadow: 3px 3px 0 #e4577a;
+  }
+
+  /* 黑料卡：纸白档案卡 */
+  .demo-q .e-dossier {
+    border-radius: 2px;
+    background: #fff1e5;
+    border: 1.5px solid #230811;
+    color: #2b1017;
+    box-shadow: 5px 5px 0 rgba(16, 5, 9, .55);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: rotate(-2deg);
+  }
+  .demo-q .e-d-head {
+    color: #8f1e37;
+    border-bottom: 1.5px solid rgba(35, 8, 17, .22);
+  }
+  .demo-q .e-d-head .e-seal {
+    border-radius: 2px;
+    background: #e4577a;
+    color: #fff6ec;
+    box-shadow: none;
+    font-weight: 700;
+  }
+  .demo-q .e-d-head b { color: #b22845; }
+  .demo-q .e-d-row { color: #4a2730; }
+  .demo-q .e-d-row::before { color: #d13d5d; }
+  .demo-q .e-d-foot { color: #a52a44; }
+
+  /* 进度卡：油墨小卡 + 实色条 */
+  .demo-q .e-progress-card {
+    border-radius: 2px;
+    background: #1a0810;
+    border: 1px solid rgba(255, 241, 229, .26);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, .42);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: rotate(1.4deg);
+  }
+  .demo-q .e-bar { height: 5px; border-radius: 0; background: rgba(255, 241, 229, .16); }
+  .demo-q .e-bar i { border-radius: 0; background: #ff6f8f; box-shadow: none; }
+
+  /* 少一点发光字与悬浮光点 */
+  .demo-q .e-heart,
+  .demo-q .e-corner-star { text-shadow: none; }
+  .demo-q .e-title-main .e-title-dot { text-shadow: none; }
+  .demo-q .e-tagline { text-shadow: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-q .e-btn-start,
+    .demo-q .e-btn-continue { transition: none; }
+  }
+</style>
+</head>
+<body class="demo-q">
+  <div class="app-backdrop">
+    <div class="device layout-landscape">
+      <div class="screen title-screen e-title">
+        <div class="e-bg" aria-hidden="true">
+          <div class="e-glow"></div>
+          <div class="e-big-heart">♥</div>
+          <span class="e-petal p1"></span><span class="e-petal p2"></span><span class="e-petal p3"></span><span class="e-petal p4"></span>
+        </div>
+
+        <header class="e-top">
+          <div class="e-brand">MOO · CAMPUS STORY</div>
+          <div class="e-tag">乙女游戏 · 校园心动篇 <b>／ CASE 0520</b></div>
+        </header>
+
+        <section class="e-copy">
+          <div class="e-eyebrow"><i></i>乙女游戏 · 校园心动篇章</div>
+          <h1 class="e-title-main" aria-label="牛之恋">
+            <span class="e-t-niu">牛</span><span class="e-t-zhi">之</span><span class="e-t-lian">恋</span>
+            <span class="e-title-dot">✦</span>
+          </h1>
+          <div class="e-subrow"><span class="e-rule"></span><span class="e-subtitle">校园心动物语</span><span class="e-rule"></span></div>
+          <p class="e-tagline">——他说是心动，你说是不熟。</p>
+          <p class="e-lede">你只是顺手帮他捡了个球，他连孩子名字都快想好了。<br><b>欢迎来到他的个人脑补剧场。</b></p>
+
+          <nav class="e-menu" aria-label="主菜单">
+            <button class="e-btn-start" type="button" data-demo-action="演示稿 Q：进入「开始新故事」"><span>开始新故事</span><small>从头开始</small></button>
+            <button class="e-btn-continue" type="button" data-demo-action="演示稿 Q：暂无存档"><span>继续游戏</span><small>暂无存档</small></button>
+            <div class="e-mini-links">
+              <button type="button" data-demo-action="演示稿 Q：读档">读档</button><i>·</i>
+              <button type="button" data-demo-action="演示稿 Q：结局图鉴">结局图鉴</button><i>·</i>
+              <button type="button" data-demo-action="演示稿 Q：设置">设置</button>
+            </div>
+            <div class="e-progress">已解锁结局 <b>0</b> / 10</div>
+          </nav>
+        </section>
+
+        <section class="e-visual" aria-hidden="true">
+          <div class="e-rose-glow"></div>
+          <div class="e-halo"></div>
+          <span class="e-heart h1">♥</span><span class="e-heart h2">♥</span><span class="e-heart h3">♥</span><span class="e-heart h4">♥</span><span class="e-heart h5">♥</span>
+
+          <div class="e-dossier">
+            <div class="e-d-head"><span class="e-seal">证</span>黑料相册<b>05 / 05</b></div>
+            <div class="e-d-row">兄弟群吹牛截图</div>
+            <div class="e-d-row">多线聊骚 · “在吗睡了吗”</div>
+            <div class="e-d-row">小号意淫日记 · 轩少不emo</div>
+            <div class="e-d-row">破防嘴臭 · “给脸不要脸”</div>
+            <div class="e-d-foot">全部到齐，可以照镜子了。</div>
+          </div>
+
+          <div class="e-frame-wrap">
+            <div class="e-ribbon">自封男主角<b>·</b>牛皓轩</div>
+            <div class="e-frame">
+              <div class="e-frame-inner">
+                <img src="/assets/images/title/e_hero.webp" alt="" draggable="false">
+                <span class="e-corner-star cs1">✦</span><span class="e-corner-star cs2">♡</span><span class="e-corner-star cs3">✧</span>
+                <div class="e-frame-caption">
+                  <div class="e-quote">“她说让我继续追。”</div>
+                  <span class="e-by">—— 牛皓轩 · 自我攻略第 37 天</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="e-mini-polaroid">
+            <img src="/assets/images/title/e_polaroid.webp" alt="" draggable="false"><span>第 1 天</span>
+          </div>
+
+          <div class="e-progress-card">
+            <div class="e-pt"><span>他的恋爱进度</span><b>99%</b></div>
+            <div class="e-bar"><i></i></div>
+            <div class="e-p2"><span>她的实际态度</span><b>不熟</b></div>
+          </div>
+
+          <div class="e-bubble b1">？</div>
+          <div class="e-bubble b2 alt">没绷住</div>
+          <div class="e-bubble b3">谁问你了</div>
+          <div class="e-bubble b4">牛主任又开始了</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <nav class="demo-nav" aria-label="方案切换">
+    <a class="home" href="index.html">← 全部方案</a><span class="sep">|</span>
+    <a href="p.html">P 票根</a><a href="q.html" class="active">Q 编辑部</a><a href="r.html">R 游戏菜单</a>
+  </nav>
+  <script src="demo.js"></script>
+  <script src="title-page.js"></script>
+</body>
+</html>

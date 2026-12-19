@@ -1,0 +1,774 @@
+{
+  "meta": {
+    "title": "牛之恋",
+    "subtitle": "校园心动物语",
+    "version": "1.0.0"
+  },
+  "titleImage": "/assets/images/title.svg",
+  "titleImageLandscape": "/assets/images/title_wide.svg",
+  "startLabel": "start",
+  "player": {
+    "defaultName": "同学"
+  },
+  "lead": "niu",
+  "characters": {
+    "niu": {
+      "name": "牛皓轩",
+      "color": "#3b5bdb",
+      "defaultExpr": "default",
+      "expressions": {
+        "default": "/assets/images/chars/niu/default.webp",
+        "smile": "/assets/images/chars/niu/smile.webp",
+        "serious": "/assets/images/chars/niu/serious.webp",
+        "soft": "/assets/images/chars/niu/soft.webp",
+        "intense": "/assets/images/chars/niu/intense.webp",
+        "annoyed": "/assets/images/chars/niu/annoyed.webp",
+        "shock": "/assets/images/chars/niu/shock.webp",
+        "cry": "/assets/images/chars/niu/cry.webp",
+        "smirk": "/assets/images/chars/niu/smirk.webp",
+        "rage": "/assets/images/chars/niu/rage.webp",
+        "wronged": "/assets/images/chars/niu/wronged.webp",
+        "awkward": "/assets/images/chars/niu/awkward.webp",
+        "cold": "/assets/images/chars/niu/cold.webp",
+        "confused": "/assets/images/chars/niu/confused.webp",
+        "defeated": "/assets/images/chars/niu/defeated.webp",
+        "angry": "/assets/images/chars/niu/angry.webp"
+      }
+    },
+    "you": {
+      "name": "你",
+      "color": "#e8597a",
+      "defaultExpr": "default",
+      "expressions": {}
+    },
+    "xiaoyang": {
+      "name": "小杨",
+      "color": "#e8576d",
+      "defaultExpr": "default",
+      "expressions": {}
+    },
+    "akai": {
+      "name": "阿凯",
+      "color": "#8a6a44",
+      "defaultExpr": "default",
+      "expressions": {}
+    }
+  },
+  "backgrounds": {
+    "campus_gate": {
+      "name": "校门口",
+      "src": "/assets/images/bg/campus_gate.webp",
+      "landscapeSrc": "/assets/images/bg/campus_gate_wide.webp"
+    },
+    "classroom_day": {
+      "name": "教室",
+      "src": "/assets/images/bg/classroom_day.webp",
+      "landscapeSrc": "/assets/images/bg/classroom_day_wide.webp"
+    },
+    "corridor_sunset": {
+      "name": "夕阳走廊",
+      "src": "/assets/images/bg/corridor_sunset.webp",
+      "landscapeSrc": "/assets/images/bg/corridor_sunset_wide.webp"
+    },
+    "rooftop_night": {
+      "name": "夜晚天台",
+      "src": "/assets/images/bg/rooftop_night.webp",
+      "landscapeSrc": "/assets/images/bg/rooftop_night_wide.webp"
+    },
+    "plaza_day": {
+      "name": "教学楼前小广场",
+      "src": "/assets/images/bg/plaza_day.webp",
+      "landscapeSrc": "/assets/images/bg/plaza_day_wide.webp"
+    },
+    "plaza_sunset": {
+      "name": "黄昏小广场",
+      "src": "/assets/images/bg/plaza_sunset.webp",
+      "landscapeSrc": "/assets/images/bg/plaza_sunset_wide.webp"
+    },
+    "basketball_court": {
+      "name": "室内篮球场",
+      "src": "/assets/images/bg/basketball_court.webp",
+      "landscapeSrc": "/assets/images/bg/basketball_court_wide.webp"
+    },
+    "bedroom_night": {
+      "name": "夜晚卧室",
+      "src": "/assets/images/bg/bedroom_night.webp",
+      "landscapeSrc": "/assets/images/bg/bedroom_night_wide.webp"
+    },
+    "milk_tea_shop": {
+      "name": "商场奶茶店",
+      "src": "/assets/images/bg/milk_tea_shop.webp",
+      "landscapeSrc": "/assets/images/bg/milk_tea_shop_wide.webp"
+    },
+    "playground_dusk": {
+      "name": "傍晚操场",
+      "src": "/assets/images/bg/playground_dusk.webp",
+      "landscapeSrc": "/assets/images/bg/playground_dusk_wide.webp"
+    },
+    "stairwell_dusk": {
+      "name": "教学楼楼梯间",
+      "src": "/assets/images/bg/stairwell_dusk.webp",
+      "landscapeSrc": "/assets/images/bg/stairwell_dusk_wide.webp"
+    },
+    "hotpot_restaurant": {
+      "name": "火锅店",
+      "src": "/assets/images/bg/hotpot_restaurant.webp",
+      "landscapeSrc": "/assets/images/bg/hotpot_restaurant_wide.webp"
+    },
+    "school_store": {
+      "name": "小卖部门口",
+      "src": "/assets/images/bg/school_store.webp",
+      "landscapeSrc": "/assets/images/bg/school_store_wide.webp"
+    },
+    "corridor_winter": {
+      "name": "冬季走廊",
+      "src": "/assets/images/bg/corridor_winter.webp",
+      "landscapeSrc": "/assets/images/bg/corridor_winter_wide.webp"
+    },
+    "living_room_afternoon": {
+      "name": "周末客厅",
+      "src": "/assets/images/bg/living_room_afternoon.webp",
+      "landscapeSrc": "/assets/images/bg/living_room_afternoon_wide.webp"
+    },
+    "library_afternoon": {
+      "name": "图书馆",
+      "src": "/assets/images/bg/library_afternoon.webp",
+      "landscapeSrc": "/assets/images/bg/library_afternoon_wide.webp"
+    }
+  },
+  "bgm": {
+    "title": {
+      "name": "朱迪xV金字塔之歌 赛博朋克2077",
+      "src": "/assets/audio/bgm/pyramid_song.mp3",
+      "artist": "Viii_E"
+    },
+    "campus_day": {
+      "name": "朱迪xV金字塔之歌 赛博朋克2077",
+      "src": "/assets/audio/bgm/pyramid_song.mp3",
+      "artist": "Viii_E"
+    },
+    "tension": {
+      "name": "朱迪xV金字塔之歌 赛博朋克2077",
+      "src": "/assets/audio/bgm/pyramid_song.mp3",
+      "artist": "Viii_E"
+    },
+    "ending": {
+      "name": "朱迪xV金字塔之歌 赛博朋克2077",
+      "src": "/assets/audio/bgm/pyramid_song.mp3",
+      "artist": "Viii_E"
+    }
+  },
+  "sfx": {
+    "click": {
+      "src": "/assets/audio/sfx/click.wav"
+    },
+    "chime": {
+      "src": "/assets/audio/sfx/chime.wav"
+    },
+    "moo": {
+      "src": "/assets/audio/sfx/moo.wav"
+    }
+  },
+  "cgs": {},
+  "vars": {
+    "delusion": {
+      "label": "妄想值",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "visible": true
+    },
+    "breakdown": {
+      "label": "破防值",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "visible": true
+    },
+    "clarity": {
+      "label": "清醒值",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "visible": true
+    },
+    "fish": {
+      "label": "养鱼值",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "visible": true
+    },
+    "soft": {
+      "label": "心软值",
+      "initial": 0,
+      "min": 0,
+      "max": 100,
+      "visible": true
+    },
+    "buddy": {
+      "label": "哥们值",
+      "initial": 0,
+      "min": 0,
+      "max": 20,
+      "visible": false
+    },
+    "melon": {
+      "label": "吃瓜值",
+      "initial": 0,
+      "min": 0,
+      "max": 30,
+      "visible": false
+    },
+    "evidence_count": {
+      "label": "黑料",
+      "initial": 0,
+      "min": 0,
+      "max": 5,
+      "visible": true
+    },
+    "ev1": {
+      "initial": false
+    },
+    "ev2": {
+      "initial": false
+    },
+    "ev3": {
+      "initial": false
+    },
+    "ev4": {
+      "initial": false
+    },
+    "ev5": {
+      "initial": false
+    }
+  },
+  "phases": {
+    "stat": "delusion",
+    "list": [
+      {
+        "id": "smug",
+        "name": "刚上头",
+        "min": 0,
+        "expr": "default"
+      },
+      {
+        "id": "conceited",
+        "name": "自认为有戏",
+        "min": 15,
+        "expr": "smile"
+      },
+      {
+        "id": "obsessed",
+        "name": "自我攻略",
+        "min": 35,
+        "expr": "soft"
+      },
+      {
+        "id": "cringe",
+        "name": "魔怔",
+        "min": 55,
+        "expr": "intense"
+      },
+      {
+        "id": "fragile",
+        "name": "破防边缘",
+        "min": 75,
+        "expr": "annoyed"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "flag": "ev1",
+      "title": "① 兄弟群吹牛截图",
+      "desc": "“她连我妈的鞋都愿意帮我挑。有戏。”“她对我死心塌地。”"
+    },
+    {
+      "flag": "ev2",
+      "title": "② 多线聊骚",
+      "desc": "给十几个人群发同一套“在吗、睡了吗、你觉得我这个人怎么样”，连标点都不改。"
+    },
+    {
+      "flag": "ev3",
+      "title": "③ 小号意淫日记",
+      "desc": "「轩少不emo」：Day 37，她看了我三秒；她拒绝我是在考验我；半个儿媳妇。"
+    },
+    {
+      "flag": "ev4",
+      "title": "④ 破防嘴臭记录",
+      "desc": "被小杨拒绝后：“你这种女的我见多了，给脸不要脸。”"
+    },
+    {
+      "flag": "ev5",
+      "title": "⑤ 自封男友 / 官宣草稿",
+      "desc": "《5·20 官宣作战计划》：17:35 她感动落泪 → 拥抱 → 发抖音：成功了。"
+    }
+  ],
+  "phonePosts": {
+    "p_prologue": {
+      "app": "douyin",
+      "account": "历历在目",
+      "handle": "刚刚 · 致远中学",
+      "time": "23:12",
+      "text": "不要开学😭#太原市致远实验中学 #高中生",
+      "image": "/assets/images/phone/douyin/prologue_selfie.webp",
+      "imageCaption": "对镜自拍 · 开学前夜",
+      "likes": 4,
+      "comments": [
+        { "name": "匿名同学A", "text": "？" },
+        { "name": "匿名同学B", "text": "不要开学？作业写完了吗" },
+        { "name": "匿名同学C", "text": "兄弟，洗洗睡吧" }
+      ],
+      "hint": "你第一次刷到他的动态。要怎么做？",
+      "actions": [
+        {
+          "label": "划走。一个球而已，别给自己加戏。",
+          "resultText": "你关掉手机，翻了个身。他的剧本里，你已经在和他看婚房了；现实里，你只想快点睡着。",
+          "effects": [{ "var": "clarity", "mode": "+=", "value": 1 }]
+        },
+        {
+          "label": "点个赞，纯粹想看他能演到什么时候。",
+          "resultText": "你的赞像一滴油落进他的妄想锅里。他的脑内瞬间响起《今天你要嫁给我》。",
+          "effects": [
+            { "var": "fish", "mode": "+=", "value": 1 },
+            { "var": "delusion", "mode": "+=", "value": 2 }
+          ]
+        },
+        {
+          "label": "评论：“有没有可能她只是不想让球滚进下水道？”",
+          "resultText": "三分钟后，你的评论被一群“哈哈哈”淹没。他回复你一个大大的“？”——然后把评论删了，又发私密动态：“有黑粉，说明我火了。”",
+          "effects": [
+            { "var": "breakdown", "mode": "+=", "value": 5 },
+            { "var": "clarity", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "截图存档。以后可能用得上。",
+          "resultText": "你也不知道自己为什么要存。大概是某种小动物预感到冬天要来了。",
+          "effects": [
+            { "var": "clarity", "mode": "+=", "value": 1 },
+            { "var": "melon", "mode": "+=", "value": 1 }
+          ]
+        }
+      ]
+    },
+    "p_shoe_chat": {
+      "app": "chat",
+      "chatTitle": "牛皓轩",
+      "time": "22:47",
+      "hint": "帮不帮他挑鞋？",
+      "messages": [
+        { "from": "him", "text": "在吗？" },
+        { "from": "him", "text": "帮我个忙" },
+        { "from": "him", "video": "/assets/video/shoe.mp4", "videoLabel": "视频 · 11″ · 鞋店随手拍" },
+        { "from": "him", "text": "我想给我妈买双鞋。\n你帮我挑一双呗。" },
+        { "from": "him", "text": "我眼光不行，你们女生懂这个。" },
+        { "from": "him", "text": "哪双好看？给个意见，改天请你喝奶茶。" }
+      ],
+      "actions": [
+        {
+          "label": "认真帮他挑：“第二排中间那双米白色的，底厚一点，阿姨走路应该舒服。”",
+          "resultText": "他秒回：“有眼光！我也觉得！就是这双！”紧接着发来一张截图——视频里的米白色运动鞋，被红圈重重圈了出来。“我早就看中这双了，就想听听你怎么说。”\n过了一会儿又补一句：“我妈也说你眼光好。”——注：他妈此刻在客厅看电视，并不知道有你这个人。\n【脑内滤镜】她连我妈的鞋都这么上心。这还不算喜欢我？这已经是半个儿媳妇了。",
+          "resultImage": "/assets/images/phone/wechat/shoe_answer.webp",
+          "effects": [{ "var": "delusion", "mode": "+=", "value": 10 }]
+        },
+        {
+          "label": "敷衍：“都行，阿姨穿哪双都好看。”",
+          "resultText": "他回：“这么敷衍？……行吧，听你的。”\n【脑内滤镜】她在跟我客气。她害羞了。",
+          "effects": [{ "var": "delusion", "mode": "+=", "value": 5 }]
+        },
+        {
+          "label": "吐槽：“你妈穿哪双，问我干嘛？你平时不陪你妈逛街？”",
+          "resultText": "他回：“……你这人说话挺冲啊。”下一秒：“不过我大人有大量。”\n【脑内滤镜】她怼我。她愿意花时间怼我。她心里有我。",
+          "effects": [
+            { "var": "breakdown", "mode": "+=", "value": 5 },
+            { "var": "delusion", "mode": "+=", "value": 3 }
+          ]
+        },
+        {
+          "label": "先不回，截图发给小杨",
+          "resultText": "小杨秒回：“借妈搭讪第一步。下一步是不是‘我妈说想见你’？孝心外包，算盘响亮。”\n五分钟后牛皓轩连发三条：“？”“人呢”“算了，我自己选。”\n【脑内滤镜】她一定在认真比对。她好认真。",
+          "effects": [
+            { "var": "melon", "mode": "+=", "value": 1 },
+            { "var": "fish", "mode": "+=", "value": 1 },
+            { "var": "delusion", "mode": "+=", "value": 3 }
+          ]
+        }
+      ]
+    },
+    "p_ch1_brag": {
+      "app": "chat",
+      "chatTitle": "牛哥脱单作战群（截图）",
+      "time": "22:58",
+      "hint": "这份截图，要不要留个底？",
+      "messages": [
+        { "from": "him", "text": "兄弟们，她连我妈的鞋都愿意帮我挑。有戏。" },
+        { "from": "system", "text": "[兄弟A]：牛哥牛逼" },
+        { "from": "system", "text": "[兄弟B]：她长啥样？发来看看" },
+        { "from": "him", "text": "看什么看，我女朋友能随便给你看？" },
+        { "from": "system", "text": "[兄弟A]：这就叫上了？" },
+        { "from": "him", "text": "迟早的事。她对我死心塌地。" }
+      ],
+      "actions": [
+        {
+          "label": "截图存进黑料夹",
+          "resultText": "【黑料①·兄弟群吹牛截图】已存入黑料相册。\n小杨：“将来他要是敢在外面吹‘她追我’，这就是证据。”",
+          "effects": [
+            { "var": "ev1", "mode": "=", "value": true },
+            { "var": "evidence_count", "mode": "+=", "value": 1 },
+            { "var": "clarity", "mode": "+=", "value": 1 },
+            { "var": "melon", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "算了，不关我事",
+          "resultText": "你划掉了截图。他的兄弟群还在继续刷屏：“牛哥什么时候请喜糖？”",
+          "effects": [{ "var": "clarity", "mode": "+=", "value": 1 }]
+        }
+      ]
+    },
+    "p_ch2_post": {
+      "app": "douyin",
+      "account": "历历在目",
+      "handle": "国庆最后一天",
+      "time": "23:40",
+      "text": "美好的一天#青春氛围感拉满 #太原市致远实验中学 #高中生",
+      "image": "/assets/images/phone/douyin/ch2_selfie.webp",
+      "imageCaption": "对镜自拍 · 新外套",
+      "likes": 6,
+      "comments": [
+        { "name": "匿名同学A", "text": "美好的一天？作业写完了吗" },
+        { "name": "匿名同学B", "text": "牛主任又要开始了" },
+        { "name": "匿名同学C", "text": "女主认识你吗" }
+      ],
+      "hint": "国庆最后一天，他又开始了。",
+      "actions": [
+        {
+          "label": "点个赞，看他还能怎么演",
+          "resultText": "你的赞让他原地复活。三分钟后他发来一条私信：“你也觉得我说得对，对吧？”",
+          "effects": [
+            { "var": "fish", "mode": "+=", "value": 1 },
+            { "var": "delusion", "mode": "+=", "value": 4 }
+          ]
+        },
+        {
+          "label": "划走，眼不见为净",
+          "resultText": "你划走了。可惜推荐页记住了你的停留，接下来三天全是他的脸。",
+          "effects": [{ "var": "clarity", "mode": "+=", "value": 1 }]
+        },
+        {
+          "label": "评论：“美好的一天？作业写完了吗？”",
+          "resultText": "他回你一个“[黑脸]”，两分钟后评论区只剩他的小号在下面刷：“懂我的人自然懂。”",
+          "effects": [
+            { "var": "breakdown", "mode": "+=", "value": 4 },
+            { "var": "clarity", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "截图发给小杨：牛主任又开始吟唱了",
+          "resultText": "小杨秒回一串“哈哈哈哈哈”，并给截图起了个名字：《牛皓轩·国庆复出宣言》。",
+          "effects": [{ "var": "melon", "mode": "+=", "value": 1 }]
+        }
+      ]
+    },
+    "p_ch2_multi": {
+      "app": "chat",
+      "chatTitle": "反牛牛情报站（2人）",
+      "time": "午休",
+      "hint": "他的深情是批发的。怎么办？",
+      "messages": [
+        { "from": "system", "text": "小杨：你看这个——有人把收到的消息匿名投稿到年级墙了。" },
+        { "from": "system", "text": "【投稿①】\n牛皓轩：在吗\n牛皓轩：睡了吗\n牛皓轩：你觉得我这个人怎么样\n对方：你谁啊？\n牛皓轩：慢慢就熟了。我挺会照顾人的。" },
+        { "from": "system", "text": "【投稿②】\n牛皓轩：我妈说想请你吃饭。\n对方：我认识你妈吗？\n牛皓轩：吃顿饭就认识了。" },
+        { "from": "system", "text": "【投稿③】\n牛皓轩：在吗\n牛皓轩：睡了吗\n牛皓轩：你觉得我这个人怎么样\n对方：？\n对方：别发了\n牛皓轩：欲擒故纵是吧。" }
+      ],
+      "actions": [
+        {
+          "label": "截图存证",
+          "resultText": "【黑料②·多线聊骚】已存入黑料相册。\n小杨：“流水线深情，批量生产。建议给他个厂牌，就叫牛牛牌复读机。”",
+          "effects": [
+            { "var": "ev2", "mode": "=", "value": true },
+            { "var": "evidence_count", "mode": "+=", "value": 1 },
+            { "var": "clarity", "mode": "+=", "value": 1 },
+            { "var": "melon", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "发消息调侃他：“听说你挺会照顾人的？”",
+          "resultText": "他秒回：“谁跟你说的？我平时挺低调的啊。”紧接着又发：“不过你要是想了解，我可以单独照顾你。”\n——他大概觉得全天下的人都在暗恋他。",
+          "effects": [
+            { "var": "fish", "mode": "+=", "value": 1 },
+            { "var": "delusion", "mode": "+=", "value": 5 }
+          ]
+        },
+        {
+          "label": "匿名发到年级墙",
+          "resultText": "不到半小时，评论区全是“牛主任时间管理大师”。他发了一条动态：“总有人见不得我好。”配图：对镜自拍。",
+          "effects": [
+            { "var": "breakdown", "mode": "+=", "value": 10 },
+            { "var": "fish", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "只回一个“？”",
+          "resultText": "你连调侃都懒得调侃。问号是你对他最后的温柔。",
+          "effects": [{ "var": "clarity", "mode": "+=", "value": 1 }]
+        }
+      ]
+    },
+    "p_ch3_post": {
+      "app": "douyin",
+      "account": "历历在目",
+      "handle": "深夜",
+      "time": "23:17",
+      "text": "依旧怀旧😭😭😭#回不去的旧时光 #高中生 #太原市致远实验中学",
+      "image": "/assets/images/phone/douyin/ch3_selfie.webp",
+      "imageCaption": "户外自拍 · 傍晚怀旧",
+      "likes": 10,
+      "comments": [
+        { "name": "匿名同学A", "text": "谁啊？" },
+        { "name": "匿名同学B", "text": "牛主任又开始了" },
+        { "name": "匿名同学C", "text": "人家认识你吗" },
+        { "name": "历历在目", "text": "你们不懂，这叫默默守护。" }
+      ],
+      "hint": "他又在深夜伤春悲秋了。",
+      "actions": [
+        {
+          "label": "点赞，看他明天还能写出什么",
+          "resultText": "你的赞让他原地打鸡血：“她点赞了！她在暗示我！”",
+          "effects": [
+            { "var": "fish", "mode": "+=", "value": 1 },
+            { "var": "delusion", "mode": "+=", "value": 4 }
+          ]
+        },
+        {
+          "label": "划走",
+          "resultText": "你划走了。两秒后，小杨把这条动态截图发给了你。",
+          "effects": [{ "var": "clarity", "mode": "+=", "value": 1 }]
+        },
+        {
+          "label": "评论：“她认识你吗？”",
+          "resultText": "你的评论被顶到了最上面。两分钟后，动态还在，评论没了。",
+          "effects": [
+            { "var": "breakdown", "mode": "+=", "value": 4 },
+            { "var": "clarity", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "截图发给小杨当乐子",
+          "resultText": "小杨：“依旧怀旧？我看是依旧自恋。”",
+          "effects": [{ "var": "melon", "mode": "+=", "value": 1 }]
+        }
+      ]
+    },
+    "p_ch3_curse": {
+      "app": "chat",
+      "chatTitle": "小杨 × 牛皓轩（转发截图）",
+      "time": "放学后",
+      "hint": "这已经不是“好笑”的程度了。",
+      "messages": [
+        { "from": "system", "text": "小杨：我不喜欢你，别再给我发消息了。" },
+        { "from": "system", "text": "牛皓轩：行，你清高。" },
+        { "from": "system", "text": "牛皓轩：你这种女的我见多了，给脸不要脸。" },
+        { "from": "system", "text": "牛皓轩：我主动找你聊天是看得起你。" },
+        { "from": "system", "text": "牛皓轩：装什么？" },
+        { "from": "system", "text": "牛皓轩：滚吧。" },
+        { "from": "system", "text": "牛皓轩：别以为你有多好看。" }
+      ],
+      "actions": [
+        {
+          "label": "把截图存进黑料夹",
+          "resultText": "【黑料④·破防嘴臭记录】已存入黑料相册。\n小杨：“这些已经不是‘好笑’的程度了。跟他打交道的人，最好都留个心眼。”",
+          "effects": [
+            { "var": "ev4", "mode": "=", "value": true },
+            { "var": "evidence_count", "mode": "+=", "value": 1 },
+            { "var": "clarity", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "截图置顶在反牛牛情报站",
+          "resultText": "小杨把截图设成群公告。群名正式改成：反牛牛情报站·受害者联盟。\n小杨：“我靠。”——她平时嘴最碎，这会儿只说了两个字。",
+          "effects": [
+            { "var": "ev4", "mode": "=", "value": true },
+            { "var": "evidence_count", "mode": "+=", "value": 1 },
+            { "var": "breakdown", "mode": "+=", "value": 5 },
+            { "var": "clarity", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "只看看，不关我事",
+          "resultText": "你退出图片，心里却有点发凉——原来他平时写在动态里的“深情”，不过是还没被拒绝时的表演。一旦没有观众给他鼓掌，他立刻换一副嘴脸。",
+          "effects": [{ "var": "clarity", "mode": "+=", "value": 1 }]
+        }
+      ]
+    },
+    "p_ch3_small": {
+      "app": "douyin",
+      "account": "轩少不emo",
+      "handle": "小号 · 仅好友可见",
+      "time": "凌晨 01:12",
+      "text": "置顶：懂我的人，自然会懂。\n\nDay 37：她今天经过我身边，看了我一眼。三秒。我数了。她肯定是在等我主动。\n\n她今天和别的男生说话了。她故意的。她在气我。\n\n她帮我妈挑了鞋。四舍五入，她已经是半个儿媳妇了。\n\n她拒绝我的时候好倔强。女人，你成功激起了我的胜负欲。\n\n等我们结婚了，我就把这些删掉。我要让她知道，我牛皓轩从来没输过。",
+      "likes": 0,
+      "comments": [],
+      "hint": "「轩少不emo」的意淫日记。",
+      "actions": [
+        {
+          "label": "截图存证",
+          "resultText": "【黑料③·小号意淫日记】已存入黑料相册。\n小杨：“他是不是把被拒绝也当成一种调情？被讨厌得明明白白，还能写出‘女人你成功激起了我的胜负欲’。”",
+          "effects": [
+            { "var": "ev3", "mode": "=", "value": true },
+            { "var": "evidence_count", "mode": "+=", "value": 1 },
+            { "var": "clarity", "mode": "+=", "value": 1 },
+            { "var": "melon", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "继续往下翻，不存",
+          "resultText": "你翻到底，满屏都是他一个人的独角戏。小杨：“最上面那条，他把自己写成了受害者。这种反向叙事，建议直接申博。”",
+          "effects": [{ "var": "clarity", "mode": "+=", "value": 1 }]
+        },
+        {
+          "label": "用小号给他点个赞",
+          "resultText": "三分钟后他发了一条新动态：“有个懂我的人点赞了。世界还是有光的。”",
+          "effects": [
+            { "var": "fish", "mode": "+=", "value": 1 },
+            { "var": "delusion", "mode": "+=", "value": 10 },
+            { "var": "melon", "mode": "+=", "value": 1 }
+          ]
+        }
+      ]
+    },
+    "p_ch4_plan": {
+      "app": "chat",
+      "chatTitle": "牛哥脱单作战群（截图）",
+      "time": "5月20日 12:30",
+      "hint": "他连你的反应都写进剧本了。",
+      "messages": [
+        { "from": "system", "text": "《5·20 官宣作战计划》" },
+        { "from": "system", "text": "17:00　兄弟搬音响、占场地\n17:15　播放背景音乐（选最深情的那首）\n17:30　她放学经过 → 我捧花上前\n17:32　深情告白（稿子见下）" },
+        { "from": "system", "text": "17:35　她感动落泪 → 拥抱 → 拍照\n17:40　发抖音：成功了\n17:45　官宣：从今天起，请改口叫嫂子。" },
+        { "from": "system", "text": "备注：兄弟们直播间刷“嫂子好”。" },
+        { "from": "system", "text": "阿凯：牛哥，这样不好吧……\n牛皓轩：你懂什么，这叫浪漫。" }
+      ],
+      "actions": [
+        {
+          "label": "截图存证",
+          "resultText": "【黑料⑤·自封男友 / 官宣草稿】已存入黑料相册。\n小杨：“《5·20 官宣作战计划》——精确到 17:35 她感动落泪。”",
+          "effects": [
+            { "var": "ev5", "mode": "=", "value": true },
+            { "var": "evidence_count", "mode": "+=", "value": 1 },
+            { "var": "clarity", "mode": "+=", "value": 1 },
+            { "var": "melon", "mode": "+=", "value": 1 }
+          ]
+        },
+        {
+          "label": "提前去找他对线",
+          "resultText": "你去找他，他反而更来劲：“你终于主动来找我了！我就知道你心里有我！”——他当场把告白稿又背了一遍。",
+          "effects": [
+            { "var": "breakdown", "mode": "+=", "value": 5 },
+            { "var": "delusion", "mode": "+=", "value": 5 }
+          ]
+        },
+        {
+          "label": "静观其变",
+          "resultText": "你决定看看他能把自己演到什么程度。小杨：“反正我们的证据也差不多齐了。”",
+          "effects": [{ "var": "clarity", "mode": "+=", "value": 1 }]
+        }
+      ]
+    }
+  },
+  "endings": [
+    {
+      "id": "e01",
+      "kind": "good",
+      "title": "E01 · 暧昧永动机",
+      "quote": "「我还没想好。你先追着吧。」",
+      "desc": "不主动，不拒绝，不负责。他永远停在“差一点成功”的幻想里，而你享受着免费跑腿和每日笑料。"
+    },
+    {
+      "id": "e02",
+      "kind": "good",
+      "title": "E02 · 带刺的糖",
+      "quote": "「糖是真的，刺也是真的。」",
+      "desc": "你选择了他，没有洗白他的自恋和毛病。他照样是牛牛，只是你说了算；先吃糖，扎到再说。"
+    },
+    {
+      "id": "e03",
+      "kind": "bad",
+      "title": "E03 · 恋爱脑翻车",
+      "quote": "「你这种女生我见多了，给脸不要脸。」",
+      "desc": "你心软倒贴、无底线原谅，最后被他用骂过小杨的话骂了你。好在闺蜜把你从坑里捞了出来。"
+    },
+    {
+      "id": "e04",
+      "kind": "good",
+      "title": "E04 · 当众处刑",
+      "quote": "「上 PDF。」",
+      "desc": "他当众表白，你当众拒绝，闺蜜当众放大招。牛主任三个字成了整个年级最大的笑话。"
+    },
+    {
+      "id": "e05",
+      "kind": "good",
+      "title": "E05 · 静音",
+      "quote": "「不给小丑搭舞台，是成年人的顶级体面。」",
+      "desc": "你只拒绝、不公开，当面拉黑转身就走。他满肚子戏没处演，只能在手机里对着空气发癫。"
+    },
+    {
+      "id": "e06",
+      "kind": "good",
+      "title": "E06 · 捧杀",
+      "quote": "「我什么时候答应过你？」",
+      "desc": "你把他的妄想值养到满格再收网。他当众官宣，你当众拆穿；他以为自己在养鱼，其实咬钩的是自己。"
+    },
+    {
+      "id": "e07",
+      "kind": "bad",
+      "title": "E07 · 养鱼翻车",
+      "quote": "「鱼没钓到，先沾了一手腥。」",
+      "desc": "拖得太久玩脱了，他到处造谣倒打一耙。你靠证据脱身，却已经心累——牛牛的执念值满格时，只会觉得全世界欠他。"
+    },
+    {
+      "id": "e08",
+      "kind": "normal",
+      "title": "E08 · 好兄弟一辈子",
+      "quote": "「啊？我一直把你当兄弟啊！」",
+      "desc": "兄弟线番外。他想要甜甜的恋爱，你给了他一张兄弟卡终身会员。朋友区，住得比爱情还久。"
+    },
+    {
+      "id": "e09",
+      "kind": "normal",
+      "title": "E09 · 吃瓜吃到他自己塌房",
+      "quote": "「熟透了。不用我们动手。」",
+      "desc": "吃瓜线番外。你全程没出手，他自己广撒网被匿名投稿锤爆。最顶级的处刑，是他自己把刀递到所有人手里。"
+    },
+    {
+      "id": "e10",
+      "kind": "hidden",
+      "hidden": true,
+      "title": "E10 · 现实之镜 · 小丑竟是我自己",
+      "quote": "「本故事中所有‘她也好喜欢我’的心动滤镜，均为牛皓轩个人脑补。」",
+      "desc": "黑料①–⑤全收集 + 终局选择“照镜子”。乙游滤镜碎裂，他所有“她也喜欢我”的脑补当众倒放；他终于看清自己才是小丑，社死到想原地消失。"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "a_all",
+      "title": "黑料全收集",
+      "desc": "集齐①–⑤五份黑料，并在终局照了照镜子。",
+      "hidden": true
+    },
+    {
+      "id": "a_bro",
+      "title": "兄弟卡终身会员",
+      "desc": "在终局给牛皓轩发了一张兄弟卡。",
+      "hidden": true
+    },
+    {
+      "id": "a_melon",
+      "title": "观众席第一排",
+      "desc": "全程不接招，吃瓜吃到他自己塌房。",
+      "hidden": true
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 H · 心动文学部 · 电波系｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --plum:#4a2638; --pink:#ff7ca6; --pink-deep:#f05284; --mint:#9fe6ca; --sky:#a9dcff; --yellow:#ffe58f; --cream:#fff8ef; --red:#e8475f; }
+  html, body { height: 100%; }
+  body.demo-h { background:#ffd6e3; color:var(--plum); overflow:hidden; font-family:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .stage { position:relative; width:100vw; height:100vh; overflow:hidden; isolation:isolate; background:linear-gradient(135deg,#ffd8e5 0%,#ffe5e9 32%,#fff3e4 60%,#d7f4e8 100%); }
+  /* 波点与斜条 */
+  .dots { position:absolute; inset:0; z-index:0; opacity:.55; background-image:radial-gradient(rgba(255,255,255,.95) 2.2px, transparent 2.4px), radial-gradient(rgba(255,180,203,.45) 1.6px, transparent 1.8px); background-size:36px 36px, 36px 36px; background-position:0 0, 18px 18px; mask-image:linear-gradient(110deg,#000 0%,rgba(0,0,0,.45) 48%,rgba(0,0,0,.12) 100%); -webkit-mask-image:linear-gradient(110deg,#000 0%,rgba(0,0,0,.45) 48%,rgba(0,0,0,.12) 100%); }
+  .stripe { position:absolute; z-index:0; width:72vw; height:12vh; background:repeating-linear-gradient(45deg,rgba(255,255,255,.62) 0 10px,rgba(255,255,255,0) 10px 22px); transform:rotate(-16deg); }
+  .st1 { left:-16vw; top:4vh; }
+  .st2 { right:-22vw; bottom:6vh; transform:rotate(-19deg); opacity:.6; }
+  .blob { position:absolute; z-index:0; border-radius:50%; filter:blur(2px); opacity:.7; }
+  .bl1 { width:34vw; height:34vw; right:-8vw; top:-10vw; background:radial-gradient(circle,rgba(255,176,203,.7),rgba(255,176,203,0) 70%); }
+  .bl2 { width:30vw; height:30vw; left:-8vw; bottom:-12vw; background:radial-gradient(circle,rgba(159,230,202,.75),rgba(159,230,202,0) 70%); }
+  .bl3 { width:20vw; height:20vw; left:34vw; bottom:8vh; background:radial-gradient(circle,rgba(255,229,143,.55),rgba(255,229,143,0) 70%); }
+  .doodle { position:absolute; z-index:6; font-family:"KaiTi","STKaiti",serif; font-weight:700; color:#ff6f9e; pointer-events:none; user-select:none; }
+  .d1 { left:44vw; top:5vh; font-size:22px; transform:rotate(16deg); color:#ff8db3; }
+  .d2 { left:39vw; top:42vh; font-family:Georgia,serif; font-size:28px; color:#ffd15c; text-shadow:0 2px 0 rgba(219,150,50,.35); transform:rotate(-12deg); }
+  .d3 { left:36vw; top:58vh; font-family:Georgia,serif; font-size:18px; color:#fff; text-shadow:0 2px 0 #ff9bb8; transform:rotate(8deg); }
+  .d4 { right:3vw; bottom:8vh; font-size:17px; transform:rotate(-8deg); color:#8f6c7e; opacity:.8; }
+  .heartsticker { position:absolute; z-index:7; display:inline-grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#fff; border:2px solid #fff; color:#ff7ca6; font-family:Georgia,serif; font-size:23px; box-shadow:0 8px 18px rgba(214,93,131,.22); pointer-events:none; }
+  .hs1 { left:63vw; top:10vh; transform:rotate(-10deg); background:#ff9fbe; color:#fff; border-color:#fff; }
+  .hs2 { left:44vw; top:70vh; transform:rotate(8deg); width:36px; height:36px; font-size:19px; background:#ffe58f; color:#fff; }
+  .hs3 { right:4vw; top:48vh; transform:rotate(12deg); width:38px; height:38px; font-size:20px; background:#a9dcff; color:#fff; }
+
+  .top { position:absolute; left:6.4vw; right:5vw; top:4.6vh; z-index:30; display:flex; justify-content:space-between; align-items:center; font-size:10.5px; font-weight:800; letter-spacing:.3em; color:#b06e88; }
+  .top .l { display:flex; align-items:center; gap:10px; }
+  .top .l::before { content:"♥"; color:#ff6f9e; font-family:Georgia,serif; font-size:13px; letter-spacing:0; }
+  .top .r { font-family:"Courier New",monospace; letter-spacing:.12em; color:#a26680; font-weight:700; }
+
+  .copy { position:absolute; left:6.4vw; top:11vh; z-index:10; width:47vw; max-width:640px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 15px 7px 13px; border-radius:999px; background:#fff; border:2px solid #fff; color:#c55880; font-size:11px; font-weight:800; letter-spacing:.14em; box-shadow:0 8px 18px rgba(214,93,131,.2); transform:rotate(-1.4deg); }
+  .eyebrow b { color:#ff6f9e; font-family:Georgia,serif; font-size:14px; font-weight:400; }
+  .title { display:flex; align-items:baseline; margin:1.8vh 0 0 -.04em; white-space:nowrap; font-family:"Microsoft YaHei UI","Arial Rounded MT Bold","Microsoft YaHei",sans-serif; font-weight:900; line-height:.96; letter-spacing:-.055em; transform:rotate(-2.2deg); transform-origin:left center; filter:drop-shadow(0 10px 16px rgba(209,99,137,.25)); }
+  .title .tx { color:#fff; -webkit-text-stroke:7px #ff6f9e; paint-order:stroke fill; text-shadow:0 8px 0 #ffb7cf, 0 13px 0 rgba(196,77,117,.25); font-size:clamp(106px,12.3vw,182px); }
+  .title .tx.mid { color:#fff5c9; -webkit-text-stroke-color:#ffb23e; text-shadow:0 8px 0 #ffb23e, 0 13px 0 rgba(191,126,30,.25); font-size:clamp(98px,11.2vw,166px); margin:0 -.015em; }
+  .title .heart { align-self:flex-start; margin:.14em 0 0 .12em; font-family:Georgia,serif; font-size:clamp(30px,3vw,48px); color:#ff6f9e; -webkit-text-stroke:0; text-shadow:0 4px 0 #ffb7cf; transform:rotate(12deg); display:inline-block; }
+  .subrow { display:flex; align-items:center; gap:11px; margin-top:1.3vh; transform:rotate(-1deg); transform-origin:left center; width:fit-content; }
+  .subrow .pill { padding:5px 14px; border-radius:999px; background:#fff; color:#d0537e; font-family:"KaiTi","STKaiti",serif; font-size:clamp(16px,1.5vw,21px); font-weight:700; letter-spacing:.12em; box-shadow:0 6px 14px rgba(214,93,131,.16); }
+  .subrow .txt { font-family:"KaiTi","STKaiti",serif; font-size:clamp(15px,1.36vw,19px); color:#a0637c; letter-spacing:.06em; font-weight:700; }
+  .tagline { margin:1.6vh 0 0; font-family:"KaiTi","STKaiti",serif; font-size:clamp(18px,1.65vw,24px); color:#8e4e6d; letter-spacing:.04em; font-weight:700; transform:rotate(-1deg); width:fit-content; }
+  .tagline b { color:#ff5e8e; }
+  .lede { margin:2.1vh 0 2.3vh; font-size:clamp(12.5px,1.03vw,14.5px); line-height:1.95; color:#76536a; letter-spacing:.03em; }
+  .lede b { color:#4a2638; font-weight:800; }
+
+  .menu { display:flex; flex-direction:column; align-items:flex-start; width:min(30vw,372px); }
+  .btn-start { position:relative; width:100%; height:clamp(54px,7.8vh,70px); border-radius:20px; display:flex; align-items:center; justify-content:center; gap:10px; color:#fff; font-size:clamp(18px,1.52vw,22px); font-weight:900; letter-spacing:.14em; background:linear-gradient(180deg,#ff9fbe 0%,#ff6f9e 52%,#f05284 100%); border:3px solid #fff; box-shadow:0 7px 0 #d74873, 0 14px 24px rgba(214,93,131,.32); text-shadow:0 2px 0 rgba(166,48,88,.42); transition:transform .18s cubic-bezier(.3,1.6,.4,1), box-shadow .18s ease; }
+  .btn-start:hover { transform:rotate(-1.2deg) translateY(-3px) scale(1.015); box-shadow:0 10px 0 #d74873, 0 18px 26px rgba(214,93,131,.35); }
+  .btn-start .h { font-family:Georgia,serif; font-size:1.12em; color:#fff4c8; text-shadow:none; }
+  .btn-start small { font-size:10px; letter-spacing:.3em; opacity:.85; font-weight:800; text-shadow:none; }
+  .btn-continue { width:100%; height:clamp(42px,5.7vh,52px); margin-top:1.3vh; border-radius:18px; display:flex; align-items:center; justify-content:space-between; padding:0 22px 0 24px; background:#b7ecd9; border:3px solid #fff; color:#256b59; font-size:clamp(13.5px,1.1vw,15.5px); font-weight:800; letter-spacing:.1em; box-shadow:0 5px 0 #7fcdb4, 0 10px 18px rgba(86,164,140,.25); transition:transform .18s cubic-bezier(.3,1.6,.4,1); }
+  .btn-continue:hover { transform:rotate(1.2deg) translateY(-2px); }
+  .btn-continue small { font-size:10.5px; font-weight:600; opacity:.65; letter-spacing:.04em; }
+  .mini-links { display:flex; align-items:center; gap:8px; margin-top:1.9vh; flex-wrap:wrap; }
+  .mini-links button { padding:7px 13px; border-radius:999px; background:#fff; border:2px solid #fff; color:#8d5871; font-size:12px; font-weight:800; letter-spacing:.05em; box-shadow:0 4px 0 #f3b9cb, 0 6px 12px rgba(214,93,131,.12); transition:transform .18s cubic-bezier(.3,1.6,.4,1), color .18s ease; }
+  .mini-links button:nth-child(3) { box-shadow:0 4px 0 #a9dcff; color:#4f7da1; }
+  .mini-links button:nth-child(5) { box-shadow:0 4px 0 #ffe08f; color:#9b7722; }
+  .mini-links button:nth-child(7) { box-shadow:0 4px 0 #d5b9ff; color:#7751a9; }
+  .mini-links button:hover { transform:translateY(-2px) rotate(-2deg); color:#ff5e8e; }
+  .mini-links i { display:none; }
+  .footer-note { position:absolute; left:6.4vw; bottom:3.2vh; z-index:30; font-size:10.5px; letter-spacing:.13em; color:#b47d92; font-weight:700; }
+
+  /* 右侧手账拼贴 */
+  .visual { position:absolute; right:0; top:0; width:52vw; height:100vh; z-index:4; pointer-events:none; }
+  .notebook { position:absolute; right:4.5vw; top:7vh; width:clamp(330px,34vw,510px); height:84vh; max-height:640px; background:#fffdf6; border-radius:10px; transform:rotate(1.4deg); box-shadow:0 26px 54px rgba(185,104,131,.32), 0 0 0 1px rgba(201,158,170,.22); overflow:hidden; }
+  .notebook::before { content:""; position:absolute; left:0; top:0; bottom:0; width:42px; background:linear-gradient(90deg,#ffdbe6,#fff7ee); border-right:2px solid #ffc7d8; z-index:1; }
+  .notebook::after { content:""; position:absolute; right:18px; top:0; bottom:0; width:2px; background:#ffd1de; opacity:.7; }
+  .holes { position:absolute; left:13px; top:28px; z-index:3; display:flex; flex-direction:column; gap:56px; }
+  .holes i { display:block; width:14px; height:14px; border-radius:50%; background:#f2e7d8; box-shadow:inset 0 2px 3px rgba(160,120,100,.4); }
+  .paper { position:absolute; inset:0 0 0 42px; background-image:repeating-linear-gradient(180deg,transparent 0 33px,#bfe2f2 33px 34px); background-position:0 26px; }
+  .nb-title { position:absolute; left:62px; top:20px; z-index:3; font-family:"KaiTi","STKaiti",serif; font-size:22px; font-weight:700; color:#e65688; letter-spacing:.05em; transform:rotate(-1.3deg); }
+  .nb-title small { display:block; margin-top:4px; font-family:"Microsoft YaHei",sans-serif; font-size:10px; font-weight:700; letter-spacing:.12em; color:#b68599; }
+  .photo { position:absolute; z-index:4; background:#fff; padding:8px 8px 34px; box-shadow:0 14px 26px rgba(132,75,92,.28); }
+  .photo img { width:100%; aspect-ratio:1/1.07; object-fit:cover; object-position:50% 26%; display:block; filter:saturate(1.08) contrast(1.02) brightness(1.03); }
+  .photo span { position:absolute; left:0; right:0; bottom:7px; text-align:center; font-family:"KaiTi","STKaiti",serif; font-size:13.5px; font-weight:700; color:#8e4e6d; letter-spacing:.01em; white-space:nowrap; }
+  .photo .tape { position:absolute; top:-13px; left:50%; width:82px; height:25px; transform:translateX(-50%) rotate(-3deg); background:repeating-linear-gradient(45deg,rgba(255,209,92,.9) 0 7px,rgba(255,233,164,.9) 7px 14px); box-shadow:0 2px 4px rgba(140,100,60,.18); opacity:.95; }
+  .ph1 { left:64px; top:76px; width:52%; transform:rotate(-5deg); }
+  .ph1 .tape { background:repeating-linear-gradient(45deg,rgba(255,150,183,.88) 0 7px,rgba(255,209,224,.9) 7px 14px); }
+  .ph2 { right:28px; top:52px; width:35%; transform:rotate(6deg); padding:6px 6px 26px; }
+  .ph2 img { aspect-ratio:1/1.06; }
+  .ph2 span { font-size:12px; bottom:4px; }
+  .ph2 .tape { width:56px; height:21px; background:repeating-linear-gradient(45deg,rgba(132,211,244,.88) 0 7px,rgba(196,235,255,.9) 7px 14px); }
+  .sticky { position:absolute; z-index:5; padding:10px 14px 11px; background:#fff3a6; box-shadow:0 8px 16px rgba(145,112,75,.22); font-family:"KaiTi","STKaiti",serif; font-weight:700; font-size:15px; color:#7b4e5f; line-height:1.5; transform:rotate(3deg); }
+  .sticky::before { content:""; position:absolute; top:-9px; left:50%; width:44px; height:17px; transform:translateX(-50%); background:rgba(255,255,255,.55); box-shadow:0 1px 3px rgba(100,80,50,.15); }
+  .st1 { right:24px; top:42%; width:38%; transform:rotate(4deg); background:#ffd9e6; }
+  .st2 { left:58px; bottom:24px; width:45%; transform:rotate(-3deg); background:#c9f2e2; }
+  .scribble { position:absolute; z-index:5; font-family:"KaiTi","STKaiti",serif; font-weight:700; color:#d95583; }
+  .sc1 { right:24px; bottom:19%; font-size:16px; transform:rotate(-4deg); white-space:nowrap; }
+  .sc2 { left:62px; top:65.5%; font-size:14px; color:#7f6aa8; transform:rotate(2deg); white-space:nowrap; }
+  .sc2 b { color:#e6497a; font-size:21px; font-family:"Georgia",serif; }
+  .sc3 { right:26px; bottom:24px; font-family:"Courier New",monospace; font-size:10px; color:#b58a99; letter-spacing:.05em; text-align:right; line-height:1.6; white-space:nowrap; }
+  .errline { position:absolute; left:58px; bottom:16px; z-index:5; font-family:"Courier New",monospace; font-size:9.5px; color:#e6497a; letter-spacing:.05em; }
+
+  @media (max-width: 880px) {
+    body.demo-h { overflow-y:auto; }
+    .stage { height:auto; min-height:100svh; padding-bottom:88px; }
+    .top { left:20px; right:20px; top:18px; font-size:9px; gap:8px; letter-spacing:.1em; }
+    .top .r { display:none; }
+    .copy { position:relative; left:auto; top:auto; width:auto; max-width:none; padding:56px 20px 0; }
+    .eyebrow { font-size:10px; padding:5px 11px; }
+    .title { margin-top:14px; transform:rotate(-2deg); }
+    .title .tx { font-size:clamp(90px,27vw,130px); -webkit-text-stroke-width:5px; }
+    .title .tx.mid { font-size:clamp(82px,24vw,118px); }
+    .title .heart { font-size:26px; }
+    .subrow { margin-top:12px; gap:6px; }
+    .subrow .pill { font-size:15px; padding:4px 10px; }
+    .subrow .txt { font-size:14px; }
+    .tagline { font-size:19px; margin-top:10px; }
+    .lede { font-size:13px; margin:12px 0 15px; }
+    .menu { width:100%; }
+    .btn-start { height:56px; font-size:19px; }
+    .btn-continue { height:46px; font-size:14px; margin-top:10px; padding:0 18px; }
+    .mini-links { margin-top:14px; gap:6px; }
+    .mini-links button { padding:6px 10px; font-size:11px; }
+    .visual { position:relative; right:auto; top:auto; width:100%; height:66vh; min-height:480px; margin-top:4px; }
+    .notebook { right:6vw; top:3vh; width:min(82vw,430px); height:100%; max-height:520px; }
+    .ph1 { left:56px; top:70px; width:53%; }
+    .ph2 { right:20px; top:46px; width:36%; }
+    .st1 { right:16px; top:42%; width:40%; font-size:13px; padding:8px 10px; }
+    .st2 { left:52px; bottom:20px; width:48%; font-size:12px; padding:8px 10px; }
+    .sc1 { right:20px; bottom:27%; font-size:16px; }
+    .sc2 { left:56px; top:69%; font-size:12px; }
+    .sc3 { display:none; }
+    .errline { left:52px; bottom:8px; font-size:8px; }
+    .doodle, .heartsticker { display:none; }
+    .footer-note { position:relative; left:auto; bottom:auto; padding:6px 20px 8px; }
+  }
+</style>
+</head>
+<body class="demo-h">
+  <main class="stage">
+    <div class="dots"></div><div class="stripe st1"></div><div class="stripe st2"></div>
+    <div class="blob bl1"></div><div class="blob bl2"></div><div class="blob bl3"></div>
+    <span class="doodle d1">✿</span><span class="doodle d2">✦</span><span class="doodle d3">♥</span><span class="doodle d4">♡ 0%</span>
+    <span class="heartsticker hs1">♥</span><span class="heartsticker hs2">★</span><span class="heartsticker hs3">♥</span>
+
+    <header class="top"><div class="l">MOO · CAMPUS STORY</div><div class="r">Just 牛皓轩.</div></header>
+
+    <section class="copy">
+      <div class="eyebrow"><b>♥</b>心动文学部 · 社刊第 1 期 · 校园心动向</div>
+      <h1 class="title" aria-label="牛之恋"><span class="tx">牛</span><span class="tx mid">之</span><span class="tx">恋</span><span class="heart">♥</span></h1>
+      <div class="subrow"><span class="pill">校园心动物语</span><span class="txt">～ 心动文学部，今天也在绝赞妄想中 ～</span></div>
+      <p class="tagline">——他说是心动，你说是不熟<b>♡</b></p>
+      <p class="lede">欢迎加入心动文学部！<br>本期社刊主题：<b>《牛皓轩同学的单方面恋爱》</b>。<br>投稿人只有一位，审稿人也是他自己。</p>
+      <nav class="menu" aria-label="主菜单">
+        <button class="btn-start" data-demo-action="演示稿：这里会进入「开始新故事」"><span class="h">♥</span><span>开始新故事</span><small>S T A R T</small><span class="h">♥</span></button>
+        <button class="btn-continue" data-demo-action="演示稿：暂无存档"><span>继续游戏</span><small>暂无存档</small></button>
+        <div class="mini-links">
+          <button data-demo-action="演示稿：读档">读档</button><i>·</i>
+          <button data-demo-action="演示稿：结局图鉴">结局图鉴</button><i>·</i>
+          <button data-demo-action="演示稿：设置">设置</button>
+        </div>
+      </nav>
+    </section>
+
+    <section class="visual" aria-hidden="true">
+      <div class="notebook">
+        <div class="paper"></div>
+        <div class="holes"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="nb-title">心动文学部 · 社刊<small>THE HEARTBEAT LITERATURE CLUB</small></div>
+
+        <div class="photo ph1">
+          <span class="tape"></span>
+          <img src="assets/selfie_white.webp" alt="">
+          <span>牛皓轩 · 名誉部长（自封）</span>
+        </div>
+        <div class="photo ph2">
+          <span class="tape"></span>
+          <img src="assets/selfie_mirror.webp" alt="">
+          <span>第 1 天 · 捡球</span>
+        </div>
+
+        <div class="sticky st1">今日投稿：<br>“她看了我三秒。<br>她肯定喜欢我。”</div>
+        <div class="sticky st2">社刊寄语：<br>“等我们结婚了，<br>就把这些删掉。”</div>
+        <div class="scribble sc1">他 · 的 · 进 · 度 ：100%</div>
+        <div class="scribble sc2">她的好感度：<b>0</b></div>
+        <div class="scribble sc3">poem by 牛皓轩<br>《妄想诗集 · 第一页》</div>
+        <div class="errline">&gt; ERROR: 她的好感度不存在 · 请检查他是否在妄想</div>
+      </div>
+    </section>
+
+    <footer class="footer-note">UI DEMO H · 心动文学部</footer>
+  </main>
+  <nav class="demo-nav" aria-label="方案切换"><a class="home" href="index.html">← 全部方案</a><span class="sep">|</span><a href="a.html">A 甜皮</a><a href="b.html">B 黑红</a><a href="c.html">C 手机</a><a href="d.html">D QQ空间</a><a href="e.html">E 混血</a><a href="f.html">F 纯爱</a><a href="g.html">G 雪夜</a><a href="h.html" class="active">H 文学部</a><a href="i.html">I 病娇</a><a href="j.html">J 复古</a><a href="k.html">K 和风</a><a href="l.html">L 古风</a><a href="m.html">M 科幻</a><a href="n.html">N 水彩</a><a href="o.html">O 漫画</a></nav>
+  <script src="demo.js"></script>
+</body>
+</html>

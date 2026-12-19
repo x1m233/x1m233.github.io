@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 D · 千禧 QQ 空间 · 伤痛文学｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root {
+    --night: #06031a;
+    --deep: #0b0828;
+    --cyan: #35f1ff;
+    --magenta: #ff48d8;
+    --hot: #ff4d9d;
+    --yellow: #ffe56b;
+    --violet: #9b7bff;
+    --text: #e9e6ff;
+  }
+  html, body { height: 100%; }
+  body.demo-d { background: var(--night); color: var(--text); overflow: hidden; font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .stage {
+    position: relative; width: 100vw; height: 100vh; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(46% 60% at 84% 20%, rgba(155, 80, 255, .28) 0%, rgba(155, 80, 255, 0) 70%),
+      radial-gradient(48% 62% at 10% 92%, rgba(24, 136, 255, .25) 0%, rgba(24, 136, 255, 0) 72%),
+      radial-gradient(44% 56% at 52% 55%, rgba(255, 72, 216, .12) 0%, rgba(255, 72, 216, 0) 70%),
+      linear-gradient(180deg, #05021a 0%, #0b0733 52%, #06031a 100%);
+  }
+  .stars { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .9;
+    background-image:
+      radial-gradient(1.5px 1.5px at 24px 36px, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 84px 116px, #9beaff 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 164px 64px, #ffb5f4 50%, transparent 51%),
+      radial-gradient(1px 1px at 210px 150px, #fff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 130px 190px, #ffe89c 50%, transparent 51%);
+    background-size: 240px 220px, 290px 260px, 330px 300px, 230px 210px, 270px 230px;
+    animation: twinkle 5.6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .45; } to { opacity: .95; } }
+  .flash-star { position: absolute; z-index: 1; pointer-events: none; user-select: none; font-family: Georgia, serif; animation: sparkle 3.2s ease-in-out infinite alternate; }
+  @keyframes sparkle { 0%, 100% { opacity: .35; transform: scale(.85) rotate(-8deg); } 50% { opacity: 1; transform: scale(1.12) rotate(8deg); } }
+  .fs1 { left: 3vw; top: 13vh; font-size: 22px; color: var(--cyan); text-shadow: 0 0 12px var(--cyan); }
+  .fs2 { right: 2.6vw; top: 17vh; font-size: 18px; color: var(--magenta); text-shadow: 0 0 14px var(--magenta); animation-delay: -1.2s; }
+  .fs3 { left: 8vw; bottom: 8vh; font-size: 16px; color: var(--yellow); text-shadow: 0 0 12px #ffbb33; animation-delay: -2s; }
+  .fs4 { right: 6.5vw; bottom: 11vh; font-size: 26px; color: var(--hot); text-shadow: 0 0 16px var(--hot); animation-delay: -.5s; }
+  .fs5 { left: 49vw; top: 4.4vh; font-size: 13px; color: var(--yellow); text-shadow: 0 0 10px #ffbb33; animation-delay: -1.8s; }
+
+  .qq-top {
+    position: absolute; left: 0; right: 0; top: 0; height: 28px; z-index: 22;
+    display: flex; align-items: center; gap: 22px; padding: 0 24px;
+    background: linear-gradient(180deg, rgba(31, 55, 145, .95), rgba(11, 16, 63, .94));
+    border-bottom: 1px solid rgba(80, 235, 255, .5); box-shadow: 0 2px 14px rgba(0, 0, 0, .4);
+    font-family: "SimSun", "Microsoft YaHei", serif; font-size: 11.5px; color: #d8e2ff;
+  }
+  .qq-logo { display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 13px; color: #fff; letter-spacing: .06em; white-space: nowrap; }
+  .qq-logo .q { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff4a8, #ffb21c 58%, #a35e00); color: #4f2a00; font-size: 11px; font-weight: 900; box-shadow: 0 0 8px rgba(255, 203, 67, .7); }
+  .qq-logo small { font-weight: 400; color: #a8bbff; font-size: 10px; letter-spacing: .04em; margin-left: 4px; }
+  .qq-nav { display: flex; align-items: center; gap: 14px; margin-left: 12px; color: #bfd2ff; white-space: nowrap; }
+  .qq-nav span { padding: 3px 7px; border-radius: 3px; cursor: default; }
+  .qq-nav .on { background: rgba(73, 225, 255, .18); color: #8df6ff; text-shadow: 0 0 8px rgba(53, 241, 255, .55); }
+  .qq-nav .new { color: #fffb8f; font-size: 8px; padding: 0; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .qq-right { margin-left: auto; color: #a8b7ef; white-space: nowrap; }
+
+  .wrap { position: absolute; left: 50%; top: 27px; bottom: 48px; width: min(1120px, 94vw); transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 5; }
+
+  .banner { flex: 0 0 138px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; position: relative; }
+  .welcome { font-family: "SimSun", serif; font-size: 12px; color: #a9f6ff; letter-spacing: .08em; text-shadow: 0 0 8px rgba(53, 241, 255, .5); display: flex; align-items: center; gap: 10px; }
+  .welcome b { color: #ffe56b; font-weight: 700; text-shadow: 0 0 8px #ffb52d; }
+  .welcome .diamond { color: var(--magenta); }
+  .logo {
+    margin: 2px 0 0 -5px; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; font-weight: 900; font-style: italic; line-height: .98;
+    font-size: clamp(82px, 8.7vw, 118px); letter-spacing: -.06em; white-space: nowrap;
+    color: #fff3fd;
+    text-shadow: 0 0 6px #fff, 0 0 16px #ff48d8, 0 0 38px rgba(255, 72, 216, .85), 0 0 70px rgba(155, 92, 255, .65), 4px 4px 0 rgba(53, 241, 255, .8), -4px -4px 0 rgba(155, 123, 255, .75);
+  }
+  .logo .zhi { color: #ffe56b; text-shadow: 0 0 8px #fff, 0 0 20px #ffbe2e, 0 0 44px rgba(255, 190, 46, .8), 3px 3px 0 rgba(255, 72, 216, .85); display: inline-block; transform: rotate(-4deg) translateY(-.02em); margin: 0 .02em; }
+  .logo .star { font-style: normal; font-size: .42em; color: #ffe56b; vertical-align: .35em; margin: 0 .12em; text-shadow: 0 0 10px #ffb52d; display: inline-block; animation: starspin 5s linear infinite; }
+  @keyframes starspin { to { transform: rotate(360deg); } }
+  .banner-sub { display: flex; align-items: center; gap: 13px; margin-top: 4px; font-size: clamp(14px, 1.24vw, 17.5px); font-weight: 800; letter-spacing: .12em; white-space: nowrap; }
+  .banner-sub .cyan { color: var(--cyan); text-shadow: 0 0 10px rgba(53, 241, 255, .75); }
+  .banner-sub .sep { color: var(--yellow); font-size: .8em; text-shadow: 0 0 8px #ffb52d; }
+  .banner-sub .pink { color: #ffc4ec; font-family: "KaiTi", "STKaiti", serif; font-weight: 700; letter-spacing: .08em; font-size: 1.12em; text-shadow: 0 0 12px rgba(255, 72, 216, .65); }
+  .banner-side { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; flex: 0 0 auto; padding-right: 4px; }
+  .badge-row { display: flex; gap: 7px; }
+  .qbadge { padding: 4px 9px; border: 1px solid rgba(53, 241, 255, .6); border-radius: 4px; background: rgba(8, 22, 68, .68); font-family: "SimSun", serif; font-size: 11px; color: #bff8ff; letter-spacing: .04em; white-space: nowrap; box-shadow: 0 0 12px rgba(53, 241, 255, .2); }
+  .qbadge b { color: #ffe56b; font-weight: 700; }
+  .qbadge.gold { border-color: rgba(255, 206, 84, .6); color: #ffe9a6; background: rgba(60, 38, 5, .5); box-shadow: 0 0 12px rgba(255, 190, 46, .2); }
+  .mood-line { font-family: "KaiTi", "STKaiti", serif; font-size: 15px; color: #ffc4ec; text-shadow: 0 0 10px rgba(255, 72, 216, .6); letter-spacing: .08em; }
+  .mood-line b { color: var(--cyan); font-weight: 700; font-family: "Microsoft YaHei", sans-serif; font-size: 12px; letter-spacing: .06em; }
+
+  .layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 224px minmax(0, 1fr) 272px; gap: 13px; }
+  .col { min-height: 0; display: flex; flex-direction: column; gap: 9px; }
+  .win { position: relative; background: linear-gradient(180deg, rgba(13, 15, 55, .82), rgba(8, 8, 32, .86)); border: 1px solid rgba(86, 224, 255, .42); border-radius: 5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 0 22px rgba(53, 180, 255, .12), inset 0 0 24px rgba(86, 70, 255, .1); overflow: hidden; display: flex; flex-direction: column; }
+  .win::before, .win::after { content: ""; position: absolute; width: 9px; height: 9px; border-color: var(--cyan); border-style: solid; pointer-events: none; opacity: .8; z-index: 2; }
+  .win::before { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
+  .win::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+  .win-title { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 0 10px; height: 28px; font-family: "SimSun", "Microsoft YaHei", serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #e1fbff; background: linear-gradient(90deg, rgba(36, 84, 196, .85), rgba(65, 41, 157, .66) 56%, rgba(10, 10, 40, .25)); border-bottom: 1px solid rgba(86, 224, 255, .3); white-space: nowrap; }
+  .win-title .ic { color: var(--yellow); text-shadow: 0 0 8px #ffbb33; font-family: Georgia, serif; }
+  .win-title .more { margin-left: auto; font-size: 10px; color: #91a6ec; font-weight: 400; }
+  .win-body { flex: 1; min-height: 0; padding: 11px 12px; }
+
+  /* 左栏：资料 */
+  .profile-win { flex: 0 0 auto; height: 244px; }
+  .p-top { display: flex; align-items: center; gap: 11px; }
+  .p-ava { position: relative; width: 70px; height: 70px; flex: 0 0 auto; border-radius: 50%; padding: 3px; background: conic-gradient(from 210deg, var(--cyan), var(--magenta), var(--yellow), var(--cyan)); box-shadow: 0 0 18px rgba(255, 72, 216, .5); }
+  .p-ava img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; border-radius: 50%; border: 2px solid #0a0822; filter: saturate(1.06) contrast(1.02); }
+  .p-ava .lv { position: absolute; right: -8px; bottom: -3px; padding: 1px 5px; font-size: 8px; font-weight: 800; color: #3b1c00; background: linear-gradient(180deg, #fff28a, #ffb72d); border-radius: 3px; box-shadow: 0 0 8px rgba(255, 190, 46, .6); white-space: nowrap; font-family: "SimSun", serif; }
+  .p-name { font-size: 17px; font-weight: 900; color: #fff; letter-spacing: .04em; text-shadow: 0 0 14px rgba(255, 72, 216, .8), 0 0 2px #fff; line-height: 1.2; white-space: nowrap; }
+  .p-real { margin-top: 4px; font-family: "SimSun", serif; font-size: 10.5px; color: #a4d6ff; letter-spacing: .04em; }
+  .p-real b { color: var(--yellow); font-weight: 400; }
+  .p-bio { margin-top: 9px; padding: 6px 8px; background: rgba(255, 72, 216, .09); border: 1px dashed rgba(255, 120, 226, .45); border-radius: 4px; font-family: "KaiTi", "STKaiti", serif; font-size: 13.5px; color: #ffd0f1; line-height: 1.45; letter-spacing: .015em; white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .p-bio b { flex: 0 0 auto; color: var(--yellow); font-family: "Microsoft YaHei", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .02em; padding: 1px 4px; border: 1px solid rgba(255, 229, 107, .55); border-radius: 3px; }
+  .p-stats { display: flex; justify-content: space-between; margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(86, 224, 255, .16); font-family: "SimSun", serif; font-size: 10.5px; color: #a6bce9; white-space: nowrap; }
+  .p-stats b { color: #fff; font-size: 13px; font-weight: 800; font-family: "Microsoft YaHei", sans-serif; margin-right: 2px; text-shadow: 0 0 8px rgba(53, 241, 255, .5); }
+
+  .music-win { flex: 1; min-height: 0; }
+  .music-row { display: flex; align-items: center; gap: 9px; }
+  .playbtn { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: #092033; background: radial-gradient(circle at 35% 30%, #d2fdff, var(--cyan)); box-shadow: 0 0 14px rgba(53, 241, 255, .65); padding-left: 2px; }
+  .music-meta { min-width: 0; }
+  .music-name { font-size: 12px; font-weight: 800; color: #ffe56b; text-shadow: 0 0 10px rgba(255, 190, 46, .45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .music-sub { font-family: "SimSun", serif; font-size: 9.5px; color: #9eb5e9; margin-top: 2px; letter-spacing: .04em; }
+  .eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin: 8px 2px 6px; }
+  .eq i { display: block; width: 4px; border-radius: 1px; background: linear-gradient(180deg, var(--cyan), var(--violet)); box-shadow: 0 0 7px rgba(53, 241, 255, .6); animation: eqbounce 1s ease-in-out infinite alternate; height: 30%; }
+  .eq i:nth-child(2) { animation-delay: -.35s; background: linear-gradient(180deg, var(--magenta), var(--violet)); animation-duration: .82s; }
+  .eq i:nth-child(3) { animation-delay: -.18s; animation-duration: 1.12s; }
+  .eq i:nth-child(4) { animation-delay: -.55s; background: linear-gradient(180deg, var(--yellow), var(--hot)); animation-duration: .72s; }
+  .eq i:nth-child(5) { animation-delay: -.28s; animation-duration: .95s; }
+  .eq i:nth-child(6) { animation-delay: -.7s; background: linear-gradient(180deg, var(--magenta), var(--cyan)); animation-duration: 1.06s; }
+  .eq i:nth-child(7) { animation-delay: -.08s; animation-duration: .78s; }
+  @keyframes eqbounce { from { height: 18%; } to { height: 96%; } }
+  .lyric { font-family: "KaiTi", "STKaiti", serif; font-size: 12px; color: #d9c9ff; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lyric span { color: var(--cyan); }
+
+  /* 中栏：主人寄语 */
+  .center-win .win-body { padding: 0; display: flex; flex-direction: column; }
+  .center-body { flex: 1; min-height: 0; display: flex; gap: 16px; padding: 15px 16px 12px; }
+  .photo-col { flex: 0 0 46%; min-width: 0; display: flex; flex-direction: column; }
+  .qq-photo { position: relative; flex: 1; min-height: 0; padding: 7px; background: linear-gradient(145deg, #ffd5f6 0%, #9d8bff 44%, #35f1ff 100%); transform: rotate(-2.4deg); box-shadow: 0 0 24px rgba(255, 72, 216, .42), 0 12px 26px rgba(0, 0, 0, .45); border-radius: 3px; }
+  .qq-photo .inner { width: 100%; height: 100%; overflow: hidden; background: #0a0a22; border: 2px solid rgba(255, 255, 255, .72); position: relative; }
+  .qq-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; filter: saturate(1.12) contrast(1.04) brightness(.94); }
+  .qq-photo .overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 10px 9px; background: linear-gradient(transparent, rgba(7, 4, 30, .88)); display: flex; justify-content: space-between; align-items: flex-end; }
+  .qq-photo .overlay b { font-family: "KaiTi", "STKaiti", serif; font-size: 16px; color: #fff; text-shadow: 0 0 10px rgba(255, 72, 216, .9); letter-spacing: .04em; }
+  .qq-photo .overlay span { font-family: "SimSun", serif; font-size: 9.5px; color: var(--cyan); letter-spacing: .06em; }
+  .qq-photo .sp { position: absolute; color: var(--yellow); font-family: Georgia, serif; text-shadow: 0 0 8px #ffbb33; z-index: 3; }
+  .qq-photo .sp1 { top: 6px; left: 8px; font-size: 19px; animation: sparkle 2.4s ease-in-out infinite alternate; }
+  .qq-photo .sp2 { bottom: 36px; right: 4px; font-size: 15px; color: var(--hot); text-shadow: 0 0 10px var(--hot); animation: sparkle 3.1s ease-in-out infinite alternate; animation-delay: -1s; }
+  .photo-note { flex: 0 0 auto; margin-top: 10px; text-align: center; font-family: "SimSun", serif; font-size: 10.5px; color: #b9c7f2; letter-spacing: .08em; white-space: nowrap; }
+  .photo-note b { color: var(--yellow); font-weight: 400; }
+
+  .text-col { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-top: 2px; }
+  .quote-tag { display: inline-block; align-self: flex-start; padding: 3px 9px; border-radius: 3px; background: rgba(53, 241, 255, .12); border: 1px solid rgba(53, 241, 255, .42); color: var(--cyan); font-family: "SimSun", serif; font-size: 10.5px; letter-spacing: .08em; text-shadow: 0 0 8px rgba(53, 241, 255, .6); white-space: nowrap; }
+  .quote-big { margin: 10px 0 0; font-family: "KaiTi", "STKaiti", "Kaiti SC", serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.62; color: #ffe3f8; letter-spacing: .03em; text-shadow: 0 0 14px rgba(255, 72, 216, .52), 0 1px 0 rgba(0, 0, 0, .5); white-space: nowrap; }
+  .quote-big em { font-style: normal; color: var(--yellow); text-shadow: 0 0 10px rgba(255, 190, 46, .55); }
+  .quote-by { margin-top: 8px; font-family: "SimSun", serif; font-size: 10.5px; color: #b4bdf1; letter-spacing: .04em; }
+  .quote-by b { color: var(--magenta); font-weight: 400; }
+  .dashed { height: 1px; margin: 11px 0 0; background-image: linear-gradient(90deg, rgba(86, 224, 255, .55) 40%, transparent 40%); background-size: 8px 1px; }
+  .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .st { padding: 5px 7px; background: rgba(86, 80, 220, .16); border: 1px solid rgba(145, 140, 255, .26); border-radius: 3px; font-family: "SimSun", serif; font-size: 10px; color: #b9c4f3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st b { color: #fff; font-family: "Microsoft YaHei", sans-serif; font-size: 11px; font-weight: 700; margin-left: 3px; }
+  .st.hot b { color: #ff82df; text-shadow: 0 0 8px rgba(255, 72, 216, .6); }
+  .bottom-quote { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-family: "KaiTi", "STKaiti", serif; font-size: 12px; color: #ffbc71; letter-spacing: .05em; text-shadow: 0 0 8px rgba(255, 160, 60, .45); white-space: nowrap; }
+  .bottom-quote span { font-family: "SimSun", serif; font-size: 9.5px; color: #9aa7dd; text-shadow: none; letter-spacing: .02em; }
+
+  /* 右栏 */
+  .menu-win { flex: 0 0 auto; }
+  .menu-body { padding: 12px 12px 11px; display: flex; flex-direction: column; gap: 8px; }
+  .bigbtn { position: relative; width: 100%; height: 50px; display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: 6px; overflow: hidden; font-family: "Microsoft YaHei", sans-serif; font-weight: 900; font-size: 18px; letter-spacing: .12em; color: #fff; cursor: pointer; transition: transform .18s ease, filter .18s ease; }
+  .bigbtn.start { background: linear-gradient(180deg, #ff8ff0 0%, #ff3ecb 42%, #a617e0 56%, #6f13ce 100%); border: 2px solid #9ffcff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 20px rgba(255, 72, 216, .65), inset 0 2px 0 rgba(255, 255, 255, .55), inset 0 -3px 0 rgba(54, 5, 130, .55); text-shadow: 0 1px 0 #5a0a83, 0 0 10px rgba(255, 255, 255, .6); }
+  .bigbtn.start::before { content: ""; position: absolute; left: -30%; top: -50%; width: 28%; height: 200%; transform: rotate(20deg); background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .56), rgba(255, 255, 255, 0)); animation: sweep 3.8s ease-in-out infinite; }
+  @keyframes sweep { 0%, 45% { left: -35%; } 85%, 100% { left: 130%; } }
+  .bigbtn.start:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .bigbtn.start .star { font-family: Georgia, serif; font-size: 18px; color: var(--yellow); text-shadow: 0 0 10px #ffbb33; }
+  .subbtn { width: 100%; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-radius: 5px; background: linear-gradient(180deg, #1e3f9f 0%, #122567 55%, #0b1742 100%); border: 1px solid #3bcfff; box-shadow: 0 0 10px rgba(53, 241, 255, .25), inset 0 1px 0 rgba(255, 255, 255, .22); color: #d8f9ff; font-size: 13px; font-weight: 800; letter-spacing: .1em; cursor: pointer; transition: filter .18s ease, transform .18s ease; }
+  .subbtn small { font-family: "SimSun", serif; font-weight: 400; font-size: 10px; color: #8bb2ef; letter-spacing: .02em; }
+  .subbtn:hover { filter: brightness(1.18); transform: translateY(-1px); }
+  .link-row { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 0; font-family: "SimSun", serif; font-size: 11px; color: #8deeff; letter-spacing: .04em; }
+  .link-row button { color: #8deeff; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(141, 238, 255, .35); transition: .18s; }
+  .link-row button:hover { color: var(--yellow); text-shadow: 0 0 8px rgba(255, 190, 46, .6); }
+  .link-row i { color: #5e68a7; font-style: normal; }
+
+  .comments-win { flex: 1; min-height: 0; }
+  .comments-body { padding: 8px 12px 9px; overflow: hidden; display: flex; flex-direction: column; gap: 7px; }
+  .cmt { display: flex; align-items: flex-start; gap: 7px; font-family: "SimSun", "Microsoft YaHei", serif; font-size: 11.5px; line-height: 1.5; color: #d5d9ff; }
+  .cmt .dot { flex: 0 0 auto; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 7px var(--cyan); }
+  .cmt:nth-child(2n) .dot { background: var(--magenta); box-shadow: 0 0 7px var(--magenta); }
+  .cmt:nth-child(3n) .dot { background: var(--yellow); box-shadow: 0 0 7px #ffbb33; }
+  .cmt .who { flex: 0 0 auto; color: #ff8ee8; font-weight: 700; white-space: nowrap; }
+  .cmt .txt { color: #e9e6ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmt .txt.y { color: var(--yellow); }
+  .more-link { margin-top: auto; padding: 0 12px 9px; font-family: "SimSun", serif; font-size: 10px; color: #7d8ed0; text-align: right; letter-spacing: .04em; }
+  .more-link b { color: var(--cyan); font-weight: 400; }
+
+  .footer-note { position: absolute; left: 4vw; bottom: 3vh; z-index: 20; font-family: "SimSun", serif; font-size: 10.5px; letter-spacing: .12em; color: #7e86c4; }
+
+  @media (max-width: 980px) {
+    body.demo-d { overflow-y: auto; }
+    .stage { height: auto; min-height: 100svh; padding-bottom: 80px; }
+    .qq-top { position: relative; height: 30px; padding: 0 12px; gap: 8px; }
+    .qq-logo small, .qq-right { display: none; }
+    .qq-nav { margin-left: 2px; gap: 3px; font-size: 10px; }
+    .qq-nav span { padding: 3px 4px; }
+    .wrap { position: relative; left: auto; top: auto; bottom: auto; transform: none; width: auto; padding: 0 14px; margin-top: 8px; gap: 10px; }
+    .banner { flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 8px; padding: 4px 2px 0; }
+    .logo { font-size: clamp(68px, 20vw, 108px); margin-top: 4px; }
+    .banner-sub { flex-wrap: wrap; white-space: normal; gap: 6px 9px; font-size: 13px; }
+    .banner-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding-right: 0; }
+    .layout { display: flex; flex-direction: column; gap: 10px; }
+    .col { display: contents; }
+    .center-win { order: 1; }
+    .profile-win { order: 2; height: auto; }
+    .menu-win { order: 3; }
+    .comments-win { order: 4; height: auto; }
+    .music-win { order: 5; height: auto; }
+    .center-body { flex-direction: column; gap: 12px; padding: 12px; }
+    .photo-col { flex: none; }
+    .qq-photo { height: 280px; }
+    .quote-big { font-size: 24px; line-height: 1.6; }
+    .status-grid { grid-template-columns: 1fr 1fr; }
+    .bottom-quote { margin-top: 10px; }
+    .profile-win .win-body { padding: 12px; }
+    .comments-body { overflow: visible; }
+    .footer-note { position: relative; left: auto; bottom: auto; padding: 12px 18px 0; font-family: "Microsoft YaHei", sans-serif; }
+    .flash-star { display: none; }
+    .wrap { padding-bottom: 0; }
+  }
+</style>
+</head>
+<body class="demo-d">
+  <main class="stage">
+    <div class="stars"></div>
+    <span class="flash-star fs1">✦</span><span class="flash-star fs2">★</span><span class="flash-star fs3">✧</span><span class="flash-star fs4">❤</span><span class="flash-star fs5">✩</span>
+
+    <div class="qq-top">
+      <div class="qq-logo"><span class="q">星</span>QQ空间<small>· 牛之恋 · 个人主页</small></div>
+      <div class="qq-nav"><span class="on">主页</span><span>日志</span><span>相册</span><span>留言板</span><span>音乐</span><span class="new">NEW</span></div>
+      <div class="qq-right">飘渺网络 · 星空夜曲 · 23:42</div>
+    </div>
+
+    <div class="wrap">
+      <header class="banner">
+        <div class="banner-left">
+          <div class="welcome"><span>☆ 欢迎光临 ☆</span><span>┊</span><span>本空间已开通 <b>黄钻贵族</b></span><span class="diamond">◆</span><span>伤感の小窝</span></div>
+          <h1 class="logo" aria-label="牛之恋"><span class="star">✦</span>牛<span class="zhi">之</span>恋<span class="star">✦</span></h1>
+          <div class="banner-sub"><span class="cyan">校园心动物语</span><span class="sep">◆</span><span class="pink">他说是心动，你说是不熟</span></div>
+        </div>
+        <div class="banner-side">
+          <div class="badge-row"><span class="qbadge">人气 <b>520</b></span><span class="qbadge gold">被踩 <b>999+</b></span></div>
+          <div class="mood-line">心情：<b>伤感中…</b> 　　最近访客：<b>她（他以为的）</b></div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <!-- 左栏 -->
+        <aside class="col left">
+          <section class="win profile-win">
+            <div class="win-title"><span class="ic">✿</span>主人档案<span class="more">个人资料 ▸</span></div>
+            <div class="win-body">
+              <div class="p-top">
+                <div class="p-ava"><img src="assets/hero_outdoor.webp" alt=""><span class="lv">LV.37</span></div>
+                <div>
+                  <div class="p-name">历历在目</div>
+                  <div class="p-real">真名：<b>牛皓轩</b>　｜　男　｜　174</div>
+                </div>
+              </div>
+              <div class="p-bio">“很风骚的174男性”<b>伤感ing</b></div>
+              <div class="p-stats"><span><b>134</b>获赞</span><span><b>54</b>关注</span><span><b>37</b>粉丝</span><span><b>0</b>女友</span></div>
+            </div>
+          </section>
+
+          <section class="win music-win">
+            <div class="win-title"><span class="ic">♫</span>背景音乐<span class="more">音乐盒 ▸</span></div>
+            <div class="win-body">
+              <div class="music-row">
+                <span class="playbtn">▶</span>
+                <div class="music-meta">
+                  <div class="music-name">让时间倒流吧</div>
+                  <div class="music-sub">伤感の旋律 · 循环播放中…</div>
+                </div>
+              </div>
+              <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="lyric"><span>♪</span> 那一夜的风，又吹到了你这里…</div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- 中栏 -->
+        <section class="col center">
+          <section class="win center-win">
+            <div class="win-title"><span class="ic">☆</span>主人寄语 · 置顶日志<span class="more">2008.09.01　阅读(4)　评论(2)</span></div>
+            <div class="win-body">
+              <div class="center-body">
+                <div class="photo-col">
+                  <div class="qq-photo">
+                    <div class="inner">
+                      <img src="assets/selfie_cam.webp" alt="">
+                      <span class="sp sp1">✦</span><span class="sp sp2">♥</span>
+                      <div class="overlay"><b>“成功了。”</b><span>—— 5·20 官宣</span></div>
+                    </div>
+                  </div>
+                  <div class="photo-note">※ 空间相册《帅到模糊》<b>共 12 张</b> ※</div>
+                </div>
+                <div class="text-col">
+                  <span class="quote-tag">┊ 最新日志 ┊ 置顶 ┊</span>
+                  <div class="quote-big">开学第一天，<br>有女生主动跟我搭话。<br>兄弟们，<br><em>我是不是被盯上了？</em></div>
+                  <div class="quote-by">—— 摘自《牛皓轩·内心剧场》第一卷　<b>✎ 编辑于 23:42</b></div>
+                  <div class="dashed"></div>
+                  <div class="status-grid">
+                    <div class="st">心情：<b>小鹿乱撞</b></div>
+                    <div class="st hot">状态：<b>已恋爱（单方面）</b></div>
+                    <div class="st">她的态度：<b>不熟</b></div>
+                    <div class="st">恋爱进度：<b>99%</b></div>
+                  </div>
+                  <div class="bottom-quote">“她给我点赞了，她心里有我。”<span>—— 空间说说 · 4 赞</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- 右栏 -->
+        <aside class="col right">
+          <section class="win menu-win">
+            <div class="win-title"><span class="ic">★</span>本空间菜单<span class="more">点击进入 ▸</span></div>
+            <div class="menu-body">
+              <button class="bigbtn start" data-demo-action="演示稿：这里会进入「开始新故事」"><span class="star">✦</span>开始新故事<span class="star">✦</span></button>
+              <button class="subbtn" data-demo-action="演示稿：暂无存档"><span>继续游戏</span><small>暂无存档</small></button>
+              <div class="link-row">
+                <button data-demo-action="演示稿：读档">读档</button><i>┊</i>
+                <button data-demo-action="演示稿：结局图鉴">结局图鉴</button><i>┊</i>
+                <button data-demo-action="演示稿：设置">设置</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="win comments-win">
+            <div class="win-title"><span class="ic">✎</span>最新留言<span class="more">(5)　留言板 ▸</span></div>
+            <div class="win-body comments-body">
+              <div class="cmt"><i class="dot"></i><span class="who">匿名同学A：</span><span class="txt y">？</span></div>
+              <div class="cmt"><span class="who">匿名同学B：</span><span class="txt">没绷住</span></div>
+              <div class="cmt"><i class="dot"></i><span class="who">匿名同学C：</span><span class="txt">脖子别扭断了</span></div>
+              <div class="cmt"><span class="who">匿名同学D：</span><span class="txt">谁问你了</span></div>
+              <div class="cmt"><i class="dot"></i><span class="who">匿名同学E：</span><span class="txt y">牛主任又开始了</span></div>
+              <div class="cmt"><span class="who">历历在目：</span><span class="txt">你们不懂，这叫深情。</span></div>
+            </div>
+            <div class="more-link">查看全部 <b>2</b> 条回复 ▸</div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <footer class="footer-note">UI DEMO D · 千禧 QQ 空间</footer>
+  </main>
+
+  <nav class="demo-nav" aria-label="方案切换"><a class="home" href="index.html">← 全部方案</a><span class="sep">|</span><a href="a.html">A 甜皮</a><a href="b.html">B 黑红</a><a href="c.html">C 手机</a><a href="d.html" class="active">D QQ空间</a><a href="e.html">E 混血</a><a href="f.html">F 纯爱</a><a href="g.html">G 雪夜</a><a href="h.html">H 文学部</a><a href="i.html">I 病娇</a><a href="j.html">J 复古</a><a href="k.html">K 和风</a><a href="l.html">L 古风</a><a href="m.html">M 科幻</a><a href="n.html">N 水彩</a><a href="o.html">O 漫画</a></nav>
+  <script src="demo.js"></script>
+</body>
+</html>

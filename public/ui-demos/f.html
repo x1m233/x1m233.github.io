@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 F · 王道青春纯爱 · 湛蓝坡道｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --blue:#1f6f9f; --deep:#144e74; --sky:#70c2ef; --gold:#ffe28a; }
+  html, body { height: 100%; }
+  body.demo-f { background:#79c8ef; color:#123a57; overflow:hidden; }
+  .stage { position:relative; width:100vw; height:100vh; overflow:hidden; isolation:isolate; background:linear-gradient(180deg,#3e9cdc 0%,#63b6ea 25%,#9bd7f4 52%,#d8f0fb 70%,#fff6e3 86%,#ffefd2 100%); }
+  /* 太阳与光晕 */
+  .sun { position:absolute; right:10vw; top:4vh; width:38vw; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(255,253,244,1) 0%,rgba(255,247,214,.88) 16%,rgba(255,246,205,.44) 36%,rgba(255,244,204,.18) 54%,rgba(255,244,204,0) 70%); filter:blur(1px); z-index:0; }
+  .flare { position:absolute; right:25vw; top:22vh; width:9vw; height:9vw; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 68%); filter:blur(4px); z-index:2; pointer-events:none; }
+  .flare.f2 { right:21vw; top:57vh; width:4vw; height:4vw; opacity:.55; }
+  /* 云 */
+  .cloud { position:absolute; background:rgba(255,255,255,.92); border-radius:999px; z-index:1; box-shadow:0 12px 30px rgba(64,133,181,.14); filter:blur(.3px); }
+  .cloud::before, .cloud::after { content:""; position:absolute; background:inherit; border-radius:50%; }
+  .cloud::before { width:52%; aspect-ratio:1; left:12%; top:-58%; }
+  .cloud::after { width:38%; aspect-ratio:1; right:10%; top:-34%; }
+  .c1 { top:9vh; left:31vw; width:17vw; height:4.2vh; opacity:.95; }
+  .c2 { top:17vh; right:2vw; width:10vw; height:2.9vh; opacity:.82; transform:scale(.9); }
+  .c3 { top:31vh; left:7vw; width:11vw; height:3.2vh; opacity:.92; }
+  .c4 { top:12vh; left:58vw; width:7vw; height:2.2vh; opacity:.8; }
+  .c5 { top:39vh; right:26vw; width:6vw; height:2vh; opacity:.66; }
+  /* 远山与草坡 */
+  .hill { position:absolute; bottom:-18vh; border-radius:50%; z-index:1; }
+  .h1 { left:-18vw; width:86vw; height:56vh; background:linear-gradient(180deg,#93d29f 0%,#5fa878 55%,#438a65 100%); transform:rotate(-4deg); }
+  .h2 { right:-22vw; width:86vw; height:52vh; background:linear-gradient(180deg,#83c795 0%,#4f9d72 58%,#3a805c 100%); transform:rotate(5deg); }
+  .h3 { left:26vw; bottom:-28vh; width:64vw; height:46vh; background:linear-gradient(180deg,#a5dca8,#6ab37f 70%,#539a6f); transform:rotate(1deg); }
+  .tree { display:none; }
+  /* 飘浮的蒲公英与光点 */
+  .seed { position:absolute; z-index:3; color:#fff; text-shadow:0 0 10px rgba(255,255,255,.95); font-family:Georgia,serif; animation:drift 7s ease-in-out infinite alternate; pointer-events:none; }
+  .sd1 { left:53vw; top:25vh; font-size:16px; }
+  .sd2 { left:39vw; top:46vh; font-size:10px; animation-delay:-2s; opacity:.85; }
+  .sd3 { right:33vw; top:14vh; font-size:12px; animation-delay:-4s; }
+  .sd4 { left:64vw; top:66vh; font-size:9px; animation-delay:-1s; opacity:.8; }
+  .sd5 { right:2vw; top:37vh; font-size:14px; animation-delay:-3s; opacity:.75; }
+  @keyframes drift { from { transform:translate(0,0) rotate(0); } to { transform:translate(12px,-14px) rotate(14deg); } }
+
+  .top { position:absolute; left:7vw; top:5vh; z-index:10; display:flex; align-items:center; gap:12px; font-size:10.5px; font-weight:800; letter-spacing:.32em; color:#fff; text-shadow:0 1px 5px rgba(19,86,126,.45); }
+  .top .dot { width:7px; height:7px; border-radius:50%; background:#fff; box-shadow:0 0 0 4px rgba(255,255,255,.25); }
+  .top small { font-weight:600; letter-spacing:.2em; opacity:.85; }
+
+  .copy { position:absolute; left:7vw; top:12.5vh; z-index:6; width:47vw; max-width:640px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 14px 6px 11px; border-radius:999px; background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.92); color:var(--blue); font-size:11px; font-weight:800; letter-spacing:.16em; box-shadow:0 8px 20px rgba(28,107,151,.15); backdrop-filter:blur(6px); }
+  .eyebrow .fl { color:#f18ba3; font-size:13px; }
+  .title { display:flex; align-items:baseline; margin:2vh 0 0 -.055em; font-family:"STSong","Songti SC","SimSun","Songti TC",serif; font-weight:900; line-height:.95; letter-spacing:.01em; white-space:nowrap; filter:drop-shadow(0 10px 20px rgba(21,88,130,.2)); }
+  .t-niu { font-size:clamp(122px,14.3vw,208px); color:#fffdf7; text-shadow:0 5px 0 #2e7eaf, 0 11px 0 rgba(25,91,134,.4), 0 18px 30px rgba(21,82,122,.24); }
+  .t-zhi, .t-lian { font-size:clamp(112px,13.1vw,190px); color:#ffe694; margin-left:-.02em; text-shadow:0 5px 0 #2e7eaf, 0 11px 0 rgba(25,91,134,.4), 0 18px 30px rgba(21,82,122,.24); }
+  .title .spark { align-self:flex-start; margin:.15em 0 0 .12em; font-family:Georgia,serif; font-size:clamp(22px,2.4vw,38px); color:#fff7c9; text-shadow:0 0 14px rgba(255,241,160,.9); transform:rotate(12deg); display:inline-block; }
+  .subrow { display:flex; align-items:center; gap:13px; margin-top:1.1vh; width:min(27vw,330px); }
+  .subrow .rule { flex:1; height:1px; background:linear-gradient(90deg,rgba(24,92,132,0),rgba(24,92,132,.7)); }
+  .subrow .rule:last-child { background:linear-gradient(90deg,rgba(24,92,132,.7),rgba(24,92,132,0)); }
+  .subtitle { font-family:"STSong","Songti SC","SimSun",serif; font-size:clamp(16px,1.56vw,22px); font-weight:700; letter-spacing:.36em; padding-left:.36em; color:#134f77; white-space:nowrap; text-shadow:0 1px 0 rgba(255,255,255,.35); }
+  .tagline { margin:1vh 0 0; font-family:"KaiTi","STKaiti",serif; font-size:clamp(16px,1.5vw,21px); color:#14567d; letter-spacing:.05em; transform:rotate(-1.2deg); transform-origin:left center; width:fit-content; text-shadow:0 1px 0 rgba(255,255,255,.35); }
+  .lede { margin:2.1vh 0 2.3vh; font-size:clamp(12.5px,1.03vw,14.5px); line-height:1.95; color:#1d5374; letter-spacing:.03em; text-shadow:0 1px 0 rgba(255,255,255,.25); }
+  .lede b { color:#0f4568; font-weight:800; }
+
+  .menu { display:flex; flex-direction:column; align-items:flex-start; width:min(29vw,360px); }
+  .btn-start { width:100%; height:clamp(56px,8vh,74px); border-radius:999px; display:flex; align-items:center; justify-content:space-between; padding:0 27px 0 31px; color:#fff; font-size:clamp(17px,1.45vw,21px); font-weight:800; letter-spacing:.11em; background:linear-gradient(180deg,#59b9ef 0%,#2e8fd4 48%,#1d6fb4 100%); border:1px solid rgba(255,255,255,.75); box-shadow:0 9px 0 rgba(18,75,116,.5), 0 16px 28px rgba(16,71,110,.25), inset 0 2px 0 rgba(255,255,255,.48); transition:transform .2s ease, box-shadow .2s ease; text-shadow:0 1px 2px rgba(9,55,90,.35); }
+  .btn-start:hover { transform:translateY(-3px); box-shadow:0 12px 0 rgba(18,75,116,.5), 0 20px 30px rgba(16,71,110,.28), inset 0 2px 0 rgba(255,255,255,.5); }
+  .btn-start small { font-size:10px; letter-spacing:.36em; opacity:.8; }
+  .btn-continue { width:100%; height:clamp(44px,6.1vh,56px); margin-top:1.3vh; border-radius:999px; display:flex; align-items:center; justify-content:space-between; padding:0 26px 0 30px; background:rgba(255,255,255,.82); border:1px solid #fff; color:#1a5c85; font-size:clamp(13.5px,1.12vw,16px); font-weight:700; letter-spacing:.08em; box-shadow:0 10px 24px rgba(25,94,135,.16); transition:transform .2s ease, background .2s ease; }
+  .btn-continue:hover { background:#fff; transform:translateY(-1px); }
+  .btn-continue small { font-size:11px; font-weight:500; opacity:.6; }
+  .mini-links { display:flex; align-items:center; gap:11px; margin:1.6vh 0 0 12px; font-size:12px; color:#1e5c82; font-weight:600; }
+  .mini-links button { transition:color .18s ease; letter-spacing:.08em; }
+  .mini-links button:hover { color:#0e4470; }
+  .mini-links i { opacity:.45; font-style:normal; }
+  .footer-note { position:absolute; left:7vw; bottom:3.2vh; z-index:20; font-size:10.5px; letter-spacing:.14em; color:rgba(17,72,102,.7); font-weight:700; }
+
+  /* 右侧主视觉 */
+  .visual { position:absolute; right:0; top:0; width:53vw; height:100vh; z-index:3; pointer-events:none; }
+  .visual .halo { position:absolute; right:2vw; top:8vh; width:40vw; aspect-ratio:1; border-radius:50%; border:1px solid rgba(255,255,255,.55); box-shadow:0 0 0 24px rgba(255,255,255,.11), 0 0 0 70px rgba(255,255,255,.06); }
+  .visual .halo::before { content:""; position:absolute; inset:6%; border-radius:50%; border:1px dashed rgba(255,255,255,.65); }
+  .portrait-wrap { position:absolute; right:7vw; top:8.5vh; width:clamp(250px,28vw,410px); aspect-ratio:.78; z-index:4; filter:drop-shadow(0 26px 34px rgba(18,78,113,.32)); }
+  .portrait { position:relative; width:100%; height:100%; overflow:hidden; border-radius:48% 48% 24px 24px / 36% 36% 24px 24px; border:clamp(6px,.62vw,10px) solid rgba(255,255,255,.92); box-shadow:inset 0 0 0 1px rgba(120,186,220,.2); transform:rotate(1.4deg); background:#e5f2f6; }
+  .portrait img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:saturate(1.02) contrast(.98) brightness(1.06) sepia(.04); }
+  .portrait::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,247,213,.2) 0%,rgba(255,244,214,0) 28%,rgba(22,89,127,.08) 62%,rgba(17,64,96,.72) 100%); }
+  .caption { position:absolute; left:0; right:0; bottom:0; z-index:2; padding:0 clamp(16px,1.8vw,26px) clamp(16px,2.2vh,23px); color:#fffdf4; }
+  .caption .quote { font-family:"KaiTi","STKaiti",serif; font-weight:700; font-size:clamp(18px,1.6vw,24px); letter-spacing:.04em; text-shadow:0 2px 12px rgba(8,46,72,.7); }
+  .caption .by { display:block; margin-top:5px; font-size:10px; letter-spacing:.18em; opacity:.92; font-weight:600; }
+  .sun-spark { position:absolute; right:8vw; top:5.5vh; z-index:5; font-family:Georgia,serif; font-size:clamp(26px,2.6vw,42px); color:#fff9d8; text-shadow:0 0 18px rgba(255,242,166,.95); transform:rotate(12deg); }
+  .bubble { position:absolute; z-index:8; display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:16px 16px 16px 4px; background:rgba(255,255,255,.86); border:1px solid #fff; box-shadow:0 10px 24px rgba(28,105,145,.2); color:#1a5b82; font-size:clamp(11px,.96vw,13.5px); font-weight:700; letter-spacing:.04em; white-space:nowrap; backdrop-filter:blur(8px); }
+  .bubble::before { content:""; width:6px; height:6px; border-radius:50%; background:#f08ba3; flex:0 0 auto; }
+  .b1 { top:8vh; right:1.4vw; transform:rotate(3deg); font-size:clamp(16px,1.45vw,21px); padding:3px 14px; }
+  .b2 { top:36vh; left:1vw; transform:rotate(-2.5deg); }
+  .b3 { bottom:19vh; left:3vw; transform:rotate(2deg); }
+  .b4 { right:2vw; bottom:8.5vh; transform:rotate(-2deg); }
+  .caption-out { position:absolute; right:7.2vw; top:75.5vh; z-index:7; text-align:center; width:clamp(250px,28vw,410px); font-family:"KaiTi","STKaiti",serif; font-size:clamp(14px,1.22vw,17px); color:#134a6e; letter-spacing:.05em; text-shadow:0 1px 0 rgba(255,255,255,.45); transform:rotate(-1deg); white-space:nowrap; }
+  .skylark { position:absolute; z-index:2; color:#3a6c88; font-size:14px; opacity:.65; }
+  .sk1 { top:19vh; left:44vw; transform:rotate(-12deg); }
+  .sk2 { top:22vh; left:47vw; font-size:10px; transform:rotate(-6deg); }
+
+  @media (max-width: 840px) {
+    body.demo-f { overflow-y:auto; }
+    .stage { height:auto; min-height:100svh; padding-bottom:88px; }
+    .top { left:20px; top:20px; font-size:9.5px; gap:8px; letter-spacing:.22em; }
+    .top small { display:none; }
+    .copy { position:relative; left:auto; top:auto; width:auto; max-width:none; padding:64px 22px 0; }
+    .eyebrow { font-size:10px; padding:5px 11px; }
+    .title { margin-top:16px; }
+    .t-niu { font-size:clamp(118px,35vw,170px); }
+    .t-zhi, .t-lian { font-size:clamp(108px,32vw,160px); }
+    .subrow { width:220px; margin-top:8px; }
+    .subtitle { font-size:16px; }
+    .tagline { font-size:17px; margin-top:8px; }
+    .lede { font-size:13px; margin:14px 0 16px; }
+    .menu { width:100%; }
+    .btn-start { height:58px; font-size:18px; padding:0 24px; }
+    .btn-continue { height:48px; font-size:15px; margin-top:10px; padding:0 24px; }
+    .mini-links { margin:14px 0 0 10px; font-size:12px; }
+    .visual { position:relative; right:auto; top:auto; width:100%; height:62vh; min-height:440px; margin-top:4px; }
+    .portrait-wrap { right:11vw; top:4vh; width:min(62vw,270px); }
+    .visual .halo { right:-26vw; top:-8vh; width:105vw; }
+    .sun { right:-28vw; top:20vh; width:100vw; opacity:.8; }
+    .sun-spark { right:7vw; top:2vh; }
+    .b1 { top:0; right:2vw; }
+    .b2 { top:35%; left:1vw; }
+    .b3 { bottom:8%; left:1vw; }
+    .b4 { display:none; }
+    .caption-out { position:absolute; top:auto; bottom:1.5vh; right:auto; left:0; width:100%; font-size:13px; }
+    .cloud { opacity:.8; }
+    .footer-note { position:relative; left:auto; bottom:auto; padding:8px 22px 12px; }
+  }
+</style>
+</head>
+<body class="demo-f">
+  <main class="stage">
+    <div class="sun"></div><div class="flare"></div><div class="flare f2"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div><div class="cloud c5"></div>
+    <span class="skylark sk1">⌒</span><span class="skylark sk2">⌒</span>
+    <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+    <div class="tree t1"></div><div class="tree t2"></div>
+    <span class="seed sd1">✧</span><span class="seed sd2">✧</span><span class="seed sd3">✧</span><span class="seed sd4">✧</span><span class="seed sd5">✧</span>
+
+    <header class="top"><span class="dot"></span>MOO × CAMPUS LOVE STORY　<small>青春纯爱 AVG · 全年龄向</small></header>
+
+    <section class="copy">
+      <div class="eyebrow"><span class="fl">✿</span>校园纯爱 · 命运的那一天</div>
+      <h1 class="title" aria-label="牛之恋"><span class="t-niu">牛</span><span class="t-zhi">之</span><span class="t-lian">恋</span><span class="spark">✧</span></h1>
+      <div class="subrow"><span class="rule"></span><span class="subtitle">校园心动物语</span><span class="rule"></span></div>
+      <p class="tagline">——那个夏天，他把礼貌当成了心动。</p>
+      <p class="lede">你只是顺手帮他捡了个球。<br>那天傍晚，他发了人生中第一条关于“她”的抖音。而你，甚至没记住他的脸。</p>
+      <nav class="menu" aria-label="主菜单">
+        <button class="btn-start" data-demo-action="演示稿：这里会进入「开始新故事」"><span>开始新故事</span><small>S T A R T</small></button>
+        <button class="btn-continue" data-demo-action="演示稿：暂无存档"><span>继续游戏</span><small>暂无存档</small></button>
+        <div class="mini-links">
+          <button data-demo-action="演示稿：读档">读档</button><i>·</i>
+          <button data-demo-action="演示稿：结局图鉴">结局图鉴</button><i>·</i>
+          <button data-demo-action="演示稿：设置">设置</button>
+        </div>
+      </nav>
+    </section>
+
+    <section class="visual" aria-hidden="true">
+      <div class="halo"></div>
+      <span class="sun-spark">✦</span>
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <img src="assets/hero_outdoor.webp" alt="">
+          <div class="caption">
+            <div class="quote">“她说让我继续追。”</div>
+            <span class="by">—— 牛皓轩 · 自我攻略第 37 天</span>
+          </div>
+        </div>
+      </div>
+      <div class="caption-out">—— 那年夏天的风，吹来了他的妄想 ——</div>
+      <div class="bubble b1">？</div>
+      <div class="bubble b2">“她点了下头。她喜欢我。”</div>
+      <div class="bubble b3">没绷住</div>
+      <div class="bubble b4">牛主任又开始了</div>
+    </section>
+
+    <footer class="footer-note">UI DEMO F · 王道青春纯爱</footer>
+  </main>
+  <nav class="demo-nav" aria-label="方案切换"><a class="home" href="index.html">← 全部方案</a><span class="sep">|</span><a href="a.html">A 甜皮</a><a href="b.html">B 黑红</a><a href="c.html">C 手机</a><a href="d.html">D QQ空间</a><a href="e.html">E 混血</a><a href="f.html" class="active">F 纯爱</a><a href="g.html">G 雪夜</a><a href="h.html">H 文学部</a><a href="i.html">I 病娇</a><a href="j.html">J 复古</a><a href="k.html">K 和风</a><a href="l.html">L 古风</a><a href="m.html">M 科幻</a><a href="n.html">N 水彩</a><a href="o.html">O 漫画</a></nav>
+  <script src="demo.js"></script>
+</body>
+</html>

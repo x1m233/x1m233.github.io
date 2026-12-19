@@ -1,0 +1,33 @@
+{
+  "name": "moo-vn",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "牛之恋 · 竖屏/横屏校园视觉小说框架（牛皓轩）",
+  "scripts": {
+    "story:build": "tsx story/build.ts",
+    "dev:web": "vite",
+    "dev:server": "tsx watch server/src/index.ts",
+    "dev": "npm run story:build && concurrently -k -n web,api -c cyan,magenta \"vite\" \"tsx watch server/src/index.ts\"",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.server.json",
+    "build": "npm run story:build && npm run typecheck && vite build && tsc -p tsconfig.server.json",
+    "start": "node dist/server/index.js",
+    "preview": "vite preview",
+    "gen:placeholders": "node scripts/gen-placeholders.mjs && node scripts/gen-placeholders-wide.mjs && node scripts/gen-audio.mjs"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.10",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "concurrently": "^10.1.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vue-tsc": "^3.4.2"
+  }
+}

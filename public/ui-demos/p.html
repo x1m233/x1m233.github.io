@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 P · 印刷票根 · 只改按钮｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="title-base.css">
+<style>
+  /* ============================================================
+     方案 P · 印刷票根
+     布局、标题、右侧画框与信息位置保持原样；
+     只把「AI 味」最重的控件改成平涂印刷品：
+     - 去掉渐变 / 发光 / 扫光 / 玻璃模糊 / 大写拉字距
+     - 圆角药丸 → 票根式矩形 + 实色硬投影
+     - 玻璃气泡 → 纸片标签；玻璃卡片 → 实色小卡
+     ============================================================ */
+
+  .demo-p .e-top { letter-spacing: .14em; font-weight: 700; color: #a9868e; }
+  .demo-p .e-tag { letter-spacing: .08em; font-weight: 600; }
+  .demo-p .e-tag b { letter-spacing: .04em; margin-left: 3px; }
+
+  /* 眉标：不再用玻璃药丸 */
+  .demo-p .e-eyebrow {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #f0cdbd;
+    letter-spacing: .1em;
+    font-weight: 700;
+  }
+  .demo-p .e-eyebrow i {
+    width: 14px;
+    height: 2px;
+    border-radius: 0;
+    background: #e4577a;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* 主按钮：平涂票根 */
+  .demo-p .e-btn-start {
+    height: clamp(56px, 7.6cqh, 68px);
+    border-radius: 6px;
+    padding: 0 22px 0 24px;
+    gap: 10px;
+    justify-content: flex-start;
+    background: #e4577a;
+    color: #fff6ec;
+    font-size: clamp(17px, 1.42cqw, 20px);
+    font-weight: 800;
+    letter-spacing: .06em;
+    box-shadow: 0 4px 0 #8c2238;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .demo-p .e-btn-start::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2a0b14;
+    flex: 0 0 auto;
+    opacity: .55;
+  }
+  .demo-p .e-btn-start::after {
+    content: '→';
+    position: static;
+    width: auto;
+    height: auto;
+    margin-left: auto;
+    transform: none;
+    background: none;
+    animation: none;
+    font-size: 1.05em;
+    line-height: 1;
+    opacity: .9;
+  }
+  .demo-p .e-btn-start small {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    overflow: hidden;
+    text-indent: -999px;
+    border-left: 1px dashed rgba(255, 246, 236, .45);
+    font-size: 0;
+  }
+  .demo-p .e-btn-start:hover {
+    transform: translateY(-1px);
+    filter: none;
+    background: #ec627f;
+    box-shadow: 0 5px 0 #8c2238;
+  }
+  .demo-p .e-btn-start:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8c2238;
+  }
+
+  /* 次按钮：细线框，无玻璃 */
+  .demo-p .e-btn-continue {
+    height: clamp(44px, 5.8cqh, 52px);
+    margin-top: 10px;
+    border-radius: 6px;
+    padding: 0 22px 0 24px;
+    background: rgba(255, 241, 229, .04);
+    border: 1px solid rgba(255, 236, 219, .34);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #f3e2d8;
+    font-size: clamp(13.5px, 1.1cqw, 15.5px);
+    font-weight: 700;
+    letter-spacing: .05em;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .demo-p .e-btn-continue:hover:not(:disabled) {
+    background: rgba(255, 241, 229, .09);
+    border-color: rgba(255, 236, 219, .58);
+    transform: none;
+  }
+  .demo-p .e-btn-continue small {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    color: #b0919a;
+  }
+
+  /* 小链接与进度：正常字距，像页脚小字 */
+  .demo-p .e-mini-links {
+    margin: 14px 0 0 2px;
+    gap: 14px;
+    font-size: 12.5px;
+    letter-spacing: 0;
+    color: #c3a0a8;
+  }
+  .demo-p .e-mini-links button {
+    letter-spacing: .02em;
+    padding: 0 0 2px;
+    border-bottom: 1px solid transparent;
+  }
+  .demo-p .e-mini-links button:hover {
+    color: #fff1e5;
+    border-bottom-color: #e4b276;
+  }
+  .demo-p .e-mini-links i { opacity: .3; }
+  .demo-p .e-progress {
+    margin: 10px 0 0 2px;
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    color: #a4868f;
+  }
+  .demo-p .e-progress b { color: #f6d6ae; font-weight: 700; }
+
+  /* 右侧气泡：纸片标签 */
+  .demo-p .e-bubble {
+    border-radius: 3px;
+    background: #f4e6d7;
+    border: 1px solid rgba(58, 22, 32, .18);
+    color: #3a1620;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, .38);
+    font-weight: 700;
+    letter-spacing: .01em;
+  }
+  .demo-p .e-bubble::before { display: none; }
+  .demo-p .e-bubble.alt { border-radius: 3px; background: #f7ecdf; }
+  .demo-p .e-bubble.b1 {
+    background: #e4577a;
+    border-color: transparent;
+    color: #fff6ec;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, .4);
+  }
+
+  /* 黑料卡：实色小卡，不再磨砂 */
+  .demo-p .e-dossier {
+    border-radius: 4px;
+    background: #1b0a12;
+    border: 1px solid rgba(246, 214, 174, .24);
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, .38);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: rotate(-2.2deg);
+  }
+  .demo-p .e-d-head .e-seal {
+    border-radius: 3px;
+    background: #e4577a;
+    color: #fff6ec;
+    box-shadow: none;
+    font-weight: 700;
+  }
+  .demo-p .e-d-foot { color: #ffc0b4; }
+
+  /* 进度卡：实色小卡 + 平涂进度条 */
+  .demo-p .e-progress-card {
+    border-radius: 4px;
+    background: #1b0a12;
+    border: 1px solid rgba(246, 214, 174, .22);
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, .38);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: rotate(1.6deg);
+  }
+  .demo-p .e-bar { border-radius: 1px; height: 4px; }
+  .demo-p .e-bar i {
+    border-radius: 1px;
+    background: #e4577a;
+    box-shadow: none;
+  }
+
+  /* 右侧装饰适度收敛 */
+  .demo-p .e-title-main .e-title-dot { text-shadow: none; }
+  .demo-p .e-heart,
+  .demo-p .e-corner-star { text-shadow: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-p .e-btn-start,
+    .demo-p .e-btn-continue { transition: none; }
+  }
+</style>
+</head>
+<body class="demo-p">
+  <div class="app-backdrop">
+    <div class="device layout-landscape">
+      <div class="screen title-screen e-title">
+        <div class="e-bg" aria-hidden="true">
+          <div class="e-glow"></div>
+          <div class="e-big-heart">♥</div>
+          <span class="e-petal p1"></span><span class="e-petal p2"></span><span class="e-petal p3"></span><span class="e-petal p4"></span>
+        </div>
+
+        <header class="e-top">
+          <div class="e-brand">MOO · CAMPUS STORY</div>
+          <div class="e-tag">乙女游戏 · 校园心动篇 <b>／ CASE 0520</b></div>
+        </header>
+
+        <section class="e-copy">
+          <div class="e-eyebrow"><i></i>乙女游戏 · 校园心动篇章</div>
+          <h1 class="e-title-main" aria-label="牛之恋">
+            <span class="e-t-niu">牛</span><span class="e-t-zhi">之</span><span class="e-t-lian">恋</span>
+            <span class="e-title-dot">✦</span>
+          </h1>
+          <div class="e-subrow"><span class="e-rule"></span><span class="e-subtitle">校园心动物语</span><span class="e-rule"></span></div>
+          <p class="e-tagline">——他说是心动，你说是不熟。</p>
+          <p class="e-lede">你只是顺手帮他捡了个球，他连孩子名字都快想好了。<br><b>欢迎来到他的个人脑补剧场。</b></p>
+
+          <nav class="e-menu" aria-label="主菜单">
+            <button class="e-btn-start" type="button" data-demo-action="演示稿 P：进入「开始新故事」"><span>开始新故事</span><small>START</small></button>
+            <button class="e-btn-continue" type="button" data-demo-action="演示稿 P：暂无存档"><span>继续游戏</span><small>暂无存档</small></button>
+            <div class="e-mini-links">
+              <button type="button" data-demo-action="演示稿 P：读档">读档</button><i>·</i>
+              <button type="button" data-demo-action="演示稿 P：结局图鉴">结局图鉴</button><i>·</i>
+              <button type="button" data-demo-action="演示稿 P：设置">设置</button>
+            </div>
+            <div class="e-progress">已解锁结局 <b>0</b> / 10</div>
+          </nav>
+        </section>
+
+        <section class="e-visual" aria-hidden="true">
+          <div class="e-rose-glow"></div>
+          <div class="e-halo"></div>
+          <span class="e-heart h1">♥</span><span class="e-heart h2">♥</span><span class="e-heart h3">♥</span><span class="e-heart h4">♥</span><span class="e-heart h5">♥</span>
+
+          <div class="e-dossier">
+            <div class="e-d-head"><span class="e-seal">证</span>黑料相册<b>05 / 05</b></div>
+            <div class="e-d-row">兄弟群吹牛截图</div>
+            <div class="e-d-row">多线聊骚 · “在吗睡了吗”</div>
+            <div class="e-d-row">小号意淫日记 · 轩少不emo</div>
+            <div class="e-d-row">破防嘴臭 · “给脸不要脸”</div>
+            <div class="e-d-foot">全部到齐，可以照镜子了。</div>
+          </div>
+
+          <div class="e-frame-wrap">
+            <div class="e-ribbon">自封男主角<b>·</b>牛皓轩</div>
+            <div class="e-frame">
+              <div class="e-frame-inner">
+                <img src="/assets/images/title/e_hero.webp" alt="" draggable="false">
+                <span class="e-corner-star cs1">✦</span><span class="e-corner-star cs2">♡</span><span class="e-corner-star cs3">✧</span>
+                <div class="e-frame-caption">
+                  <div class="e-quote">“她说让我继续追。”</div>
+                  <span class="e-by">—— 牛皓轩 · 自我攻略第 37 天</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="e-mini-polaroid">
+            <img src="/assets/images/title/e_polaroid.webp" alt="" draggable="false"><span>第 1 天</span>
+          </div>
+
+          <div class="e-progress-card">
+            <div class="e-pt"><span>他的恋爱进度</span><b>99%</b></div>
+            <div class="e-bar"><i></i></div>
+            <div class="e-p2"><span>她的实际态度</span><b>不熟</b></div>
+          </div>
+
+          <div class="e-bubble b1">？</div>
+          <div class="e-bubble b2 alt">没绷住</div>
+          <div class="e-bubble b3">谁问你了</div>
+          <div class="e-bubble b4">牛主任又开始了</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <nav class="demo-nav" aria-label="方案切换">
+    <a class="home" href="index.html">← 全部方案</a><span class="sep">|</span>
+    <a href="p.html" class="active">P 票根</a><a href="q.html">Q 编辑部</a><a href="r.html">R 游戏菜单</a>
+  </nav>
+  <script src="demo.js"></script>
+  <script src="title-page.js"></script>
+</body>
+</html>

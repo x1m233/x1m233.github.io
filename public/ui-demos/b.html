@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 B · 黑红审判 · 公开处刑｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root {
+    --bg: #10060a;
+    --wine: #230912;
+    --red: #e63950;
+    --red-deep: #a1192f;
+    --pink: #ff648a;
+    --cream: #f8ebdb;
+    --ink: #0c0407;
+  }
+  html, body { height: 100%; }
+  body.demo-b { background: var(--bg); color: var(--cream); overflow: hidden; }
+  .stage {
+    position: relative; width: 100vw; height: 100vh; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(46% 62% at 76% 46%, rgba(166, 29, 52, .52) 0%, rgba(90, 12, 28, .25) 40%, rgba(16, 6, 10, 0) 72%),
+      radial-gradient(36% 46% at 8% 0%, rgba(120, 18, 42, .34) 0%, rgba(16, 6, 10, 0) 70%),
+      linear-gradient(122deg, #0e0509 0%, #15070c 44%, #200912 100%);
+  }
+  .stage::before { /* 半调网点 */
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(rgba(255, 232, 218, .12) 1px, transparent 1.2px); background-size: 6px 6px;
+    mask-image: linear-gradient(100deg, rgba(0, 0, 0, .1), #000 60%, rgba(0, 0, 0, .3));
+    -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, .1), #000 60%, rgba(0, 0, 0, .3));
+  }
+  .stage::after { /* 纸感颗粒 */
+    content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: .25; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  }
+  .beam { position: absolute; left: 44vw; top: -20vh; width: 34vw; height: 140vh; transform: rotate(24deg); background: linear-gradient(90deg, rgba(230, 57, 80, 0), rgba(230, 57, 80, .1) 38%, rgba(255, 100, 138, .2) 52%, rgba(230, 57, 80, .06) 64%, rgba(230, 57, 80, 0)); filter: blur(2px); pointer-events: none; z-index: 0; }
+  .watermark { position: absolute; left: 35.5vw; top: 1vh; z-index: 0; font-family: Impact, "Arial Black", "Microsoft YaHei", sans-serif; font-size: 88vh; line-height: 1; font-weight: 900; color: rgba(230, 57, 80, .065); transform: rotate(8deg); pointer-events: none; user-select: none; }
+
+  .top { position: absolute; left: 6vw; right: 5vw; top: 4.6vh; z-index: 20; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: .3em; color: #c99094; }
+  .top .brand { display: flex; align-items: center; gap: 10px; }
+  .top .brand::before { content: ""; width: 22px; height: 2px; background: var(--red); display: inline-block; }
+  .top .case b { color: var(--cream); font-weight: 800; letter-spacing: .12em; }
+  .top .case { letter-spacing: .13em; }
+
+  .copy { position: absolute; left: 6.4vw; top: 11.8vh; z-index: 10; width: 48vw; max-width: 660px; }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 800; color: var(--pink); letter-spacing: .3em; }
+  .kicker::before { content: ""; width: 30px; height: 1px; background: var(--pink); }
+  .title {
+    margin: 1.9vh 0 0 -0.055em; font-family: "Microsoft YaHei UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: clamp(112px, 13.6vw, 196px); font-weight: 900; line-height: .84; letter-spacing: -.07em; white-space: nowrap;
+    color: var(--cream); text-shadow: 5px 5px 0 var(--red), 10px 10px 0 #4d0b19, 14px 14px 34px rgba(0, 0, 0, .6);
+    position: relative;
+  }
+  .title .zhi { color: var(--red); text-shadow: 5px 5px 0 #340712, 9px 9px 0 #100407; display: inline-block; transform: rotate(-6deg) translateY(-.02em); margin: 0 -.015em; }
+  .reveal {
+    display: flex; align-items: center; gap: 12px; margin-top: 1.3vh; flex-wrap: wrap;
+    font-size: clamp(16px, 1.55vw, 22px); font-weight: 800; letter-spacing: .16em;
+  }
+  .strike { position: relative; color: #b98b8e; font-weight: 600; letter-spacing: .24em; }
+  .strike::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 3px; background: var(--red); transform: rotate(-3deg); box-shadow: 0 0 0 1px rgba(230, 57, 80, .2); }
+  .reveal .arrow { color: var(--red); font-family: Georgia, serif; font-weight: 400; }
+  .reveal .hand { font-family: "KaiTi", "STKaiti", "Kaiti SC", serif; font-weight: 700; letter-spacing: .08em; font-size: clamp(23px, 2.05vw, 30px); color: var(--cream); transform: rotate(-2deg); text-shadow: 0 0 22px rgba(230, 57, 80, .6); }
+  .tagline { margin: 2.2vh 0 0; font-size: clamp(12.5px, 1.03vw, 14.5px); color: #caa0a4; letter-spacing: .08em; line-height: 1.8; font-weight: 500; }
+  .tagline b { color: var(--pink); font-weight: 800; }
+
+  .divider { width: min(29vw, 400px); height: 1px; background: linear-gradient(90deg, rgba(230, 57, 80, .85), rgba(230, 57, 80, .1)); margin: 2.6vh 0 2.3vh; position: relative; }
+  .divider::before { content: ""; position: absolute; left: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
+
+  .menu { display: flex; flex-direction: column; align-items: flex-start; }
+  .cta {
+    position: relative; display: flex; align-items: center; gap: 18px; text-align: left;
+    width: min(31vw, 392px); height: clamp(56px, 8.1vh, 74px); padding: 0 22px 0 26px;
+    background: var(--red); color: #15060c; transform: skewX(-4deg);
+    box-shadow: 7px 7px 0 #6b1124, 12px 12px 0 rgba(0, 0, 0, .35);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .cta > * { transform: skewX(4deg); }
+  .cta:hover { transform: skewX(-4deg) translate(-2px, -2px); background: #f04a60; box-shadow: 10px 10px 0 #6b1124, 16px 16px 0 rgba(0, 0, 0, .35); }
+  .cta-main { font-size: clamp(19px, 1.65vw, 24px); font-weight: 900; letter-spacing: .14em; white-space: nowrap; }
+  .cta-side { font-size: 10px; font-weight: 800; letter-spacing: .12em; opacity: .72; line-height: 1.45; white-space: nowrap; }
+  .cta-arrow { margin-left: auto; font-family: Georgia, serif; font-size: 26px; font-weight: 400; line-height: 1; }
+  .links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 2.3vh; padding-top: 1.6vh; border-top: 1px solid rgba(248, 235, 219, .16); width: min(31vw, 392px); }
+  .links button { font-size: 12.5px; color: #cda6a9; letter-spacing: .12em; font-weight: 600; transition: .18s; position: relative; }
+  .links button:hover { color: var(--cream); }
+  .links button::before { content: "＋ "; color: var(--red); font-weight: 800; }
+
+  /* ---------- 右侧线索板 ---------- */
+  .board { position: absolute; right: 0; top: 0; width: 57vw; height: 100vh; z-index: 5; pointer-events: none; }
+  .red-glow { position: absolute; right: 4vw; top: 14vh; width: 38vw; height: 68vh; background: radial-gradient(ellipse at center, rgba(230, 57, 80, .32) 0%, rgba(230, 57, 80, .1) 42%, rgba(230, 57, 80, 0) 72%); filter: blur(22px); }
+  .thread { position: absolute; z-index: 2; height: 1px; background: linear-gradient(90deg, rgba(230, 57, 80, .0), rgba(230, 57, 80, .65) 20%, rgba(230, 57, 80, .65) 80%, rgba(230, 57, 80, 0)); transform-origin: left center; }
+  .th1 { width: 29vw; left: 10vw; top: 21vh; transform: rotate(23deg); }
+  .th2 { width: 24vw; left: 17vw; top: 53vh; transform: rotate(-17deg); }
+  .th3 { width: 20vw; left: 27vw; top: 14vh; transform: rotate(58deg); opacity: .6; }
+
+  .photo-main {
+    position: absolute; right: 8.5vw; top: 10.5vh; width: clamp(200px, 21.5vw, 318px); padding: clamp(8px, .65vw, 11px) clamp(8px, .65vw, 11px) clamp(36px, 5.4vh, 50px);
+    background: #f3e7d6; transform: rotate(3.2deg); z-index: 5;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, .58), 0 0 0 1px rgba(255, 255, 255, .25) inset;
+  }
+  .photo-main img { width: 100%; aspect-ratio: .815; object-fit: cover; object-position: 50% 27%; filter: grayscale(.12) contrast(1.09) saturate(.82) brightness(.92); }
+  .photo-main::before {
+    content: ""; position: absolute; top: -15px; left: 50%; width: 96px; height: 30px; transform: translateX(-50%) rotate(-3deg);
+    background: linear-gradient(180deg, rgba(230, 206, 186, .92), rgba(207, 180, 158, .86)); opacity: .88; box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+    clip-path: polygon(0 9%, 6% 0, 12% 11%, 18% 2%, 86% 8%, 92% 0, 97% 10%, 100% 5%, 99% 93%, 93% 100%, 87% 91%, 81% 100%, 8% 96%, 4% 100%, 0 91%);
+  }
+  .polaroid-note { position: absolute; left: 0; right: 0; bottom: clamp(8px, 1.2vh, 13px); text-align: center; font-family: "KaiTi", "STKaiti", "Kaiti SC", serif; font-weight: 700; font-size: clamp(15px, 1.32vw, 20px); color: #3d1820; letter-spacing: .04em; }
+  .polaroid-note b { color: var(--red-deep); font-family: Georgia, serif; font-weight: 400; }
+
+  .stamp { position: absolute; color: var(--red); border: 3px solid var(--red); font-weight: 900; text-align: center; letter-spacing: .16em; mix-blend-mode: multiply; opacity: .86; pointer-events: none; }
+  .stamp.big { right: -34px; top: 32%; padding: 5px 11px 4px 15px; font-size: clamp(21px, 2.2vw, 33px); border-width: 4px; transform: rotate(-17deg); border-radius: 4px; background: rgba(248, 235, 219, .12); text-shadow: 0 0 1px rgba(230, 57, 80, .4); box-shadow: inset 0 0 0 1px rgba(230, 57, 80, .45); z-index: 8; white-space: nowrap; }
+  .stamp.small { left: -22px; bottom: 13%; padding: 3px 8px; font-size: clamp(10px, .9vw, 13px); border-width: 2px; transform: rotate(-11deg); letter-spacing: .1em; background: rgba(248, 235, 219, .1); z-index: 8; white-space: nowrap; }
+
+  .photo-small { position: absolute; left: 1.5vw; bottom: 10.5vh; z-index: 6; width: clamp(96px, 9.2vw, 140px); padding: 6px 6px 24px; background: #eadbc6; transform: rotate(-7deg); box-shadow: 0 18px 34px rgba(0, 0, 0, .5); }
+  .photo-small img { width: 100%; aspect-ratio: 1 / 1.03; object-fit: cover; object-position: 50% 28%; filter: grayscale(.12) contrast(1.06) saturate(.8) brightness(.9); }
+  .photo-small span { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-family: "KaiTi", "STKaiti", serif; font-weight: 700; font-size: 12px; color: #4a1b23; }
+  .photo-small::before { content: ""; position: absolute; top: -9px; left: 50%; width: 42px; height: 19px; transform: translateX(-50%) rotate(4deg); background: rgba(230, 57, 80, .8); box-shadow: 0 2px 5px rgba(0, 0, 0, .25); opacity: .9; }
+
+  .ev-card {
+    position: absolute; z-index: 7; background: #f4e8d6; color: #2a1218; padding: 9px 12px 10px; min-width: 0;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .35) inset;
+    background-image: linear-gradient(rgba(42, 18, 24, .032) 1px, transparent 1px); background-size: 100% 16px;
+  }
+  .ev-card::before { content: ""; position: absolute; top: -8px; left: 18px; width: 38px; height: 16px; background: rgba(230, 57, 80, .78); transform: rotate(-4deg); box-shadow: 0 2px 4px rgba(0, 0, 0, .2); }
+  .ev-card .no { display: inline-block; font-size: 9px; font-weight: 900; letter-spacing: .12em; color: #f8ebdb; background: var(--red); padding: 2px 6px 2px 7px; margin-bottom: 5px; }
+  .ev-card b { display: block; font-size: clamp(12px, 1vw, 14px); font-weight: 900; letter-spacing: .06em; margin-bottom: 3px; }
+  .ev-card p { margin: 0; font-size: clamp(10px, .82vw, 11.5px); line-height: 1.55; color: #5c3840; font-weight: 600; }
+  .c1 { left: 1.2vw; top: 8.6vh; width: clamp(160px, 15.4vw, 226px); transform: rotate(-4.5deg); }
+  .c2 { left: -2vw; top: 38.5vh; width: clamp(170px, 17vw, 248px); transform: rotate(2.6deg); z-index: 8; }
+  .c3 { right: .8vw; top: 10.4vh; width: clamp(128px, 11vw, 164px); transform: rotate(4.5deg); z-index: 8; }
+  .c4 { right: .6vw; top: 64.5vh; width: clamp(128px, 11.4vw, 168px); transform: rotate(-3.4deg); }
+  .c5 { left: 13vw; bottom: 6vh; width: clamp(150px, 14.2vw, 210px); transform: rotate(3.2deg); z-index: 9; }
+
+  .shout { position: absolute; z-index: 9; padding: 5px 11px; border: 1.5px solid var(--cream); color: var(--cream); font-weight: 800; font-size: clamp(11px, .92vw, 13px); letter-spacing: .08em; background: rgba(16, 6, 10, .58); backdrop-filter: blur(4px); white-space: nowrap; box-shadow: 4px 4px 0 rgba(230, 57, 80, .85); }
+  .s1 { top: 3.8vh; right: 25vw; transform: rotate(-4deg); font-size: clamp(16px, 1.5vw, 22px); padding: 2px 12px; }
+  .s2 { bottom: 22.5vh; right: 17vw; transform: rotate(4deg); }
+  .s3 { top: 30vh; left: 14.2vw; transform: rotate(-3deg); color: #ff9daf; border-color: rgba(255, 157, 175, .7); }
+
+  .footer-note { position: absolute; left: 6.4vw; bottom: 3.2vh; z-index: 20; font-size: 10.5px; letter-spacing: .16em; color: #99666d; font-weight: 700; }
+
+  @media (max-width: 860px) {
+    body.demo-b { overflow-y: auto; }
+    .stage { height: auto; min-height: 100svh; padding-bottom: 88px; }
+    .top { left: 20px; right: 20px; top: 20px; font-size: 9px; letter-spacing: .16em; }
+    .watermark { font-size: 70vw; left: 40vw; top: 18vh; }
+    .copy { position: relative; left: auto; top: auto; width: auto; max-width: none; padding: 64px 22px 0; }
+    .kicker { font-size: 10px; letter-spacing: .2em; }
+    .title { font-size: clamp(108px, 32vw, 150px); text-shadow: 4px 4px 0 var(--red), 8px 8px 0 #4d0b19; margin-top: 16px; }
+    .reveal { font-size: 15px; gap: 8px; margin-top: 12px; }
+    .reveal .hand { font-size: 23px; }
+    .tagline { font-size: 12.5px; margin-top: 14px; }
+    .divider { width: 100%; margin: 16px 0 14px; }
+    .menu { width: 100%; }
+    .cta { width: 100%; max-width: 360px; height: 58px; gap: 12px; padding: 0 18px 0 22px; box-shadow: 5px 5px 0 #6b1124; }
+    .cta-main { font-size: 20px; }
+    .cta-side { font-size: 9px; }
+    .links { width: 100%; max-width: 360px; margin-top: 15px; gap: 12px 18px; }
+    .board { position: relative; width: 100%; height: 66vh; min-height: 470px; margin-top: 6px; }
+    .photo-main { right: 9vw; top: 5vh; width: min(56vw, 235px); }
+    .photo-small { left: 5vw; bottom: 10vh; width: 98px; }
+    .c1 { left: 2vw; top: 1vh; width: 160px; }
+    .c2 { left: -2vw; top: 43vh; width: 178px; }
+    .c3 { right: 1vw; top: 0; width: 126px; }
+    .c4 { right: 1vw; top: 65vh; width: 130px; }
+    .c5 { left: 28vw; bottom: 2vh; width: 164px; }
+    .s1 { top: 1vh; right: 33vw; }
+    .s2, .s3 { display: none; }
+    .footer-note { position: relative; left: auto; bottom: auto; padding: 8px 22px 12px; }
+  }
+</style>
+</head>
+<body class="demo-b">
+  <main class="stage">
+    <div class="beam"></div>
+    <div class="watermark">？</div>
+
+    <header class="top">
+      <div class="brand">MOO · CAMPUS STORY</div>
+      <div class="case">CASE FILE <b>NO. 0520</b> · 公开处刑</div>
+    </header>
+
+    <section class="copy">
+      <div class="kicker">乙女游戏 · 暗黑心动篇</div>
+      <h1 class="title">牛<span class="zhi">之</span>恋</h1>
+      <div class="reveal">
+        <span class="strike">校园心动物语</span>
+        <span class="arrow">→</span>
+        <span class="hand">校园处刑实录</span>
+      </div>
+      <p class="tagline">本故事纯属他个人脑补，如有雷同，<b>是他活该。</b></p>
+      <div class="divider"></div>
+      <nav class="menu" aria-label="主菜单">
+        <button class="cta" data-demo-action="演示稿：这里会进入「开庭 / 开始新故事」">
+          <span class="cta-main">开始旁听</span>
+          <span class="cta-side">开始新故事<br>START</span>
+          <span class="cta-arrow">→</span>
+        </button>
+        <div class="links">
+          <button data-demo-action="演示稿：继续吃瓜 = 继续游戏">继续吃瓜</button>
+          <button data-demo-action="演示稿：读档">读档</button>
+          <button data-demo-action="演示稿：黑料图鉴">黑料图鉴</button>
+          <button data-demo-action="演示稿：设置">设置</button>
+        </div>
+      </nav>
+    </section>
+
+    <section class="board" aria-hidden="true">
+      <div class="red-glow"></div>
+      <div class="thread th1"></div><div class="thread th2"></div><div class="thread th3"></div>
+
+      <div class="photo-main">
+        <img src="assets/hero_outdoor.webp" alt="">
+        <div class="polaroid-note">“她说让我继续追。” <b>♡</b></div>
+        <div class="stamp big">公开处刑</div>
+        <div class="stamp small">小丑竟是我自己</div>
+      </div>
+
+      <div class="photo-small">
+        <img src="assets/selfie_cam.webp" alt="">
+        <span>“成功了”</span>
+      </div>
+
+      <div class="ev-card c1"><span class="no">黑料 ①</span><b>兄弟群吹牛</b><p>“她对我死心塌地。”</p></div>
+      <div class="ev-card c2"><span class="no">黑料 ②</span><b>多线聊骚</b><p>“在吗 / 睡了吗 / 你觉得我这个人怎么样”</p></div>
+      <div class="ev-card c3"><span class="no">黑料 ③</span><b>小号日记</b><p>Day 37：她看了我三秒。</p></div>
+      <div class="ev-card c4"><span class="no">黑料 ④</span><b>破防嘴臭</b><p>“给脸不要脸。”</p></div>
+      <div class="ev-card c5"><span class="no">黑料 ⑤</span><b>官宣草稿</b><p>17:35 她感动落泪 → 17:40 发抖音：成功了</p></div>
+
+      <div class="shout s1">？</div>
+      <div class="shout s2">绷出来的吧</div>
+      <div class="shout s3">牛主任，烟点着了吗</div>
+    </section>
+
+    <footer class="footer-note">UI DEMO B · 黑红审判</footer>
+  </main>
+
+  <nav class="demo-nav" aria-label="方案切换"><a class="home" href="index.html">← 全部方案</a><span class="sep">|</span><a href="a.html">A 甜皮</a><a href="b.html" class="active">B 黑红</a><a href="c.html">C 手机</a><a href="d.html">D QQ空间</a><a href="e.html">E 混血</a><a href="f.html">F 纯爱</a><a href="g.html">G 雪夜</a><a href="h.html">H 文学部</a><a href="i.html">I 病娇</a><a href="j.html">J 复古</a><a href="k.html">K 和风</a><a href="l.html">L 古风</a><a href="m.html">M 科幻</a><a href="n.html">N 水彩</a><a href="o.html">O 漫画</a></nav>
+  <script src="demo.js"></script>
+</body>
+</html>

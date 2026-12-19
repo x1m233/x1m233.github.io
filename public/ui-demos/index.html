@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《牛之恋》UI 方向 Demo · 18 个封面方案</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+  html, body { min-height: 100%; }
+  body.demo-index {
+    background: #0b0a11; color: #f4f0ea; min-height: 100vh;
+    background-image:
+      radial-gradient(50% 44% at 92% 0%, rgba(255, 79, 125, .16) 0%, rgba(11, 10, 17, 0) 70%),
+      radial-gradient(44% 44% at 4% 80%, rgba(120, 92, 255, .14) 0%, rgba(11, 10, 17, 0) 70%),
+      radial-gradient(40% 40% at 42% 100%, rgba(53, 241, 255, .08) 0%, rgba(11, 10, 17, 0) 70%);
+    padding: 34px 28px 46px;
+  }
+  .wrap { width: min(1240px, 100%); margin: 0 auto; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+  .left .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 800; letter-spacing: .28em; color: #ff9ab1; }
+  .left .eyebrow::before { content: ""; width: 22px; height: 2px; background: #ff6f8f; border-radius: 2px; }
+  h1 { margin: 9px 0 0 -2px; font-size: clamp(26px, 2.7vw, 38px); line-height: 1.1; font-weight: 900; letter-spacing: -.02em; color: #fff; }
+  h1 span { color: #ff7a98; }
+  .sub { margin: 9px 0 0; font-size: 13px; line-height: 1.7; color: #a8a3b5; letter-spacing: .02em; }
+  .sub b { color: #ffd6c9; font-weight: 700; }
+  .right { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; padding-bottom: 3px; }
+  .pill-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #e6e0f4; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); transition: .2s ease; white-space: nowrap; }
+  .pill-link:hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 154, 177, .55); color: #fff; }
+  .pill-link.accent { background: linear-gradient(135deg, #ff8ba4, #ff5b7d); border-color: transparent; color: #fff; box-shadow: 0 8px 22px rgba(255, 91, 125, .26); }
+  .pill-link.accent:hover { filter: brightness(1.06); }
+
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; align-items: stretch; }
+  .card { position: relative; display: flex; flex-direction: column; background: #15131c; border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px; overflow: hidden; box-shadow: 0 18px 38px rgba(0, 0, 0, .35); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+  .card:hover { transform: translateY(-4px); border-color: rgba(255, 154, 177, .55); box-shadow: 0 26px 48px rgba(0, 0, 0, .48), 0 0 0 1px rgba(255, 154, 177, .12); }
+  .card.rec { border-color: rgba(255, 154, 177, .6); box-shadow: 0 18px 38px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 154, 177, .15), 0 0 36px rgba(255, 111, 143, .12); }
+  .thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #211a2a; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .card:hover .thumb img { transform: scale(1.045); }
+  .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 8, 14, 0) 55%, rgba(10, 8, 14, .5) 100%); pointer-events: none; }
+  .badge { position: absolute; z-index: 2; top: 8px; left: 8px; padding: 4px 8px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: .12em; color: #fff; background: rgba(16, 13, 22, .72); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(8px); }
+  .badge.rec { background: linear-gradient(135deg, #ff8ba4, #ff5b7d); border-color: transparent; box-shadow: 0 4px 14px rgba(255, 91, 125, .4); }
+  .open-hint { position: absolute; z-index: 2; right: 9px; bottom: 8px; font-size: 10px; font-weight: 700; color: #fff; background: rgba(16, 13, 22, .58); border: 1px solid rgba(255, 255, 255, .18); padding: 4px 8px; border-radius: 999px; opacity: 0; transform: translateY(4px); transition: .22s ease; backdrop-filter: blur(8px); }
+  .card:hover .open-hint { opacity: 1; transform: translateY(0); }
+  .body { display: flex; flex-direction: column; gap: 6px; padding: 11px 12px 13px; flex: 1; }
+  .code { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 800; letter-spacing: .16em; color: #ff9ab1; }
+  .code i { width: 6px; height: 6px; border-radius: 50%; background: #ff7b9b; display: inline-block; }
+  .card.b .code { color: #ff6a78; } .card.b .code i { background: #ff5e6e; }
+  .card.c .code { color: #72d5ff; } .card.c .code i { background: #46d7ff; }
+  .card.d .code { color: #ffe16f; } .card.d .code i { background: #ffe16f; }
+  .card.e .code { color: #f6d6ae; } .card.e .code i { background: #f6d6ae; }
+  .card.f .code { color: #a9ddff; } .card.f .code i { background: #a9ddff; }
+  .card.g .code { color: #c9dcec; } .card.g .code i { background: #c9dcec; }
+  .card.h .code { color: #ff8db3; } .card.h .code i { background: #ff8db3; }
+  .card.i .code { color: #ff5cc4; } .card.i .code i { background: #ff5cc4; }
+  .card.j .code { color: #ffcf7a; } .card.j .code i { background: #ffcf7a; }
+  .card.k .code { color: #ffd9a6; } .card.k .code i { background: #ffd9a6; }
+  .card.l .code { color: #b99a76; } .card.l .code i { background: #b99a76; }
+  .card.m .code { color: #65e6ff; } .card.m .code i { background: #65e6ff; }
+  .card.n .code { color: #e9a38c; } .card.n .code i { background: #e9a38c; }
+  .card.o .code { color: #ff7aa3; } .card.o .code i { background: #ff7aa3; }
+  .card.p .code { color: #ffc9a0; } .card.p .code i { background: #ffc9a0; }
+  .card.q .code { color: #fff1e5; } .card.q .code i { background: #e4577a; }
+  .card.r .code { color: #ff8fa6; } .card.r .code i { background: #ff8fa6; }
+  .card.p { background: #171017; }
+  .card.q { background: #1d0d14; }
+  .card.r { background: #170e13; }
+  .section-title { margin: 30px 0 13px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .section-title b { font-size: 17px; font-weight: 900; color: #fff; letter-spacing: .02em; }
+  .section-title span { font-size: 12px; color: #9c97ad; letter-spacing: .02em; }
+  .card.k { background: #171026; }
+  .card.l { background: #1b1813; }
+  .card.m { background: #0a1422; }
+  .card.n { background: #1c1916; }
+  .card.o { background: #1a171c; }
+  .card.h { background: #1e1820; }
+  .card.i { background: #130c1e; }
+  .card.j { background: #171029; }
+  .name { font-size: clamp(15px, 1.22vw, 18px); font-weight: 900; color: #fff; line-height: 1.3; letter-spacing: .01em; }
+  .tags { font-size: 10.5px; color: #9c97ad; letter-spacing: .04em; line-height: 1.5; }
+  .desc { font-size: 11.5px; line-height: 1.75; color: #c9c4d4; margin-top: 1px; }
+  .card.e .desc { color: #ebd9d0; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 10px; color: #8f8aa3; letter-spacing: .04em; }
+  .foot b { color: #ffd6c9; font-weight: 700; }
+  .foot .go { color: #fff; font-weight: 700; white-space: nowrap; }
+
+  .tips { margin-top: 19px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; color: #8f8aa3; letter-spacing: .03em; line-height: 1.7; }
+  .tips b { color: #cfc9dd; font-weight: 600; }
+  .tips i { font-style: normal; color: #ff7b9b; }
+
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .desc { font-size: 12px; }
+  }
+  @media (max-width: 760px) {
+    body.demo-index { padding: 22px 16px 34px; }
+    header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .right { padding-bottom: 0; flex-wrap: wrap; }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .thumb { aspect-ratio: 16 / 8.6; }
+    .name { font-size: 19px; }
+    .desc { font-size: 13px; }
+  }
+</style>
+</head>
+<body class="demo-index">
+  <div class="wrap">
+    <header>
+      <div class="left">
+        <div class="eyebrow">M O O · C U I D E A S</div>
+        <h1>《牛之恋》· <span>UI 方向 Demo</span></h1>
+        <p class="sub">同一个标题页，<b>18 种完全不同的气质</b>。A–E 是风格化探索，F–J 是偏 galgame 的主流派，K–O 又加了和风、古风、科幻、水彩、黑白漫画，P–R 是只改按钮的收敛版；点开任意一张看全屏演示，底部有切换条可以来回对比。</p>
+      </div>
+      <div class="right">
+        <a class="pill-link" href="../">← 回到当前游戏（旧封面）</a>
+        <a class="pill-link accent" href="e.html">直接看推荐方案 E →</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <a class="card a" href="a.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/a.webp" alt="方案 A 甜皮烂芯">
+          <span class="badge">A · 甜皮烂芯</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 A · 甜系乙女</div>
+          <div class="name">甜皮烂芯</div>
+          <div class="tags">奶油粉 · 玫瑰光 · 轻甜乙游封面</div>
+          <div class="desc">第一眼就是精致的乙女游戏封面：粉金标题、他的拍立得 C 位；细看评论是“？”和“没绷住”——糖衣是认真的，吐槽也是认真的。</div>
+          <div class="foot"><span>气质：<b>越甜越好笑</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card b" href="b.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/b.webp" alt="方案 B 黑红审判">
+          <span class="badge">B · 黑红审判</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 B · 公开处刑</div>
+          <div class="name">黑红审判</div>
+          <div class="tags">黑樱桃 · 朱红大字 · 线索板/印章/拍立得</div>
+          <div class="desc">把“公开处刑”直接做成犯罪现场海报：5 张黑料卡钉满板，他的照片盖着“不予受理”。</div>
+          <div class="foot"><span>气质：<b>最狠最像海报</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card c" href="c.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/c.webp" alt="方案 C 他的手机主页">
+          <span class="badge">C · 他的手机主页</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 C · 手机主页</div>
+          <div class="name">他的手机主页</div>
+          <div class="tags">暗夜霓虹 · 抖音个人主页 · 作品 12</div>
+          <div class="desc">封面就是他的抖音：自拍、4 个赞、134 获赞、0 个女朋友。网感最强，和游戏内手机玩法一体。</div>
+          <div class="foot"><span>气质：<b>最有网感</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card d" href="d.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/d.webp" alt="方案 D 千禧 QQ 空间">
+          <span class="badge">D · 千禧 QQ 空间</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 D · 伤痛文学</div>
+          <div class="name">千禧 QQ 空间</div>
+          <div class="tags">Y2K 霓虹 · 空间留言板 · 音乐盒 · 黄钻贵族</div>
+          <div class="desc">欢迎光临牛主任的伤感小窝：霓虹渐变大字、主人寄语、背景音乐《让时间倒流吧》，土酷得很认真。</div>
+          <div class="foot"><span>气质：<b>最有梗、最怀旧</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card e rec" href="e.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/e.webp" alt="方案 E A+B 混血推荐">
+          <span class="badge rec">★ 推荐 · E 混血</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 E · A+B 混血</div>
+          <div class="name">甜皮烂芯 · 黑红版</div>
+          <div class="tags">黑红底 · 玫瑰金画框 · 黑料相册 05/05 · 他的进度 99%</div>
+          <div class="desc">A 的精致乙游排版 + B 的黑红审判线索：玫瑰金画框里是他，旁边是“黑料相册”和“她的实际态度：不熟”。</div>
+          <div class="foot"><span>气质：<b>最贴“甜皮烂芯”</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card f" href="f.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/f.webp" alt="方案 F 王道青春纯爱">
+          <span class="badge">F · 王道纯爱</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 F · 王道 galgame</div>
+          <div class="name">湛蓝坡道</div>
+          <div class="tags">蓝天白云 · 草坡 · 古典衬线字 · 青春纯爱 AVG</div>
+          <div class="desc">最正统的 Key 社式开场：蓝天、云、绿色坡道、白色衬线标题，连按钮都像要开始一段命运般的邂逅——然后他把礼貌当成了心动。</div>
+          <div class="foot"><span>气质：<b>最正统 galgame</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card g" href="g.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/g.webp" alt="方案 G 白色相簿">
+          <span class="badge">G · 白色相簿</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 G · 雪夜致郁</div>
+          <div class="name">白色相簿</div>
+          <div class="tags">雪夜 · 冰蓝 · 细衬线 · 青春伤痛 AVG</div>
+          <div class="desc">冷蓝灰的雪景、落雪无声、她回的那句“有约了”被做成雪夜引语。又到了把不熟当成心动的季节。</div>
+          <div class="foot"><span>气质：<b>最致郁、最文艺</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card h" href="h.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/h.webp" alt="方案 H 心动文学部">
+          <span class="badge">H · 心动文学部</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 H · 电波系</div>
+          <div class="name">心动文学部</div>
+          <div class="tags">粉绿糖果 · 手账拼贴 · 波点 · 糖果系心动文学部</div>
+          <div class="desc">全员可爱的糖果色 galgame 社刊：拍立得、便利贴、歪歪扭扭的“她的好感度：0”，底部一行红色 ERROR 暴露一切。</div>
+          <div class="foot"><span>气质：<b>最萌、最电波</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card i" href="i.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/i.webp" alt="方案 I 病娇悬疑">
+          <span class="badge">I · 病娇悬疑</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 I · 病娇悬疑</div>
+          <div class="name">他在看着你</div>
+          <div class="tags">暗紫霓虹 · Glitch · 监控 REC · 执念模拟器</div>
+          <div class="desc">故障标题、REC 录制框、执念值 99/99；满屏都在复读“她看了我三秒，她一定喜欢我”。最疯的一版，也是最有乙游病娇味的。</div>
+          <div class="foot"><span>气质：<b>最疯、最压迫</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card j" href="j.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/j.webp" alt="方案 J 1996 复古像素">
+          <span class="badge">J · 1996 复古</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 J · 复古像素</div>
+          <div class="name">PC-98 像素</div>
+          <div class="tags">像素落日 · 16-bit 配色 · CRT 扫描线 · MOO SOFT 1996</div>
+          <div class="desc">传说中的 1996 年 PC-98 纯爱 AVG：像素落日、群山、角色立绘窗口和“▶ PRESS START”，把礼貌硬生生通关成真爱。</div>
+          <div class="foot"><span>气质：<b>最复古、最有年代感</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card k" href="k.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/k.webp" alt="方案 K 和风夏日祭">
+          <span class="badge">K · 和风夏日祭</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 K · 和风夏日祭</div>
+          <div class="name">烟火与妄想</div>
+          <div class="tags">夜祭 · 烟花 · 灯笼 · 鸟居 · 许愿短册</div>
+          <div class="desc">深蓝夜空炸开烟花，红灯笼与鸟居下挂着他的愿望短册：“希望她早点喜欢我 ♡”。夏祭的浪漫全给了他，她只负责站在旁边。</div>
+          <div class="foot"><span>气质：<b>最夏日祭、最和风</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card l" href="l.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/l.webp" alt="方案 L 古风墨韵">
+          <span class="badge">L · 古风墨韵</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 L · 古风乙女</div>
+          <div class="name">山水之间</div>
+          <div class="tags">宣纸 · 水墨远山 · 梅花 · 竖排书法 · 朱砂印</div>
+          <div class="desc">竖排书法“牛之恋”配朱砂“自封”印；圆月窗里是他，旁边题字“山有木兮木有枝，他悦我兮我不知”。最雅的一版，也最损。</div>
+          <div class="foot"><span>气质：<b>最古风、最有书卷气</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card m" href="m.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/m.webp" alt="方案 M 科幻恋爱系统">
+          <span class="badge">M · 科幻恋爱系统</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 M · 科幻 AVG</div>
+          <div class="name">目标锁定</div>
+          <div class="tags">HUD · 扫描框 · 青色全息 · 恋爱模拟系统</div>
+          <div class="desc">把封面做成恋爱模拟终端：目标牛皓轩，妄想值 100%，她的好感度 0%。系统建议：停止脑补，先去认识她。</div>
+          <div class="foot"><span>气质：<b>最科幻、最像 HUD</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card n" href="n.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/n.webp" alt="方案 N 水彩绘本">
+          <span class="badge">N · 水彩绘本</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 N · 治愈系绘本</div>
+          <div class="name">他的妄想绘本</div>
+          <div class="tags">水彩晕染 · 宣纸 · 手账便签 · 暖棕手写</div>
+          <div class="desc">“这是一本关于‘他以为’的绘本。第一页：她帮我捡了球。第二页：她一定喜欢我。”——全书由牛皓轩同学自费出版，印数 1 本。</div>
+          <div class="foot"><span>气质：<b>最治愈、最童话</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card o" href="o.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/o.webp" alt="方案 O 黑白漫画分镜">
+          <span class="badge">O · 黑白漫画</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 O · 恋爱喜剧漫画</div>
+          <div class="name">少女漫画？！</div>
+          <div class="tags">黑白分镜 · 网点纸 · 速度线 · 粉色专色 · 对白气泡</div>
+          <div class="desc">“少女漫画第 1 话，通常从捡球开始。但这部漫画的男主角有个问题——他把每一格分镜，都画成了自己的恋爱特写。”</div>
+          <div class="foot"><span>气质：<b>最漫画、最有冲击力</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-title">
+      <b>新增 · 只改按钮的收敛版 P–R</b>
+      <span>整体构图、标题、右侧画框都不动，只把「渐变药丸 / 玻璃模糊 / 扫光 / 英文拉字距」这些 AI 味最重的控件换掉，三版方向供挑。</span>
+    </div>
+    <div class="grid">
+      <a class="card p" href="p.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/p.webp" alt="方案 P 印刷票根">
+          <span class="badge">P · 印刷票根</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 P · 平涂印刷</div>
+          <div class="name">印刷票根</div>
+          <div class="tags">平涂玫瑰 · 实色硬影 · 纸片标签 · 去玻璃去扫光</div>
+          <div class="desc">主按钮改成实色票根 + 右侧箭头，次按钮细线框；右侧气泡变成纸片小标签，黑料卡和进度卡由磨砂玻璃改成实色小卡。改动最克制。</div>
+          <div class="foot"><span>气质：<b>最干净、最克制</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card q" href="q.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/q.webp" alt="方案 Q 编辑部红黑白">
+          <span class="badge">Q · 编辑部红黑白</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 Q · 杂志排版</div>
+          <div class="name">编辑部红黑白</div>
+          <div class="tags">纸白方角 · 油墨黑 · 红色硬影 · 档案卡</div>
+          <div class="desc">主按钮纸白底油墨字 + 红色硬投影，次按钮悬停反白；气泡是纸片或墨块，黑料卡变成纸白档案卡。去 AI 味最明显、最有设计感。</div>
+          <div class="foot"><span>气质：<b>最像人做的设计</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+
+      <a class="card r" href="r.html">
+        <div class="thumb">
+          <img width="720" height="405" loading="lazy" decoding="async" src="assets/shots/r.webp" alt="方案 R 复古游戏菜单">
+          <span class="badge">R · 复古游戏菜单</span>
+          <span class="open-hint">打开全屏 →</span>
+        </div>
+        <div class="body">
+          <div class="code"><i></i>方案 R · 老牌 Galgame</div>
+          <div class="name">复古游戏菜单</div>
+          <div class="tags">平涂玫瑰 · 菱形指示 · 低饱和线框 · 实色气泡</div>
+          <div class="desc">参考老牌视觉小说的主菜单：主按钮平涂描边加小菱形，小链接变成低饱和菜单条，气泡和卡片统一成实色细框，整体更沉稳。</div>
+          <div class="foot"><span>气质：<b>最有游戏味、最稳</b></span><span class="go">看全屏 →</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="tips">
+      <span><i>●</i> 建议电脑横屏看，效果就是上面截图的 16:9 比例</span>
+      <span><i>●</i> 每个 Demo 里的按钮都能点，会有演示提示</span>
+      <span><i>●</i> 把窗口缩窄或手机打开，能看到各方案的竖屏适配</span>
+      <span><i>●</i> 照片先用你给的原始素材占位，之后换成 AI 二传/定稿素材即可</span>
+    </div>
+  </div>
+</body>
+</html>

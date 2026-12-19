@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 L · 古风墨韵 · 山水之间｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --paper:#f0e4cc; --ink:#241c17; --ink-soft:#5e4b3d; --red:#b5332a; --gold:#9b7a4e; --jade:#526b61; }
+  html, body { height:100%; }
+  body.demo-l { background:#e9dcc3; color:var(--ink); overflow:hidden; font-family:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .stage { position:relative; width:100vw; height:100vh; overflow:hidden; isolation:isolate; background:radial-gradient(60% 80% at 82% 36%,rgba(255,249,235,.9) 0%,rgba(255,249,235,0) 70%),radial-gradient(44% 52% at 12% 8%,rgba(255,250,238,.8) 0%,rgba(255,250,238,0) 70%),linear-gradient(140deg,#f4ead6 0%,#ecdfc7 48%,#e3d2b6 100%); }
+  .stage::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.5; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E"); }
+  .stage::after { content:""; position:absolute; inset:0; z-index:40; pointer-events:none; background:radial-gradient(80% 80% at 50% 50%,rgba(255,255,255,0) 62%,rgba(84,58,34,.22) 100%); }
+  .sun { position:absolute; right:10vw; top:6vh; width:22vw; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 42% 38%,#fbeed8 0%,#f4d8b8 45%,#e8bc9e 72%,#e0ac92 100%); box-shadow:0 0 60px rgba(240,190,150,.45); opacity:.85; z-index:0; }
+  .wash { position:absolute; z-index:0; border-radius:50%; filter:blur(26px); opacity:.5; }
+  .w1 { width:34vw; height:24vw; left:20vw; top:2vh; background:radial-gradient(circle,rgba(176,195,180,.55),rgba(176,195,180,0) 70%); }
+  .w2 { width:30vw; height:22vw; right:2vw; bottom:6vh; background:radial-gradient(circle,rgba(196,172,130,.55),rgba(196,172,130,0) 70%); }
+  .mount { position:absolute; right:0; bottom:0; z-index:2; pointer-events:none; }
+  .m-far { width:66vw; height:30vh; background:linear-gradient(180deg,rgba(104,128,118,.36),rgba(104,128,118,.08)); clip-path:polygon(0 100%,0 76%,7% 64%,13% 70%,20% 48%,27% 62%,33% 54%,41% 70%,48% 50%,56% 66%,63% 58%,72% 74%,80% 52%,88% 66%,95% 56%,100% 66%,100% 100%); filter:blur(1px); }
+  .m-mid { width:58vw; height:25vh; background:linear-gradient(180deg,rgba(74,98,92,.5),rgba(74,98,92,.1)); clip-path:polygon(0 100%,0 72%,6% 58%,12% 70%,19% 44%,26% 62%,33% 52%,41% 70%,50% 44%,58% 66%,66% 54%,75% 72%,84% 50%,92% 68%,100% 56%,100% 100%); filter:blur(.4px); }
+  .m-near { width:48vw; height:20vh; background:linear-gradient(180deg,rgba(45,66,61,.7),rgba(32,48,45,.9)); clip-path:polygon(0 100%,0 76%,8% 58%,15% 72%,24% 46%,33% 68%,42% 54%,52% 72%,62% 48%,71% 68%,80% 56%,90% 72%,100% 60%,100% 100%); opacity:.85; }
+  .plum { position:absolute; right:0; top:0; width:34vw; height:70vh; z-index:2; opacity:.9; pointer-events:none; }
+  .birds { position:absolute; z-index:3; color:#62564a; opacity:.5; font-family:Georgia,serif; }
+  .bd1 { left:39vw; top:12vh; font-size:16px; transform:rotate(-8deg); }
+  .bd2 { left:43vw; top:17vh; font-size:11px; transform:rotate(-4deg); }
+  .inkdot { position:absolute; z-index:2; border-radius:50%; background:rgba(60,80,72,.25); }
+  .id1 { left:35vw; top:74vh; width:5px; height:5px; } .id2 { left:37vw; top:78vh; width:3px; height:3px; } .id3 { left:32vw; top:69vh; width:2px; height:2px; }
+
+  .top { position:absolute; left:6.8vw; right:5vw; top:4.6vh; z-index:30; display:flex; justify-content:space-between; align-items:center; font-size:10.5px; font-weight:700; letter-spacing:.3em; color:#745b43; }
+  .top .l { display:flex; align-items:center; gap:10px; }
+  .top .l::before { content:""; width:22px; height:1px; background:#8f6e4b; display:inline-block; }
+  .top .r { font-family:"KaiTi","STKaiti",serif; font-size:14px; font-weight:700; letter-spacing:.16em; color:#6e4f3a; }
+
+  .vtitle { position:absolute; left:6.6vw; top:9.5vh; z-index:12; display:flex; flex-direction:column; align-items:center; font-family:"KaiTi","STKaiti","STSong",serif; font-weight:700; font-size:clamp(108px,11.1vw,168px); line-height:1; color:#231b16; text-shadow:0 3px 0 rgba(255,250,238,.65), 0 12px 22px rgba(70,48,28,.16); }
+  .vtitle .ch { display:block; }
+  .vtitle .seal { position:absolute; right:-48px; bottom:12px; width:38px; height:78px; display:grid; place-items:center; background:linear-gradient(145deg,#c04135,#9e2824); color:#fbeee0; font-family:"KaiTi",serif; font-size:23px; font-weight:700; line-height:1.15; writing-mode:vertical-rl; letter-spacing:.04em; border-radius:4px; box-shadow:0 0 0 2px rgba(181,51,42,.25), 0 6px 12px rgba(80,30,20,.25); text-shadow:none; transform:rotate(3deg); }
+
+  .copy { position:absolute; left:22.8vw; top:11.8vh; z-index:10; width:34vw; max-width:480px; }
+  .eyebrow { display:flex; align-items:center; gap:10px; font-family:"STSong","Songti SC","SimSun",serif; font-size:12px; font-weight:700; letter-spacing:.28em; color:#6d4f3c; }
+  .eyebrow::before { content:""; width:26px; height:1px; background:#9b7a4e; display:inline-block; }
+  .eyebrow i { width:5px; height:5px; background:var(--red); border-radius:50%; display:inline-block; }
+  .subtitle { margin-top:2vh; font-family:"STSong","Songti SC","SimSun",serif; font-size:clamp(20px,1.95vw,27px); font-weight:700; letter-spacing:.34em; color:#33271f; }
+  .tagline { margin:1.5vh 0 0; font-family:"KaiTi","STKaiti",serif; font-size:clamp(18px,1.68vw,24px); color:#8c3f33; letter-spacing:.05em; font-weight:700; transform:rotate(-1.2deg); transform-origin:left center; width:fit-content; }
+  .lede { margin:2.2vh 0 2.1vh; font-size:clamp(12.5px,1.03vw,14.5px); line-height:2.05; color:#5c493a; letter-spacing:.035em; }
+  .lede b { color:#2f231c; font-weight:800; }
+  .brushline { width:min(22vw,280px); height:2px; background:linear-gradient(90deg,rgba(46,36,28,.72),rgba(46,36,28,.18) 68%,rgba(46,36,28,0)); border-radius:2px 60% 60% 2px; position:relative; margin-bottom:2.4vh; }
+  .brushline::after { content:""; position:absolute; right:22%; top:-2px; width:22px; height:5px; border-radius:50%; background:rgba(46,36,28,.25); filter:blur(1px); }
+  .menu { display:flex; flex-direction:column; align-items:flex-start; width:min(26vw,330px); }
+  .btn-start { width:100%; height:clamp(54px,7.7vh,68px); border-radius:5px; display:flex; align-items:center; justify-content:space-between; padding:0 24px 0 28px; color:#f7ecd7; font-family:"STSong","Songti SC","SimSun",serif; font-size:clamp(17px,1.44vw,21px); font-weight:700; letter-spacing:.2em; background:linear-gradient(135deg,#332b25 0%,#1d1714 55%,#2d211b 100%); border:1px solid #8c6d49; box-shadow:0 12px 26px rgba(56,38,22,.32), inset 0 1px 0 rgba(255,235,200,.18); transition:transform .2s ease, box-shadow .2s ease; }
+  .btn-start:hover { transform:translateY(-2px); box-shadow:0 16px 30px rgba(56,38,22,.38), inset 0 1px 0 rgba(255,235,200,.25); }
+  .btn-start small { font-family:"STSong","SimSun",serif; font-size:10.5px; letter-spacing:.32em; opacity:.65; font-weight:400; }
+  .btn-start .dot { width:8px; height:8px; border-radius:50%; background:var(--red); box-shadow:0 0 0 3px rgba(181,51,42,.2); margin-right:11px; display:inline-block; vertical-align:1px; }
+  .btn-continue { width:100%; height:clamp(42px,5.8vh,52px); margin-top:1.2vh; border-radius:5px; display:flex; align-items:center; justify-content:space-between; padding:0 24px 0 28px; background:rgba(255,250,240,.38); border:1px solid rgba(112,82,54,.45); color:#4e3a2b; font-family:"STSong","Songti SC","SimSun",serif; font-size:clamp(13.5px,1.08vw,15.5px); font-weight:700; letter-spacing:.14em; backdrop-filter:blur(4px); transition:background .2s ease, border-color .2s ease; }
+  .btn-continue:hover { background:rgba(255,250,240,.7); border-color:rgba(112,82,54,.8); }
+  .btn-continue small { font-family:"Microsoft YaHei",sans-serif; font-size:10.5px; font-weight:400; opacity:.6; letter-spacing:.04em; }
+  .mini-links { display:flex; align-items:center; gap:11px; margin:1.7vh 0 0 8px; font-family:"STSong","SimSun",serif; font-size:12.5px; color:#6c503b; }
+  .mini-links button { transition:color .18s ease; letter-spacing:.08em; }
+  .mini-links button:hover { color:#a6342a; }
+  .mini-links i { opacity:.45; font-style:normal; }
+  .footer-note { position:absolute; left:6.8vw; bottom:3.2vh; z-index:30; font-size:10.5px; letter-spacing:.13em; color:#7b614b; font-weight:600; }
+
+  .visual { position:absolute; right:0; top:0; width:55vw; height:100vh; z-index:4; pointer-events:none; }
+  .outer-ring { position:absolute; right:5.7vw; top:5.4vh; width:30.2vw; aspect-ratio:1; border-radius:50%; border:1px solid rgba(108,82,54,.42); z-index:4; }
+  .outer-ring::before { content:""; position:absolute; inset:-11px; border-radius:50%; border:1px dashed rgba(108,82,54,.3); }
+  .outer-ring::after { content:""; position:absolute; inset:9%; border-radius:50%; border:1px solid rgba(108,82,54,.22); }
+  .moon-window { position:absolute; right:8.2vw; top:8.3vh; width:clamp(250px,25.6vw,372px); aspect-ratio:1; z-index:6; padding:9px; border-radius:50%; background:linear-gradient(145deg,#f1e2c8,#c8ad83 40%,#8a6a45 78%,#e7d2ae); box-shadow:0 26px 46px rgba(64,44,24,.33), inset 0 0 0 1px rgba(255,248,232,.6), inset 0 0 0 5px rgba(72,52,34,.28); transform:rotate(-1.4deg); }
+  .moon-inner { position:relative; width:100%; height:100%; border-radius:50%; overflow:hidden; background:#d6c4a6; box-shadow:inset 0 0 0 2px rgba(50,36,24,.55); }
+  .moon-inner img { width:100%; height:100%; object-fit:cover; object-position:50% 28%; filter:sepia(.24) saturate(.88) contrast(1.02) brightness(.98); }
+  .moon-inner::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,239,205,.16) 0%,rgba(35,22,12,0) 32%,rgba(35,22,12,.05) 56%,rgba(30,18,12,.86) 100%); }
+  .moon-cap { position:absolute; left:0; right:0; bottom:0; z-index:3; text-align:center; padding:0 22px 36px; }
+  .moon-cap .q { font-family:"KaiTi","STKaiti",serif; font-weight:700; font-size:clamp(17px,1.44vw,21px); color:#fff3df; letter-spacing:.03em; text-shadow:0 2px 10px rgba(0,0,0,.7); }
+  .moon-cap .by { display:block; margin-top:5px; font-size:10px; letter-spacing:.16em; color:#e8cba4; opacity:.9; }
+  .red-seal { position:absolute; right:4.2vw; top:53vh; z-index:8; width:44px; height:44px; display:grid; place-items:center; background:linear-gradient(145deg,#c44234,#9e2824); color:#fff2df; font-family:"KaiTi","STKaiti",serif; font-size:17px; font-weight:700; line-height:1.05; text-align:center; border-radius:4px; transform:rotate(5deg); box-shadow:0 6px 12px rgba(80,26,18,.3); opacity:.92; }
+  .inscription { position:absolute; right:1.6vw; top:25vh; z-index:8; writing-mode:vertical-rl; text-orientation:upright; font-family:"KaiTi","STKaiti",serif; font-weight:700; font-size:clamp(14px,1.25vw,18px); color:#3d2e25; letter-spacing:.18em; line-height:2.1; text-shadow:0 1px 0 rgba(255,250,240,.5); white-space:nowrap; }
+  .inscription b { color:#a6342a; font-weight:700; }
+  .tag { position:absolute; z-index:9; display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:4px; background:rgba(250,243,228,.82); border:1px solid rgba(108,82,54,.32); color:#5b4433; font-family:"KaiTi","STKaiti",serif; font-weight:700; font-size:clamp(12px,1.05vw,14px); letter-spacing:.05em; white-space:nowrap; box-shadow:0 10px 22px rgba(70,50,30,.16); backdrop-filter:blur(4px); }
+  .tag::before { content:""; width:6px; height:6px; border-radius:50%; background:#a6342a; display:inline-block; }
+  .tg1 { top:10vh; left:1vw; transform:rotate(-3deg); font-family:"Georgia",serif; font-size:17px; padding:4px 12px; }
+  .tg2 { top:38vh; left:1.8vw; transform:rotate(2deg); }
+  .tg3 { bottom:21vh; right:1.8vw; transform:rotate(-2deg); }
+  .tg4 { bottom:9vh; right:4.6vw; transform:rotate(2deg); }
+  .tg5 { top:5.5vh; right:33.8vw; transform:rotate(3deg); font-size:12px; }
+
+  @media (max-width: 880px) {
+    body.demo-l { overflow-y:auto; }
+    .stage { height:auto; min-height:100svh; padding-bottom:88px; }
+    .top { left:20px; right:20px; top:18px; font-size:9px; gap:8px; letter-spacing:.16em; }
+    .top .r { font-size:11px; }
+    .vtitle { position:relative; left:auto; top:auto; flex-direction:row; align-items:flex-start; gap:0; margin:0; padding:54px 20px 0; font-size:clamp(96px,28vw,136px); }
+    .vtitle .seal { position:static; width:30px; height:58px; font-size:16px; margin-left:10px; margin-top:8px; }
+    .copy { position:relative; left:auto; top:auto; width:auto; max-width:none; padding:10px 20px 0; }
+    .eyebrow { font-size:10.5px; letter-spacing:.16em; }
+    .subtitle { font-size:19px; margin-top:12px; letter-spacing:.24em; }
+    .tagline { font-size:18px; margin-top:10px; }
+    .lede { font-size:13px; line-height:1.9; margin:14px 0 14px; }
+    .brushline { width:70%; margin-bottom:15px; }
+    .menu { width:100%; max-width:330px; }
+    .btn-start { height:54px; font-size:18px; padding:0 20px; }
+    .btn-continue { height:44px; font-size:14px; margin-top:10px; padding:0 20px; }
+    .mini-links { margin:14px 0 0 6px; font-size:12px; }
+    .visual { position:relative; right:auto; top:auto; width:100%; height:68vh; min-height:470px; margin-top:6px; }
+    .moon-window { right:12vw; top:4vh; width:min(62vw,270px); }
+    .outer-ring { right:7vw; top:1vh; width:75vw; height:75vw; aspect-ratio:auto; }
+    .sun { right:-16vw; top:20vh; width:64vw; }
+    .plum { width:70vw; height:60vh; opacity:.65; }
+    .inscription { right:2vw; top:34vh; font-size:13px; }
+    .red-seal { right:4vw; top:66vh; width:36px; height:36px; font-size:14px; }
+    .tag { font-size:11px; padding:6px 9px; }
+    .tg1 { top:1vh; left:2vw; } .tg2 { top:38%; left:1vw; } .tg3 { bottom:10%; right:1vw; } .tg4, .tg5 { display:none; }
+    .mount { opacity:.8; } .m-far { width:100vw; } .m-mid { width:100vw; } .m-near { width:100vw; }
+    .footer-note { position:relative; left:auto; bottom:auto; padding:6px 20px 10px; }
+  }
+</style>
+</head>
+<body class="demo-l">
+  <main class="stage">
+    <div class="sun"></div><div class="wash w1"></div><div class="wash w2"></div>
+    <div class="mount m-far"></div><div class="mount m-mid"></div><div class="mount m-near"></div>
+    <span class="birds bd1">⌒</span><span class="birds bd2">⌒</span>
+    <span class="inkdot id1"></span><span class="inkdot id2"></span><span class="inkdot id3"></span>
+    <svg class="plum" viewBox="0 0 500 620" aria-hidden="true">
+      <g fill="none" stroke="#3d2d25" stroke-linecap="round">
+        <path d="M510 20 C430 80 430 130 350 170 C300 196 290 230 230 250 C180 270 170 320 120 340" stroke-width="9" opacity=".8"/>
+        <path d="M355 168 C370 120 410 100 430 60" stroke-width="5" opacity=".7"/>
+        <path d="M292 222 C240 190 200 190 150 150 C130 135 110 120 80 110" stroke-width="6" opacity=".7"/>
+        <path d="M230 252 C200 280 160 280 120 300" stroke-width="4" opacity=".65"/>
+        <path d="M180 280 C190 330 170 360 130 390" stroke-width="4" opacity=".55"/>
+      </g>
+      <g fill="#b43c34">
+        <circle cx="432" cy="86" r="12"/><circle cx="448" cy="68" r="8"/><circle cx="414" cy="62" r="9"/><circle cx="408" cy="108" r="7"/>
+        <circle cx="338" cy="190" r="11"/><circle cx="318" cy="206" r="8"/><circle cx="288" cy="184" r="8"/>
+        <circle cx="250" cy="236" r="10"/><circle cx="232" cy="214" r="7"/><circle cx="206" cy="200" r="9"/><circle cx="184" cy="168" r="8"/><circle cx="158" cy="160" r="10"/><circle cx="134" cy="138" r="7"/><circle cx="104" cy="122" r="8"/><circle cx="86" cy="108" r="6"/>
+        <circle cx="150" cy="300" r="9"/><circle cx="126" cy="318" r="7"/><circle cx="160" cy="340" r="7"/>
+        <circle cx="188" cy="366" r="8"/><circle cx="142" cy="386" r="9"/><circle cx="122" cy="402" r="6"/>
+      </g>
+      <g fill="#e9b6a7" opacity=".85">
+        <circle cx="432" cy="86" r="4"/><circle cx="338" cy="190" r="4"/><circle cx="250" cy="236" r="4"/><circle cx="158" cy="160" r="4"/><circle cx="150" cy="300" r="3"/><circle cx="142" cy="386" r="3"/>
+      </g>
+    </svg>
+
+    <header class="top"><div class="l">MOO · CAMPUS STORY</div><div class="r">古风乙女 · 墨色篇</div></header>
+
+    <h1 class="vtitle" aria-label="牛之恋"><span class="ch">牛</span><span class="ch">之</span><span class="ch">恋</span><span class="seal">自封</span></h1>
+
+    <section class="copy">
+      <div class="eyebrow"><i></i>乙女游戏 · 山水之间</div>
+      <div class="subtitle">校园心动物语</div>
+      <p class="tagline">——他说是前世的缘，你说是不熟。</p>
+      <p class="lede">开学第一天，你只是顺手帮他捡了个球。<br>他却在私密小号写下：<b>“今日得一知己，莫非天定？”</b><br>从此，他的脑内多了一部八十集古装大戏——而你，连他叫什么都还没记住。</p>
+      <div class="brushline"></div>
+      <nav class="menu" aria-label="主菜单">
+        <button class="btn-start" data-demo-action="演示稿：这里会进入「开始新故事」"><span><i class="dot"></i>开始新故事</span><small>S T A R T</small></button>
+        <button class="btn-continue" data-demo-action="演示稿：暂无存档"><span>继续游戏</span><small>暂无存档</small></button>
+        <div class="mini-links">
+          <button data-demo-action="演示稿：读档">读档</button><i>·</i>
+          <button data-demo-action="演示稿：结局图鉴">结局图鉴</button><i>·</i>
+          <button data-demo-action="演示稿：设置">设置</button>
+        </div>
+      </nav>
+    </section>
+
+    <section class="visual" aria-hidden="true">
+      <div class="outer-ring"></div>
+      <div class="tag tg1">？</div>
+      <div class="tag tg2">没绷住</div>
+      <div class="tag tg3">谁问你了</div>
+      <div class="tag tg4">牛主任又开始了</div>
+      <div class="tag tg5">她：我们真的不熟</div>
+
+      <div class="moon-window">
+        <div class="moon-inner">
+          <img src="assets/hero_outdoor.webp" alt="">
+          <div class="moon-cap">
+            <div class="q">“今日得一知己，莫非天定？”</div>
+            <span class="by">—— 牛皓轩 · 私密小号 · 第 1 天</span>
+          </div>
+        </div>
+      </div>
+      <div class="inscription">山有木兮木有枝<br><b>他悦我兮我不知</b></div>
+      <div class="red-seal">妄<br>想</div>
+    </section>
+
+    <footer class="footer-note">UI DEMO L · 古风墨韵</footer>
+  </main>
+  <nav class="demo-nav" aria-label="方案切换"><a class="home" href="index.html">← 全部方案</a><span class="sep">|</span><a href="a.html">A 甜皮</a><a href="b.html">B 黑红</a><a href="c.html">C 手机</a><a href="d.html">D QQ空间</a><a href="e.html">E 混血</a><a href="f.html">F 纯爱</a><a href="g.html">G 雪夜</a><a href="h.html">H 文学部</a><a href="i.html">I 病娇</a><a href="j.html">J 复古</a><a href="k.html">K 和风</a><a href="l.html" class="active">L 古风</a><a href="m.html">M 科幻</a><a href="n.html">N 水彩</a><a href="o.html">O 漫画</a></nav>
+  <script src="demo.js"></script>
+</body>
+</html>

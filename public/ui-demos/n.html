@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 N · 水彩绘本 · 他的妄想绘本｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+  :root { --paper:#fdf6e8; --brown:#5b3b2b; --brown-soft:#8a6a55; --terra:#d6735a; --peach:#f3a58d; --butter:#ffe39a; --sage:#a7cfb1; --sky:#b3d8e8; }
+  html, body { height:100%; }
+  body.demo-n { background:#f9f0df; color:var(--brown); overflow:hidden; font-family:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .stage { position:relative; width:100vw; height:100vh; overflow:hidden; isolation:isolate; background:linear-gradient(135deg,#fdf8ec 0%,#faefdd 44%,#f6e7d1 100%); }
+  .stage::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.5; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E"); }
+  .wash { position:absolute; z-index:0; border-radius:50%; filter:blur(22px); pointer-events:none; }
+  .w1 { width:42vw; height:42vw; right:-6vw; top:-12vw; background:radial-gradient(circle,rgba(255,218,178,.75) 0%,rgba(255,218,178,0) 68%); }
+  .w2 { width:34vw; height:34vw; left:-10vw; bottom:-12vw; background:radial-gradient(circle,rgba(190,228,204,.72) 0%,rgba(190,228,204,0) 68%); }
+  .w3 { width:28vw; height:28vw; right:28vw; bottom:-6vw; background:radial-gradient(circle,rgba(255,210,205,.6) 0%,rgba(255,210,205,0) 68%); }
+  .w4 { width:24vw; height:24vw; left:26vw; top:-6vw; background:radial-gradient(circle,rgba(190,222,240,.55) 0%,rgba(190,222,240,0) 68%); }
+  .w5 { width:20vw; height:20vw; right:12vw; top:44vh; background:radial-gradient(circle,rgba(255,233,172,.55) 0%,rgba(255,233,172,0) 68%); }
+  .stage::after { content:""; position:absolute; inset:0; z-index:40; pointer-events:none; background:radial-gradient(82% 82% at 50% 50%,rgba(255,250,238,0) 62%,rgba(130,92,60,.18) 100%); }
+  .doodle { position:absolute; z-index:4; pointer-events:none; user-select:none; }
+  .d1 { left:43vw; top:8vh; color:#f1b78c; font-family:Georgia,serif; font-size:26px; transform:rotate(12deg); }
+  .d2 { left:38vw; top:64vh; color:#e89e8b; font-family:Georgia,serif; font-size:20px; transform:rotate(-14deg); }
+  .d3 { right:3.2vw; top:13vh; color:#e5b351; font-family:Georgia,serif; font-size:22px; transform:rotate(8deg); }
+  .d4 { left:34vw; top:29vh; color:#9fc8ad; font-family:Georgia,serif; font-size:16px; transform:rotate(-8deg); }
+  .d5 { right:2.4vw; bottom:22vh; color:#e9a08e; font-family:Georgia,serif; font-size:24px; transform:rotate(10deg); }
+  .d6 { left:9vw; bottom:21vh; color:#b0cfd9; font-family:Georgia,serif; font-size:16px; transform:rotate(6deg); }
+  .cloud { position:absolute; z-index:2; width:120px; height:38px; background:rgba(255,255,255,.72); border-radius:999px; filter:blur(.3px); pointer-events:none; }
+  .cloud::before { content:""; position:absolute; width:58px; height:58px; border-radius:50%; background:inherit; left:18px; top:-28px; }
+  .cloud::after { content:""; position:absolute; width:42px; height:42px; border-radius:50%; background:inherit; right:16px; top:-18px; }
+  .cl1 { top:8vh; left:38vw; transform:scale(.72); opacity:.8; }
+  .cl2 { top:18vh; right:3vw; transform:scale(.55); opacity:.6; }
+  .leaf { position:absolute; z-index:3; width:18px; height:10px; border-radius:0 100% 0 100%; background:#a7cfb1; opacity:.7; transform:rotate(-30deg); }
+  .lf1 { left:49vw; top:18vh; } .lf2 { left:47vw; top:70vh; transform:rotate(28deg); background:#e7b7a6; } .lf3 { right:32vw; top:12vh; transform:rotate(45deg); background:#a7cfb1; width:12px; height:7px; }
+
+  .top { position:absolute; left:7vw; right:5vw; top:4.7vh; z-index:30; display:flex; justify-content:space-between; align-items:center; font-size:10.5px; font-weight:700; letter-spacing:.26em; color:#9a755f; }
+  .top .l { display:flex; align-items:center; gap:9px; }
+  .top .l::before { content:"✿"; color:#e29a84; font-size:14px; letter-spacing:0; }
+  .top .r { font-family:"KaiTi","STKaiti",serif; font-size:13px; font-weight:700; letter-spacing:.12em; color:#8e6a53; }
+
+  .copy { position:absolute; left:7vw; top:11.6vh; z-index:20; width:46vw; max-width:630px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 15px 6px 12px; border-radius:999px; background:rgba(255,252,243,.8); border:1.5px solid #e1bc9d; color:#996149; font-size:11px; font-weight:700; letter-spacing:.15em; box-shadow:0 6px 14px rgba(140,100,70,.12); }
+  .eyebrow i { color:#e08c6c; font-style:normal; font-size:13px; }
+  .title { display:flex; align-items:baseline; margin:1.8vh 0 0 -.045em; white-space:nowrap; }
+  .title .ch { position:relative; display:inline-block; z-index:0; font-family:"KaiTi","STKaiti","STSong",serif; font-weight:700; line-height:.92; font-size:clamp(124px,14.1vw,206px); color:#583726; text-shadow:0 4px 0 rgba(255,249,234,.82), 0 10px 20px rgba(120,80,50,.16); }
+  .title .ch::before { content:""; position:absolute; z-index:-1; left:-8%; right:-8%; top:10%; height:72%; border-radius:52% 46% 50% 48% / 56% 48% 54% 44%; opacity:.66; filter:blur(1.5px); }
+  .title .ch:nth-child(1)::before { background:radial-gradient(circle at 40% 40%,#ffd2c2 0%,#f6aa96 55%,rgba(246,170,150,0) 80%); }
+  .title .ch:nth-child(2)::before { background:radial-gradient(circle at 45% 42%,#ffe9ad 0%,#f5d477 55%,rgba(245,212,119,0) 80%); }
+  .title .ch:nth-child(3)::before { background:radial-gradient(circle at 45% 40%,#cdebd2 0%,#9fd3b3 55%,rgba(159,211,179,0) 80%); }
+  .title .flower { position:relative; z-index:1; margin-left:.06em; align-self:flex-start; font-family:Georgia,serif; font-size:clamp(20px,2vw,32px); color:#e79c84; transform:rotate(14deg); }
+  .subtitle { margin-top:1.5vh; display:inline-block; font-family:"STSong","Songti SC","SimSun",serif; font-size:clamp(19px,1.74vw,25px); font-weight:700; letter-spacing:.3em; color:#6b4a37; text-decoration:underline wavy rgba(215,153,110,.6); text-underline-offset:7px; text-decoration-thickness:1.5px; }
+  .tagline { margin:1.7vh 0 0; font-family:"KaiTi","STKaiti",serif; font-size:clamp(18px,1.66vw,24px); color:#b05f4b; font-weight:700; letter-spacing:.04em; transform:rotate(-1deg); transform-origin:left center; width:fit-content; }
+  .lede { margin:2.1vh 0 2.1vh; font-family:"KaiTi","STKaiti",serif; font-size:clamp(14.5px,1.25vw,18px); line-height:1.92; color:#6f5140; letter-spacing:.03em; }
+  .lede b { color:#4c2f21; font-weight:700; }
+  .lede .small { font-family:"Microsoft YaHei",sans-serif; font-size:.78em; color:#a17f68; letter-spacing:.04em; }
+  .menu { display:flex; flex-direction:column; align-items:flex-start; width:min(29vw,362px); }
+  .btn-start { width:100%; height:clamp(55px,7.9vh,70px); border-radius:24px; display:flex; align-items:center; justify-content:space-between; padding:0 26px 0 30px; color:#fffaf0; font-size:clamp(17px,1.45vw,21px); font-weight:800; letter-spacing:.1em; background:linear-gradient(135deg,#f4a98e 0%,#e78770 50%,#d16b58 100%); border:2px solid #fff6e6; box-shadow:0 7px 0 #bd7c63, 0 15px 24px rgba(170,100,75,.25); text-shadow:0 1px 1px rgba(120,55,40,.28); transition:transform .18s cubic-bezier(.3,1.5,.5,1), box-shadow .18s ease; }
+  .btn-start:hover { transform:translateY(-3px) rotate(-.8deg); box-shadow:0 10px 0 #bd7c63, 0 19px 26px rgba(170,100,75,.28); }
+  .btn-start small { font-family:"STSong","SimSun",serif; font-size:10.5px; letter-spacing:.3em; opacity:.8; font-weight:400; }
+  .btn-continue { width:100%; height:clamp(42px,5.7vh,52px); margin-top:1.3vh; border-radius:20px; display:flex; align-items:center; justify-content:space-between; padding:0 24px 0 28px; background:rgba(255,251,241,.86); border:1.5px solid #d9bca0; color:#72513d; font-size:clamp(13.5px,1.08vw,15.5px); font-weight:700; letter-spacing:.1em; box-shadow:0 4px 0 #e7d2b9; transition:transform .18s ease, background .18s ease; }
+  .btn-continue:hover { transform:translateY(-2px); background:#fffdf7; }
+  .btn-continue small { font-size:10.5px; font-weight:400; opacity:.6; }
+  .mini-links { display:flex; align-items:center; gap:11px; margin:1.6vh 0 0 8px; font-size:12px; color:#8d6b55; }
+  .mini-links button { transition:color .18s ease; letter-spacing:.08em; }
+  .mini-links button:hover { color:#b05f4b; }
+  .mini-links i { opacity:.45; font-style:normal; }
+  .footer-note { position:absolute; left:7vw; bottom:3.2vh; z-index:30; font-size:10.5px; letter-spacing:.13em; color:#a07f68; font-weight:600; }
+
+  .visual { position:absolute; right:0; top:0; width:54vw; height:100vh; z-index:5; pointer-events:none; }
+  .halo { position:absolute; right:3vw; top:5vh; width:42vw; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(255,245,220,.8) 0%,rgba(255,229,188,.35) 40%,rgba(255,229,188,0) 70%); filter:blur(8px); }
+  .painting { position:absolute; right:8vw; top:9vh; width:clamp(250px,26.6vw,390px); aspect-ratio:.79; z-index:4; padding:clamp(8px,.75vw,12px); background:#fffdf7; border-radius:49% 49% 28px 28px / 34% 34% 28px 28px; box-shadow:0 26px 46px rgba(120,86,58,.26), inset 0 0 0 1px rgba(170,130,95,.18); transform:rotate(-1.4deg); }
+  .painting::before { content:""; position:absolute; inset:-11px; z-index:-1; border-radius:50% 50% 35px 35px / 36% 36% 35px 35px; background:linear-gradient(135deg,#ffd7c4 0%,#ffe6a9 34%,#c6ead5 66%,#b4d9e9 100%); filter:blur(2px); opacity:.9; }
+  .painting-inner { position:relative; width:100%; height:100%; overflow:hidden; border-radius:47% 47% 20px 20px / 32% 32% 20px 20px; background:#f3e5ce; box-shadow:inset 0 0 0 1px rgba(175,136,100,.25); }
+  .painting-inner img { width:100%; height:100%; object-fit:cover; object-position:50% 28%; filter:sepia(.14) saturate(.94) brightness(1.04) contrast(.97); }
+  .painting-inner::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,237,205,.2) 0%,rgba(80,50,30,0) 30%,rgba(80,50,30,.04) 56%,rgba(57,34,24,.76) 100%); }
+  .cap { position:absolute; left:0; right:0; bottom:0; z-index:3; text-align:center; padding:0 22px 22px; }
+  .cap .q { font-family:"KaiTi","STKaiti",serif; font-weight:700; font-size:clamp(18px,1.58vw,23px); color:#fff6e6; letter-spacing:.04em; text-shadow:0 2px 10px rgba(40,20,10,.65); }
+  .cap .by { display:block; margin-top:5px; font-size:10px; letter-spacing:.14em; color:#ecd0b1; }
+  .spark { position:absolute; z-index:5; font-family:Georgia,serif; color:#e4a17f; text-shadow:0 2px 8px rgba(255,240,210,.8); }
+  .sp1 { top:8%; left:8%; font-size:18px; transform:rotate(-12deg); color:#f0b490; } .sp2 { top:20%; right:9%; font-size:14px; color:#e7a15e; } .sp3 { bottom:38%; left:7%; font-size:12px; color:#9fc9ad; }
+  .note { position:absolute; left:12vw; top:62vh; z-index:8; padding:11px 15px 12px; background:#fff6d8; box-shadow:0 12px 24px rgba(120,86,58,.22); transform:rotate(-4deg); font-family:"KaiTi","STKaiti",serif; font-size:clamp(14px,1.22vw,17px); font-weight:700; color:#76503b; line-height:1.6; white-space:nowrap; }
+  .note::before { content:""; position:absolute; top:-10px; left:50%; width:64px; height:21px; transform:translateX(-50%) rotate(2deg); background:rgba(255,208,190,.84); box-shadow:0 1px 3px rgba(120,80,60,.15); }
+  .note small { display:block; font-family:"Microsoft YaHei",sans-serif; font-size:9.5px; font-weight:400; color:#a1816b; letter-spacing:.1em; margin-top:3px; }
+  .ribbon { position:absolute; right:2.6vw; top:20vh; z-index:8; writing-mode:vertical-rl; font-family:"KaiTi","STKaiti",serif; font-size:clamp(14px,1.24vw,18px); font-weight:700; color:#88654f; letter-spacing:.18em; opacity:.85; }
+  .bubble { position:absolute; z-index:9; display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:18px 18px 18px 4px; background:rgba(255,252,244,.86); border:1.5px solid #e3c6a8; color:#7d5a44; font-family:"KaiTi","STKaiti",serif; font-weight:700; font-size:clamp(12px,1.05vw,15px); letter-spacing:.04em; white-space:nowrap; box-shadow:0 10px 20px rgba(130,92,60,.18); backdrop-filter:blur(4px); }
+  .bubble::before { content:"✿"; color:#e59d84; font-size:.9em; }
+  .b1 { top:7vh; right:1vw; transform:rotate(4deg); font-family:Georgia,serif; padding:3px 13px; }
+  .b2 { top:37vh; left:1.4vw; transform:rotate(-3deg); }
+  .b3 { bottom:21vh; right:1.2vw; transform:rotate(2.5deg); }
+  .b4 { bottom:8vh; right:4.8vw; transform:rotate(-2deg); }
+  .bunting { display:none; }
+  .flag { width:20px; height:26px; clip-path:polygon(0 0,100% 0,50% 100%); }
+
+  @media (max-width: 860px) {
+    body.demo-n { overflow-y:auto; }
+    .stage { height:auto; min-height:100svh; padding-bottom:88px; }
+    .top { left:20px; right:20px; top:18px; font-size:9px; gap:8px; letter-spacing:.1em; }
+    .top .r { font-size:11px; }
+    .copy { position:relative; left:auto; top:auto; width:auto; max-width:none; padding:62px 20px 0; }
+    .eyebrow { font-size:10px; padding:5px 10px; }
+    .title { margin-top:12px; }
+    .title .ch { font-size:clamp(112px,32vw,160px); }
+    .title .flower { font-size:22px; }
+    .subtitle { font-size:18px; margin-top:12px; }
+    .tagline { font-size:18px; margin-top:11px; }
+    .lede { font-size:15px; margin:14px 0 13px; }
+    .menu { width:100%; max-width:340px; }
+    .btn-start { height:56px; font-size:18px; padding:0 20px; }
+    .btn-continue { height:46px; font-size:14px; margin-top:11px; padding:0 20px; }
+    .mini-links { margin:14px 0 0 6px; font-size:12px; }
+    .visual { position:relative; right:auto; top:auto; width:100%; height:68vh; min-height:470px; margin-top:4px; }
+    .painting { right:11vw; top:5vh; width:min(62vw,270px); }
+    .halo { right:-22vw; top:0; width:105vw; }
+    .note { left:4vw; top:53vh; font-size:13px; padding:8px 10px; }
+    .ribbon { display:none; }
+    .bunting { display:none; }
+    .b1 { top:0; right:2vw; } .b2 { top:37%; left:1vw; } .b3 { bottom:8%; right:1vw; } .b4 { display:none; }
+    .doodle.d1,.doodle.d3 { display:none; }
+    .footer-note { position:relative; left:auto; bottom:auto; padding:6px 20px 10px; }
+  }
+</style>
+</head>
+<body class="demo-n">
+  <main class="stage">
+    <div class="wash w1"></div><div class="wash w2"></div><div class="wash w3"></div><div class="wash w4"></div><div class="wash w5"></div>
+    <div class="cloud cl1"></div><div class="cloud cl2"></div>
+    <span class="leaf lf1"></span><span class="leaf lf2"></span><span class="leaf lf3"></span>
+    <span class="doodle d1">✿</span><span class="doodle d2">♡</span><span class="doodle d3">✦</span><span class="doodle d4">❀</span><span class="doodle d5">✧</span><span class="doodle d6">♡</span>
+
+    <header class="top"><div class="l">MOO · CAMPUS STORY</div><div class="r">绘本乙女 · 治愈系？</div></header>
+
+    <section class="copy">
+      <div class="eyebrow"><i>✿</i>乙女游戏 · 绘本心动篇</div>
+      <h1 class="title" aria-label="牛之恋"><span class="ch">牛</span><span class="ch">之</span><span class="ch">恋</span><span class="flower">✿</span></h1>
+      <div class="subtitle">校园心动物语</div>
+      <p class="tagline">——他说是心动，你说是不熟。</p>
+      <p class="lede">这是一本关于“<b>他以为</b>”的绘本。<br>第一页：她帮我捡了球。<br>第二页：她一定喜欢我。<br><span class="small">——全书由牛皓轩同学自费出版，印数：1 本，读者：他自己。</span></p>
+      <nav class="menu" aria-label="主菜单">
+        <button class="btn-start" data-demo-action="演示稿：这里会进入「开始新故事」"><span>开始新故事</span><small>S T A R T</small></button>
+        <button class="btn-continue" data-demo-action="演示稿：暂无存档"><span>继续游戏</span><small>暂无存档</small></button>
+        <div class="mini-links">
+          <button data-demo-action="演示稿：读档">读档</button><i>·</i>
+          <button data-demo-action="演示稿：结局图鉴">结局图鉴</button><i>·</i>
+          <button data-demo-action="演示稿：设置">设置</button>
+        </div>
+      </nav>
+    </section>
+
+    <section class="visual" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="bunting">
+        <span class="flag" style="background:#f3a58d"></span><span class="flag" style="background:#ffe39a"></span><span class="flag" style="background:#a7cfb1"></span><span class="flag" style="background:#b3d8e8"></span><span class="flag" style="background:#f3b6c4"></span><span class="flag" style="background:#f3a58d"></span><span class="flag" style="background:#ffe39a"></span>
+      </div>
+      <div class="painting">
+        <div class="painting-inner">
+          <img src="assets/hero_outdoor.webp" alt="">
+          <span class="spark sp1">✧</span><span class="spark sp2">✦</span><span class="spark sp3">❀</span>
+          <div class="cap">
+            <div class="q">“她说让我继续追。”</div>
+            <span class="by">—— 牛皓轩 · 第 37 天 · 绘本第 3 页</span>
+          </div>
+        </div>
+      </div>
+      <div class="note">他以为的恋爱 · 第一页<small>本书由牛皓轩同学自费出版</small></div>
+      <div class="ribbon">每一个字，都是他亲手写的。</div>
+      <div class="bubble b1">？</div>
+      <div class="bubble b2">没绷住</div>
+      <div class="bubble b3">谁问你了</div>
+      <div class="bubble b4">牛主任又开始了</div>
+    </section>
+
+    <footer class="footer-note">UI DEMO N · 水彩绘本</footer>
+  </main>
+  <nav class="demo-nav" aria-label="方案切换"><a class="home" href="index.html">← 全部方案</a><span class="sep">|</span><a href="a.html">A 甜皮</a><a href="b.html">B 黑红</a><a href="c.html">C 手机</a><a href="d.html">D QQ空间</a><a href="e.html">E 混血</a><a href="f.html">F 纯爱</a><a href="g.html">G 雪夜</a><a href="h.html">H 文学部</a><a href="i.html">I 病娇</a><a href="j.html">J 复古</a><a href="k.html">K 和风</a><a href="l.html">L 古风</a><a href="m.html">M 科幻</a><a href="n.html" class="active">N 水彩</a><a href="o.html">O 漫画</a></nav>
+  <script src="demo.js"></script>
+</body>
+</html>

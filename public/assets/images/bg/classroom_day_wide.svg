@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ecdf4"/><stop offset=".7" stop-color="#d9f1ff"/><stop offset="1" stop-color="#f3fbff"/></linearGradient>
+  <linearGradient id="cwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf5e6"/><stop offset="1" stop-color="#f3e3c8"/></linearGradient>
+  <linearGradient id="cfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b784"/><stop offset="1" stop-color="#c79660"/></linearGradient>
+  <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#356a56"/><stop offset="1" stop-color="#254a3c"/></linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".5"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
+  <clipPath id="winclip"><rect x="80" y="118" width="480" height="420"/></clipPath>
+</defs>
+<rect width="1600" height="900" fill="url(#cwall)"/>
+<rect x="0" y="650" width="1600" height="250" fill="url(#cfloor)"/>
+<path d="M 0 652 L 1600 652" stroke="#bd8d5b" stroke-width="6" opacity=".6"/>
+<g opacity=".3" stroke="#b98a58" stroke-width="2">
+  <path d="M 0 740 L 1600 740"/><path d="M 0 820 L 1600 820"/>
+  <path d="M 400 652 L 320 900"/><path d="M 760 652 L 810 900"/><path d="M 1120 652 L 1230 900"/>
+</g>
+<!-- 窗户 -->
+<rect x="66" y="104" width="508" height="448" rx="10" fill="#fff9ec" stroke="#d8c3a0" stroke-width="12"/>
+<g clip-path="url(#winclip)">
+  <rect x="80" y="118" width="480" height="420" fill="url(#csky)"/>
+  <g transform="translate(180 200) scale(0.7)" fill="#fff" opacity="0.85"><ellipse cx="0" cy="0" rx="62" ry="26"/><ellipse cx="-38" cy="-8" rx="34" ry="24"/><ellipse cx="30" cy="-14" rx="40" ry="26"/><ellipse cx="72" cy="2" rx="30" ry="18"/></g><g transform="translate(400 290) scale(0.5)" fill="#fff" opacity="0.7"><ellipse cx="0" cy="0" rx="62" ry="26"/><ellipse cx="-38" cy="-8" rx="34" ry="24"/><ellipse cx="30" cy="-14" rx="40" ry="26"/><ellipse cx="72" cy="2" rx="30" ry="18"/></g>
+  <circle cx="470" cy="190" r="42" fill="#fff2b8"/>
+  <g fill="#7cc47b"><circle cx="120" cy="520" r="90"/><circle cx="270" cy="545" r="100"/><circle cx="430" cy="530" r="86"/></g>
+  <rect x="80" y="530" width="480" height="40" fill="#72b473"/>
+</g>
+<path d="M 240 118 L 240 538" stroke="#f8f1e2" stroke-width="12"/>
+<path d="M 400 118 L 400 538" stroke="#f8f1e2" stroke-width="12"/>
+<path d="M 80 328 L 560 328" stroke="#f8f1e2" stroke-width="12"/>
+<rect x="66" y="552" width="508" height="14" rx="7" fill="#d8c3a0"/>
+<!-- 窗帘 -->
+<g>
+  <rect x="56" y="96" width="62" height="476" rx="20" fill="#ffc9cf"/>
+  <path d="M 76 128 L 72 540 M 98 128 L 96 540" stroke="#f3aeb8" stroke-width="4" opacity=".7"/>
+  <rect x="60" y="330" width="54" height="18" rx="8" fill="#ff9fb0"/>
+  <rect x="522" y="96" width="62" height="476" rx="20" fill="#ffc9cf"/>
+  <path d="M 542 128 L 546 540 M 564 128 L 566 540" stroke="#f3aeb8" stroke-width="4" opacity=".7"/>
+  <rect x="526" y="330" width="54" height="18" rx="8" fill="#ff9fb0"/>
+</g>
+<polygon points="80,118 560,118 1040,900 460,900" fill="url(#beam)" opacity=".65"/>
+<!-- 黑板 -->
+<g>
+  <rect x="900" y="118" width="620" height="410" rx="12" fill="#b17448" stroke="#8f5935" stroke-width="6"/>
+  <rect x="916" y="134" width="588" height="378" rx="4" fill="url(#board)"/>
+  <rect x="932" y="516" width="520" height="12" rx="4" fill="#c99263"/>
+  <text x="946" y="204" font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="34" fill="#f3f1e2" opacity=".9">值日：牛皓轩</text>
+  <g stroke="#f3f1e2" stroke-width="3" opacity=".55" fill="none">
+    <path d="M 946 240 L 1440 240"/><path d="M 946 274 L 1330 274"/><path d="M 946 308 L 1400 308"/><path d="M 946 342 L 1240 342"/>
+  </g>
+  <path d="M 1310 430 C 1292 398 1256 416 1274 446 C 1294 476 1340 462 1332 430 C 1328 410 1310 402 1300 418" fill="none" stroke="#ffc7d2" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+  <text x="970" y="450" font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="26" fill="#ffd9a0" opacity=".85">别迟到。</text>
+</g>
+<!-- 公布栏 -->
+<g>
+  <rect x="1244" y="566" width="286" height="140" rx="8" fill="#e9d3b0" stroke="#c49b6c" stroke-width="6"/>
+  <g transform="rotate(-3 1290 608)"><rect x="1260" y="590" width="64" height="46" rx="4" fill="#ffd9a0" stroke="#b99a78" stroke-width="2"/><circle cx="1292" cy="597" r="3" fill="#d9534f"/></g><g transform="rotate(2 1360 596)"><rect x="1330" y="578" width="64" height="46" rx="4" fill="#ffc2cc" stroke="#b99a78" stroke-width="2"/><circle cx="1362" cy="585" r="3" fill="#d9534f"/></g><g transform="rotate(-2 1430 610)"><rect x="1400" y="592" width="64" height="46" rx="4" fill="#bfe3d7" stroke="#b99a78" stroke-width="2"/><circle cx="1432" cy="599" r="3" fill="#d9534f"/></g><g transform="rotate(3 1366 658)"><rect x="1336" y="640" width="64" height="46" rx="4" fill="#fff3b0" stroke="#b99a78" stroke-width="2"/><circle cx="1368" cy="647" r="3" fill="#d9534f"/></g><g transform="rotate(4 1440 666)"><rect x="1410" y="648" width="64" height="46" rx="4" fill="#c7d8ff" stroke="#b99a78" stroke-width="2"/><circle cx="1442" cy="655" r="3" fill="#d9534f"/></g>
+</g>
+<!-- 墙钟 -->
+<circle cx="800" cy="74" r="34" fill="#fffdf4" stroke="#c8935f" stroke-width="7"/>
+<path d="M 800 74 L 800 54 M 800 74 L 815 82" stroke="#5a4a42" stroke-width="5" stroke-linecap="round" fill="none"/>
+<!-- 课桌 -->
+<g>
+    <rect x="182" y="680" width="296" height="30" rx="6" fill="#b98555" stroke="#8f623e" stroke-width="3"/>
+    <polygon points="170,720 490,720 520,760 140,760" fill="#d9a262" stroke="#a4754a" stroke-width="4"/>
+    <rect x="186" y="760" width="16" height="150" fill="#8a6548"/>
+    <rect x="456" y="760" width="16" height="150" fill="#8a6548"/>
+  </g>
+<g>
+    <rect x="652" y="708" width="296" height="30" rx="6" fill="#b98555" stroke="#8f623e" stroke-width="3"/>
+    <polygon points="640,748 960,748 990,788 610,788" fill="#d9a262" stroke="#a4754a" stroke-width="4"/>
+    <rect x="656" y="788" width="16" height="150" fill="#8a6548"/>
+    <rect x="926" y="788" width="16" height="150" fill="#8a6548"/>
+  </g>
+<g>
+    <rect x="1122" y="680" width="296" height="30" rx="6" fill="#b98555" stroke="#8f623e" stroke-width="3"/>
+    <polygon points="1110,720 1430,720 1460,760 1080,760" fill="#d9a262" stroke="#a4754a" stroke-width="4"/>
+    <rect x="1126" y="760" width="16" height="150" fill="#8a6548"/>
+    <rect x="1396" y="760" width="16" height="150" fill="#8a6548"/>
+  </g>
+<rect width="1600" height="900" fill="#ffd9a0" opacity=".06"/>
+</svg>

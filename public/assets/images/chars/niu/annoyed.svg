@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1200" preserveAspectRatio="xMidYMid meet">
+<defs>
+  <linearGradient id="nsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9c4"/><stop offset="1" stop-color="#f9c7ad"/></linearGradient>
+  <linearGradient id="nblz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#344270"/><stop offset="1" stop-color="#222e57"/></linearGradient>
+  <linearGradient id="nhair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a355f"/><stop offset="1" stop-color="#161d3a"/></linearGradient>
+</defs>
+<!-- 后发 -->
+<path d="M 246 406 C 226 264 296 158 382 158 C 474 158 538 270 514 408 L 498 438 L 266 438 Z" fill="url(#nhair)"/>
+<!-- 校服 -->
+<path d="M 196 1200 L 212 842 C 222 752 286 692 336 664 L 424 664 C 474 692 538 752 548 842 L 564 1200 Z" fill="url(#nblz)"/>
+<path d="M 212 842 C 224 902 220 1040 214 1200 L 270 1200 C 268 1058 272 916 284 806 Z" fill="#1d284c" opacity=".65"/>
+<path d="M 548 842 C 536 902 540 1040 546 1200 L 490 1200 C 492 1058 488 916 476 806 Z" fill="#1d284c" opacity=".65"/>
+<path d="M 318 666 L 380 736 L 442 666 L 468 800 L 420 980 L 380 1040 L 340 980 L 292 800 Z" fill="#fbfaf5" stroke="#e2d9c9" stroke-width="2.5"/>
+<path d="M 366 738 L 394 738 L 389 766 L 371 766 Z" fill="#b0454f"/>
+<path d="M 371 766 L 389 766 L 408 936 L 380 974 L 352 936 Z" fill="#b0454f"/>
+<path d="M 378 800 L 398 880" stroke="#8d3540" stroke-width="5" opacity=".5"/>
+<path d="M 332 648 L 380 736 L 328 716 Z" fill="#ffffff" stroke="#d8cfc0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 428 648 L 380 736 L 432 716 Z" fill="#ffffff" stroke="#d8cfc0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 326 662 L 380 762 L 346 816 L 282 728 Z" fill="#33406f" stroke="#1c2544" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 434 662 L 380 762 L 414 816 L 478 728 Z" fill="#33406f" stroke="#1c2544" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="382" cy="1010" r="7" fill="#d8b37a"/>
+<circle cx="382" cy="1090" r="7" fill="#d8b37a"/>
+<path d="M 214 848 C 260 760 320 700 356 672" fill="none" stroke="#4d5c92" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+<path d="M 546 848 C 500 760 440 700 404 672" fill="none" stroke="#4d5c92" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+<!-- 脖子 -->
+<path d="M 336 512 L 424 512 L 432 612 L 380 668 L 328 612 Z" fill="#f2c4a8"/>
+<path d="M 336 512 L 424 512 L 426 556 C 400 584 360 584 334 556 Z" fill="#dfae93" opacity=".75"/>
+<!-- 耳朵与脸 -->
+<ellipse cx="254" cy="404" rx="17" ry="28" fill="#f9cfb6"/>
+<ellipse cx="506" cy="404" rx="17" ry="28" fill="#f9cfb6"/>
+<path d="M 258 398 C 258 408 264 414 270 416" fill="none" stroke="#dcab92" stroke-width="4" stroke-linecap="round"/>
+<path d="M 502 398 C 502 408 496 414 490 416" fill="none" stroke="#dcab92" stroke-width="4" stroke-linecap="round"/>
+<path d="M 380 252 C 302 252 258 312 258 390 C 258 464 296 534 380 562 C 464 534 502 464 502 390 C 502 312 458 252 380 252 Z" fill="url(#nsk)"/>
+<path d="M 300 500 C 332 540 428 540 460 500 C 440 536 410 556 380 562 C 350 556 320 536 300 500 Z" fill="#eab99e" opacity=".45"/>
+<!-- 前发 -->
+<path d="M 250 402 C 240 268 304 168 380 168 C 464 168 522 256 512 404 C 494 354 474 330 452 312 C 438 342 418 366 382 374 C 352 364 330 342 316 314 C 298 352 276 374 250 402 Z" fill="url(#nhair)"/>
+<path d="M 300 238 C 336 200 388 190 432 208" stroke="#4d5c92" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>
+<path d="M 448 230 C 476 262 494 306 498 352" stroke="#4d5c92" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/>
+<path d="M 262 366 C 262 414 270 444 284 466 C 282 424 288 392 300 370 Z" fill="#1a2140"/>
+<path d="M 498 366 C 498 414 490 444 476 466 C 478 424 472 392 460 370 Z" fill="#1a2140"/>
+<!-- 五官 -->
+<path d="M 298 352 Q 324 356 346 370" stroke="#18203d" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M 418 360 Q 444 352 466 356" stroke="#18203d" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g>
+          <ellipse cx="326" cy="404" rx="26" ry="13" fill="#fdfdfb"/>
+          <ellipse cx="438" cy="404" rx="26" ry="13" fill="#fdfdfb"/>
+          <ellipse cx="329" cy="405" rx="10" ry="11" fill="#26345f"/>
+          <ellipse cx="435" cy="405" rx="10" ry="11" fill="#26345f"/>
+          <circle cx="333" cy="399" r="3.6" fill="#fff"/>
+          <circle cx="439" cy="399" r="3.6" fill="#fff"/>
+          <circle cx="323" cy="411" r="2.4" fill="#fff" opacity=".75"/>
+          <circle cx="429" cy="411" r="2.4" fill="#fff" opacity=".75"/>
+          <path d="M 298 397 Q 326 382 354 397" fill="none" stroke="#18203d" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 410 397 Q 438 382 466 397" fill="none" stroke="#18203d" stroke-width="6" stroke-linecap="round"/>
+        </g>
+<path d="M 382 420 C 378 432 382 438 390 436" fill="none" stroke="#d39c82" stroke-width="4.5" stroke-linecap="round"/>
+
+<path d="M 354 490 Q 382 476 408 490" fill="none" stroke="#b25d5d" stroke-width="6" stroke-linecap="round"/>
+
+</svg>

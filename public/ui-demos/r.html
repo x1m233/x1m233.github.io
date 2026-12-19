@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 R · 复古游戏菜单 · 只改按钮｜《牛之恋》UI Demo</title>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="title-base.css">
+<style>
+  /* ============================================================
+     方案 R · 复古游戏菜单
+     布局不动，只把控件改成老牌 galgame 的菜单感：
+     - 主按钮：平涂玫瑰 + 细描边 + 小菱形指示，无渐变无扫光
+     - 次按钮与页脚：暗色平涂、细线框、低饱和
+     - 气泡 / 卡片：去毛玻璃与发光，改为实色 + 1px 线
+     ============================================================ */
+
+  .demo-r .e-top { letter-spacing: .12em; font-weight: 700; color: #a9868e; }
+  .demo-r .e-tag { letter-spacing: .06em; font-weight: 600; color: #c3a0a8; }
+  .demo-r .e-tag b { display: none; }
+
+  /* 眉标：纯文字 + 小方块 */
+  .demo-r .e-eyebrow {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #f0cdbd;
+    font-weight: 700;
+    letter-spacing: .1em;
+  }
+  .demo-r .e-eyebrow i {
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: #e4577a;
+    box-shadow: none;
+    transform: rotate(45deg);
+  }
+
+  /* 主按钮：平涂玫瑰 + 细描边 */
+  .demo-r .e-btn-start {
+    height: clamp(52px, 7cqh, 62px);
+    border-radius: 4px;
+    padding: 0 22px 0 20px;
+    gap: 10px;
+    justify-content: flex-start;
+    background: #d94d6d;
+    color: #fff7ef;
+    font-size: clamp(17px, 1.4cqw, 20px);
+    font-weight: 700;
+    letter-spacing: .06em;
+    border: 1px solid rgba(255, 239, 226, .42);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 239, 226, .18);
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .demo-r .e-btn-start::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: #fff2e6;
+    transform: rotate(45deg);
+    flex: 0 0 auto;
+    opacity: .9;
+  }
+  .demo-r .e-btn-start::after { display: none; }
+  .demo-r .e-btn-start small {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    opacity: .68;
+  }
+  .demo-r .e-btn-start:hover {
+    transform: none;
+    filter: none;
+    background: #e55c7b;
+    border-color: rgba(255, 239, 226, .7);
+  }
+  .demo-r .e-btn-start:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .42);
+  }
+
+  /* 次按钮：暗色平涂细框 */
+  .demo-r .e-btn-continue {
+    height: clamp(42px, 5.4cqh, 48px);
+    margin-top: 9px;
+    border-radius: 4px;
+    padding: 0 22px 0 20px;
+    background: rgba(18, 7, 11, .55);
+    border: 1px solid rgba(246, 214, 174, .28);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #ecd7ce;
+    font-size: clamp(13.5px, 1.08cqw, 15px);
+    font-weight: 600;
+    letter-spacing: .05em;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .demo-r .e-btn-continue:hover:not(:disabled) {
+    background: rgba(255, 241, 229, .09);
+    border-color: rgba(246, 214, 174, .55);
+    color: #fff4ea;
+    transform: none;
+  }
+  .demo-r .e-btn-continue:disabled { opacity: .55; }
+  .demo-r .e-btn-continue small {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    color: #a98b93;
+  }
+
+  /* 小链接：老式菜单条 */
+  .demo-r .e-mini-links {
+    margin: 12px 0 0 -8px;
+    gap: 0;
+    font-size: 12.5px;
+    letter-spacing: .02em;
+    color: #cbabb1;
+  }
+  .demo-r .e-mini-links button {
+    padding: 6px 9px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    letter-spacing: .04em;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .demo-r .e-mini-links button:hover {
+    color: #fff1e5;
+    background: rgba(255, 241, 229, .07);
+    border-color: rgba(246, 214, 174, .26);
+  }
+  .demo-r .e-mini-links i {
+    width: 1px;
+    height: 10px;
+    background: rgba(246, 214, 174, .22);
+    overflow: hidden;
+    text-indent: -99px;
+    font-size: 0;
+    align-self: center;
+  }
+  .demo-r .e-progress {
+    margin: 8px 0 0 2px;
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    color: #9e8088;
+  }
+  .demo-r .e-progress b { color: #e8c6af; font-weight: 700; }
+
+  /* 气泡：实色小条，无模糊无光点 */
+  .demo-r .e-bubble {
+    border-radius: 4px;
+    background: rgba(20, 8, 13, .88);
+    border: 1px solid rgba(246, 214, 174, .26);
+    color: #f5e1d8;
+    font-weight: 600;
+    letter-spacing: .02em;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+  .demo-r .e-bubble::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: #e4577a;
+    box-shadow: none;
+  }
+  .demo-r .e-bubble.alt { border-radius: 4px; }
+  .demo-r .e-bubble.b1 {
+    background: #d94d6d;
+    border-color: rgba(255, 239, 226, .4);
+    color: #fff7ef;
+  }
+  .demo-r .e-bubble.b1::before { background: #fff2e6; }
+
+  /* 黑料卡：实色细框 */
+  .demo-r .e-dossier {
+    border-radius: 3px;
+    background: rgba(20, 8, 13, .9);
+    border: 1px solid rgba(246, 214, 174, .24);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .35);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: rotate(-1.6deg);
+  }
+  .demo-r .e-d-head .e-seal {
+    border-radius: 2px;
+    background: #d94d6d;
+    color: #fff7ef;
+    box-shadow: none;
+    font-weight: 700;
+  }
+  .demo-r .e-d-head { border-bottom-color: rgba(246, 214, 174, .16); }
+
+  /* 进度卡：实色细框 + 平涂条 */
+  .demo-r .e-progress-card {
+    border-radius: 3px;
+    background: rgba(20, 8, 13, .86);
+    border: 1px solid rgba(246, 214, 174, .22);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .35);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: rotate(1.2deg);
+  }
+  .demo-r .e-bar { height: 4px; border-radius: 1px; }
+  .demo-r .e-bar i { border-radius: 1px; background: #d94d6d; box-shadow: none; }
+
+  .demo-r .e-heart,
+  .demo-r .e-corner-star,
+  .demo-r .e-title-dot,
+  .demo-r .e-tagline { text-shadow: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-r .e-btn-start,
+    .demo-r .e-btn-continue { transition: none; }
+  }
+</style>
+</head>
+<body class="demo-r">
+  <div class="app-backdrop">
+    <div class="device layout-landscape">
+      <div class="screen title-screen e-title">
+        <div class="e-bg" aria-hidden="true">
+          <div class="e-glow"></div>
+          <div class="e-big-heart">♥</div>
+          <span class="e-petal p1"></span><span class="e-petal p2"></span><span class="e-petal p3"></span><span class="e-petal p4"></span>
+        </div>
+
+        <header class="e-top">
+          <div class="e-brand">MOO · CAMPUS STORY</div>
+          <div class="e-tag">乙女游戏 · 校园心动篇 <b>／ CASE 0520</b></div>
+        </header>
+
+        <section class="e-copy">
+          <div class="e-eyebrow"><i></i>乙女游戏 · 校园心动篇章</div>
+          <h1 class="e-title-main" aria-label="牛之恋">
+            <span class="e-t-niu">牛</span><span class="e-t-zhi">之</span><span class="e-t-lian">恋</span>
+            <span class="e-title-dot">✦</span>
+          </h1>
+          <div class="e-subrow"><span class="e-rule"></span><span class="e-subtitle">校园心动物语</span><span class="e-rule"></span></div>
+          <p class="e-tagline">——他说是心动，你说是不熟。</p>
+          <p class="e-lede">你只是顺手帮他捡了个球，他连孩子名字都快想好了。<br><b>欢迎来到他的个人脑补剧场。</b></p>
+
+          <nav class="e-menu" aria-label="主菜单">
+            <button class="e-btn-start" type="button" data-demo-action="演示稿 R：进入「开始新故事」"><span>开始新故事</span><small>从序章开始</small></button>
+            <button class="e-btn-continue" type="button" data-demo-action="演示稿 R：暂无存档"><span>继续游戏</span><small>暂无存档</small></button>
+            <div class="e-mini-links">
+              <button type="button" data-demo-action="演示稿 R：读档">读档</button><i>·</i>
+              <button type="button" data-demo-action="演示稿 R：结局图鉴">结局图鉴</button><i>·</i>
+              <button type="button" data-demo-action="演示稿 R：设置">设置</button>
+            </div>
+            <div class="e-progress">已解锁结局 <b>0</b> / 10</div>
+          </nav>
+        </section>
+
+        <section class="e-visual" aria-hidden="true">
+          <div class="e-rose-glow"></div>
+          <div class="e-halo"></div>
+          <span class="e-heart h1">♥</span><span class="e-heart h2">♥</span><span class="e-heart h3">♥</span><span class="e-heart h4">♥</span><span class="e-heart h5">♥</span>
+
+          <div class="e-dossier">
+            <div class="e-d-head"><span class="e-seal">证</span>黑料相册<b>05 / 05</b></div>
+            <div class="e-d-row">兄弟群吹牛截图</div>
+            <div class="e-d-row">多线聊骚 · “在吗睡了吗”</div>
+            <div class="e-d-row">小号意淫日记 · 轩少不emo</div>
+            <div class="e-d-row">破防嘴臭 · “给脸不要脸”</div>
+            <div class="e-d-foot">全部到齐，可以照镜子了。</div>
+          </div>
+
+          <div class="e-frame-wrap">
+            <div class="e-ribbon">自封男主角<b>·</b>牛皓轩</div>
+            <div class="e-frame">
+              <div class="e-frame-inner">
+                <img src="/assets/images/title/e_hero.webp" alt="" draggable="false">
+                <span class="e-corner-star cs1">✦</span><span class="e-corner-star cs2">♡</span><span class="e-corner-star cs3">✧</span>
+                <div class="e-frame-caption">
+                  <div class="e-quote">“她说让我继续追。”</div>
+                  <span class="e-by">—— 牛皓轩 · 自我攻略第 37 天</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="e-mini-polaroid">
+            <img src="/assets/images/title/e_polaroid.webp" alt="" draggable="false"><span>第 1 天</span>
+          </div>
+
+          <div class="e-progress-card">
+            <div class="e-pt"><span>他的恋爱进度</span><b>99%</b></div>
+            <div class="e-bar"><i></i></div>
+            <div class="e-p2"><span>她的实际态度</span><b>不熟</b></div>
+          </div>
+
+          <div class="e-bubble b1">？</div>
+          <div class="e-bubble b2 alt">没绷住</div>
+          <div class="e-bubble b3">谁问你了</div>
+          <div class="e-bubble b4">牛主任又开始了</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <nav class="demo-nav" aria-label="方案切换">
+    <a class="home" href="index.html">← 全部方案</a><span class="sep">|</span>
+    <a href="p.html">P 票根</a><a href="q.html">Q 编辑部</a><a href="r.html" class="active">R 游戏菜单</a>
+  </nav>
+  <script src="demo.js"></script>
+  <script src="title-page.js"></script>
+</body>
+</html>
