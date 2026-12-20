@@ -39,6 +39,10 @@ function togglePerformance(): void {
   updateSettings({ performanceMode: !profile.settings.performanceMode });
 }
 
+function toggleExpansionInterludes(): void {
+  updateSettings({ expansionInterludes: !profile.settings.expansionInterludes });
+}
+
 function close(): void {
   ui.showSettings = false;
 }
@@ -187,6 +191,23 @@ function replayIntro(): void {
           :aria-checked="profile.settings.performanceMode"
           aria-label="性能模式"
           @click="togglePerformance"
+        >
+          <span class="toggle-knob"></span>
+        </button>
+      </div>
+
+      <div class="switch-row expansion-setting-row">
+        <div>
+          <span class="switch-title">主线插入番外视频 <em>扩展包</em></span>
+          <small>经过篮球视频、深夜原声、卖游戏号三个节点时自动插入一段真实影像；关闭后只保留标题页「番外扩展包」入口，原剧情与结局判定始终不变。</small>
+        </div>
+        <button
+          class="toggle"
+          :class="{ on: profile.settings.expansionInterludes }"
+          role="switch"
+          :aria-checked="profile.settings.expansionInterludes"
+          aria-label="主线插入番外视频"
+          @click="toggleExpansionInterludes"
         >
           <span class="toggle-knob"></span>
         </button>

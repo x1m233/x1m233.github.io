@@ -14,6 +14,7 @@ import type {
 import { evalCondition, interpolate } from '../../shared/expr';
 import { audio } from './audio';
 import { detectDevice } from './device';
+import { EXPANSIONS, findExpansion, type ExpansionDef } from './expansions';
 import { quotesForEnding, quotesInText, type QuoteEntry } from './quotes';
 import { apiEndpoint } from './runtime';
 import {
@@ -28,6 +29,18 @@ import {
 
 export const story = storyJson as unknown as CompiledStory;
 export const config: GameConfig = story.config;
+
+/**
+ * 不修改原剧本的插层锚点：找到锚点句在原始指令流里的位置，读完它后（pc+1）触发番外。
+ * 原剧情代码和存档 pc 完全不动，因此 v1.1 的旧存档仍可直接读取。
+ */
+const expansionAnchors = new Map<number, ExpansionDef>();
+for (const def of EXPANSIONS) {
+  const idx = story.code.findIndex((ins) => ins.op === 'say' && ins.text.includes(def.anchorText));
+  if (idx >= 0) expansionAnchors.set(idx + 1, def);
+  else console.warn('[expansions] 未找到插曲锚点', def.id);
+}
+const playedExpansionsInRun = new Set<string>();
 
 audio.setConfig(config);
 
@@ -96,6 +109,8 @@ export const state = reactive({
   chapterCard: null as string | null,
   fxKind: null as 'shake' | 'flash' | null,
   fxSeq: 0,
+  expansionId: null as string | null,
+  expansionMode: 'story' as 'story' | 'archive',
 });
 
 export const ui = reactive({
@@ -109,6 +124,7 @@ export const ui = reactive({
   toastSeq: 0,
   feedback: null as SelfStrategyFeedback | null,
   pendingFeedback: null as SelfStrategyFeedback | null,
+  showExpansionHub: false,
 });
 
 export interface SelfFeedbackDelta {
@@ -144,6 +160,7 @@ export function persistProfile(): void {
     cgs: [...profile.cgs],
     achievements: [...profile.achievements],
     quotes: [...profile.quotes],
+    expansions: [...profile.expansions],
     settings: { ...profile.settings },
   });
 }
@@ -153,6 +170,58 @@ export function updateSettings(patch: Partial<Settings>): void {
   if ('performanceMode' in patch) applyPerformanceMode();
   audio.setVolumes(profile.settings.bgmVolume, profile.settings.sfxVolume);
   persistProfile();
+}
+
+/* ------------------------------ 番外扩展包 · 互联网现场 ------------------------------ */
+
+function launchExpansion(id: string, mode: 'story' | 'archive'): void {
+  const def = findExpansion(id);
+  if (!def) return;
+  clearFeedback();
+  if (toastTimer !== undefined) {
+    window.clearTimeout(toastTimer);
+    toastTimer = undefined;
+  }
+  ui.toast = '';
+  state.mode = 'idle';
+  state.expansionId = def.id;
+  state.expansionMode = mode;
+  ui.showExpansionHub = false;
+  if (!profile.expansions.includes(def.id)) {
+    profile.expansions.push(def.id);
+    persistProfile();
+  }
+}
+
+export function openExpansionHub(): void {
+  ui.showSettings = false;
+  ui.showGallery = false;
+  ui.showBacklog = false;
+  ui.showSaveLoad = false;
+  ui.showExpansionHub = true;
+}
+
+export function closeExpansionHub(): void {
+  ui.showExpansionHub = false;
+}
+
+export function openExpansionFromHub(id: string): void {
+  launchExpansion(id, 'archive');
+}
+
+/** 插曲结束：archive 回扩展包列表；story 回到原剧情同一 pc 继续执行。 */
+export function finishExpansion(): void {
+  if (!state.expansionId) return;
+  const wasStory = state.expansionMode === 'story';
+  audio.restoreAfterVideo();
+  state.expansionId = null;
+  state.expansionMode = 'story';
+  if (wasStory) {
+    state.mode = 'idle';
+    runLoop();
+  } else {
+    ui.showExpansionHub = true;
+  }
 }
 
 let chapterTimer: number | undefined;
@@ -422,6 +491,17 @@ function persistAutoNow(): void {
 }
 
 function runLoop(): void {
+  if (state.expansionId) return;
+  if (profile.settings.expansionInterludes) {
+    const inserted = expansionAnchors.get(state.pc);
+    if (inserted && !playedExpansionsInRun.has(inserted.id)) {
+      // 标记本轮已播；回到原 pc 后继续原剧情，不修改任何变量、选项或结局条件。
+      playedExpansionsInRun.add(inserted.id);
+      state.mode = 'idle';
+      launchExpansion(inserted.id, 'story');
+      return;
+    }
+  }
   let guard = 0;
   while (guard++ < 100000) {
     const ins = story.code[state.pc];
@@ -648,6 +728,8 @@ export function startNew(name?: string): void {
   state.fxKind = null;
   state.phoneId = null;
   state.phoneResult = null;
+  state.expansionId = null;
+  playedExpansionsInRun.clear();
   clearFeedback();
   if (chapterTimer !== undefined) window.clearTimeout(chapterTimer);
   audio.stopBgm();
@@ -694,6 +776,8 @@ export function loadSnapshot(snap: SnapshotState | null): boolean {
   state.fxKind = null;
   state.phoneId = null;
   state.phoneResult = null;
+  state.expansionId = null;
+  playedExpansionsInRun.clear();
   clearFeedback();
   state.screen = 'game';
   closePanels();
@@ -724,6 +808,8 @@ export function backToTitle(): void {
   state.fxKind = null;
   state.phoneId = null;
   state.phoneResult = null;
+  state.expansionId = null;
+  playedExpansionsInRun.clear();
   clearFeedback();
   audio.stopBgm();
   closePanels();
@@ -760,6 +846,7 @@ export function closePanels(): void {
   ui.showBacklog = false;
   ui.showSaveLoad = false;
   ui.showNamePrompt = false;
+  ui.showExpansionHub = false;
 }
 
 /* ------------------------------ 云端存档码 ------------------------------ */

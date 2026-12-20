@@ -7,6 +7,8 @@ import SettingsPanel from './components/SettingsPanel.vue';
 import GalleryPanel from './components/GalleryPanel.vue';
 import SaveLoadPanel from './components/SaveLoadPanel.vue';
 import OpeningIntro from './components/OpeningIntro.vue';
+import ExpansionHub from './components/ExpansionHub.vue';
+import ExpansionInterlude from './components/ExpansionInterlude.vue';
 import { deviceKind, layout, profile, state, ui } from './engine/useGame';
 import { initOpening, opening } from './engine/opening';
 
@@ -36,7 +38,9 @@ const deviceClass = computed(() => [
       <SettingsPanel v-if="ui.showSettings" />
       <GalleryPanel v-if="ui.showGallery" />
       <SaveLoadPanel v-if="ui.showSaveLoad" />
+      <ExpansionHub v-if="ui.showExpansionHub" />
       <OpeningIntro v-if="opening.active" />
+      <ExpansionInterlude v-if="state.expansionId" />
       <Transition name="toast">
         <div v-if="ui.toast" :key="ui.toastSeq" class="toast">{{ ui.toast }}</div>
       </Transition>

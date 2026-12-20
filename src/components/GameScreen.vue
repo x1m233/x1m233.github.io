@@ -160,7 +160,7 @@ watch(
 /* ---------- 点击推进 ---------- */
 
 function modalVisible(): boolean {
-  return showMenu.value || ui.showBacklog || ui.showSaveLoad || ui.showSettings || ui.showGallery;
+  return showMenu.value || ui.showBacklog || ui.showSaveLoad || ui.showSettings || ui.showGallery || !!state.expansionId;
 }
 
 function onScreenClick(): void {

@@ -11,6 +11,7 @@ class AudioManager {
   private bgmVolume = 0.55;
   private sfxVolume = 0.7;
   private fadeFrame: number | null = null;
+  private duckFactor = 1;
 
   setConfig(cfg: GameConfig): void {
     this.config = cfg;
@@ -19,7 +20,20 @@ class AudioManager {
   setVolumes(bgm: number, sfx: number): void {
     this.bgmVolume = Math.min(1, Math.max(0, bgm));
     this.sfxVolume = Math.min(1, Math.max(0, sfx));
-    if (this.bgmEl && this.fadeFrame === null) this.bgmEl.volume = this.bgmVolume;
+    if (this.bgmEl && this.fadeFrame === null) this.bgmEl.volume = this.bgmVolume * this.duckFactor;
+  }
+
+  /** 播放番外真实视频时压低 BGM，让人声/原声听得清；结束或暂停即恢复。 */
+  duckForVideo(factor = 0.12): void {
+    this.duckFactor = Math.min(1, Math.max(0, factor));
+    this.cancelFade();
+    if (this.bgmEl) this.bgmEl.volume = this.bgmVolume * this.duckFactor;
+  }
+
+  restoreAfterVideo(): void {
+    this.duckFactor = 1;
+    this.cancelFade();
+    if (this.bgmEl) this.bgmEl.volume = this.bgmVolume;
   }
 
   /** 在第一次用户手势时调用，尝试恢复被浏览器拦截的播放。 */
@@ -64,7 +78,7 @@ class AudioManager {
     const el = new Audio(def.src);
     el.loop = true;
     el.preload = 'auto';
-    el.volume = volume;
+    el.volume = volume * this.duckFactor;
     el.addEventListener('error', () => console.warn('[audio] BGM 加载失败:', def.src));
     return el;
   }
@@ -73,6 +87,7 @@ class AudioManager {
   prepareBgm(id: string): void {
     if (id === this.currentBgm) return;
     this.stopBgm();
+    this.duckFactor = 1;
     this.currentBgm = id;
     const el = this.createBgm(id, this.bgmVolume);
     if (!el) return;
@@ -95,6 +110,7 @@ class AudioManager {
       this.bgmEl.src = '';
     }
     this.currentBgm = id;
+    this.duckFactor = 1;
     this.bgmEl = el;
     el.loop = true;
     el.preload = 'auto';
@@ -135,6 +151,7 @@ class AudioManager {
 
   stopBgm(): void {
     this.cancelFade();
+    this.duckFactor = 1;
     if (this.bgmEl) {
       this.bgmEl.pause();
       this.bgmEl.src = '';

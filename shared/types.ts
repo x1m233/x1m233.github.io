@@ -233,6 +233,8 @@ export interface Settings {
   displayMode: DisplayMode;
   /** 性能模式：关闭装饰动效、模糊与自动开场，优先保证低端手机/微信内流畅 */
   performanceMode: boolean;
+  /** 主线经过扩展包锚点时自动插入真实影像番外；关闭后仍可从标题页扩展包入口直接观看 */
+  expansionInterludes: boolean;
 }
 
 export interface ProfileData {
@@ -242,6 +244,8 @@ export interface ProfileData {
   achievements: string[];
   /** 已收录的「牛言牛语」id */
   quotes: string[];
+  /** 已解锁的番外扩展包影像 id */
+  expansions: string[];
   settings: Settings;
 }
 
