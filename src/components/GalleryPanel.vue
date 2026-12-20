@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { config, profile, ui } from '../engine/useGame';
+import { config, openExpansionHub, profile, ui } from '../engine/useGame';
 import { QUOTE_COLLECTION } from '../engine/quotes';
 import { serverFeaturesEnabled } from '../engine/runtime';
 
@@ -75,6 +75,10 @@ function count(key: TabId): string {
 function close(): void {
   ui.showGallery = false;
 }
+
+function openExpansion(): void {
+  openExpansionHub();
+}
 </script>
 
 <template>
@@ -99,6 +103,15 @@ function close(): void {
           {{ t.label }}<span class="tab-count">{{ count(t.id) }}</span>
         </button>
       </div>
+
+      <button class="gallery-expansion-entry" type="button" @click="openExpansion">
+        <span class="gallery-exp-flag">NEW</span>
+        <span class="gallery-exp-copy">
+          <b>番外扩展包 · 牛主任的互联网现场</b>
+          <small>3 段真实影像 · 已通关也能直接看</small>
+        </span>
+        <span class="gallery-exp-arrow" aria-hidden="true">▶</span>
+      </button>
 
       <!-- 结局：路线线索图 + 未解锁提示 -->
       <div v-if="tab === 'endings'" class="gallery-endings-wrap">

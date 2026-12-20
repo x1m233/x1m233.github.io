@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
-import { config, continueGame, openExpansionHub, profile, startNew, ui } from '../engine/useGame';
+import { config, continueGame, profile, startNew, ui } from '../engine/useGame';
 import { audio } from '../engine/audio';
 import { loadAuto } from '../engine/storage';
 import type { OpeningPhase } from '../engine/opening';
@@ -80,10 +80,6 @@ function openLoad(): void {
   ui.showSaveLoad = true;
 }
 
-function onExpansionClick(): void {
-  audio.unlock();
-  openExpansionHub();
-}
 </script>
 
 <template>
@@ -128,14 +124,6 @@ function onExpansionClick(): void {
         </button>
         <button class="e-btn-continue" type="button" :disabled="!hasSave" @click="onContinue">
           <span>继续游戏</span><small>{{ hasSave ? '继续上次进度' : '暂无存档' }}</small>
-        </button>
-        <button class="e-dlc-launch" type="button" @click="onExpansionClick">
-          <span class="e-dlc-flag">NEW · 番外扩展包</span>
-          <span class="e-dlc-copy">
-            <b>牛主任的互联网现场</b>
-            <small>3 段真实影像 · 已通关也能直接看</small>
-          </span>
-          <span class="e-dlc-arrow" aria-hidden="true">▶</span>
         </button>
         <div class="e-mini-links">
           <button type="button" @click="openLoad">读档</button><i>·</i>

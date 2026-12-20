@@ -1,5 +1,5 @@
 // v1.2 番外扩展包验收：三段真实视频、主线三个锚点自动穿插、剧情/数值不变、
-// BGM 自动压低与恢复、标题页扩展包直看、已解锁持久化、设置可关闭插层。
+// BGM 自动压低与恢复、结局图鉴内的扩展包直看入口、已解锁持久化、设置可关闭插层。
 // 用法：先启动本地服务，再 node scripts/verify-expansion.mjs
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
@@ -243,7 +243,7 @@ try {
     await context.close();
   }
 
-  /* ---------------- 2. 标题页直看扩展包（已通关玩家不用重走主线） ---------------- */
+  /* ---------------- 2. 结局图鉴内直看扩展包（已通关玩家不用重走主线） ---------------- */
   {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'zh-CN' });
     const page = await context.newPage();
@@ -261,10 +261,14 @@ try {
     });
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.locator('.title-screen .e-title-main').waitFor({ state: 'visible' });
-    const dlc = page.locator('.e-dlc-launch');
-    assert(await dlc.isVisible(), 'title screen now has a prominent expansion-pack entry');
-    assert((await dlc.innerText()).includes('已通关也能直接看'), 'entry clearly tells returning players they can watch directly');
-    await dlc.click();
+    assert((await page.locator('.e-dlc-launch').count()) === 0, 'title page no longer exposes an expansion-pack button');
+    await page.getByRole('button', { name: '结局图鉴' }).click();
+    await page.locator('.gallery-panel').waitFor({ state: 'visible' });
+    const galleryEntry = page.locator('.gallery-expansion-entry');
+    assert(await galleryEntry.isVisible(), '结局图鉴 now contains the expansion-pack entry');
+    assert((await galleryEntry.innerText()).includes('已通关也能直接看'), 'gallery entry tells returning players they can watch directly');
+    await page.screenshot({ path: path.join(outDir, 'desktop-gallery-entry.png') });
+    await galleryEntry.click();
     await page.locator('.expansion-hub-panel').waitFor({ state: 'visible' });
     assert((await page.locator('.hub-card').count()) === 3, 'expansion hub lists all three real-video interludes');
     const cardsText = (await page.locator('.hub-card').allInnerTexts()).join('\n');
@@ -281,7 +285,9 @@ try {
     assert((await page.locator('.hub-card.is-basketball').innerText()).includes('已解锁 · 可重看'), 'watched interlude is marked as rewatchable');
     await page.locator('.expansion-hub-head .close-btn').click();
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('.e-dlc-launch').click();
+    await page.getByRole('button', { name: '结局图鉴' }).click();
+    await page.locator('.gallery-expansion-entry').click();
+    await page.locator('.expansion-hub-panel').waitFor({ state: 'visible' });
     assert((await page.locator('.expansion-hub-progress').innerText()).includes('已解锁 1 / 3'), 'unlocked expansion persists after reload');
     await page.locator('.hub-card.is-lyrics').click();
     await page.locator('.expansion-overlay').waitFor({ state: 'visible' });

@@ -199,7 +199,7 @@ function replayIntro(): void {
       <div class="switch-row expansion-setting-row">
         <div>
           <span class="switch-title">主线插入番外视频 <em>扩展包</em></span>
-          <small>经过篮球视频、深夜原声、卖游戏号三个节点时自动插入一段真实影像；关闭后只保留标题页「番外扩展包」入口，原剧情与结局判定始终不变。</small>
+          <small>经过篮球视频、深夜原声、卖游戏号三个节点时自动插入一段真实影像；关闭后仍可在「结局图鉴」里直接看扩展包，原剧情与结局判定始终不变。</small>
         </div>
         <button
           class="toggle"
