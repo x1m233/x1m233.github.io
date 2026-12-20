@@ -5,6 +5,8 @@ import { detectDevice } from './engine/device';
 import { installVisitBeacon } from './engine/analytics';
 import './styles/main.css';
 import './styles/opening.css';
+import './styles/upgrade.css';
+import './styles/performance.css';
 
 document.title = `${config.meta.title}${config.meta.subtitle ? ' · ' + config.meta.subtitle : ''}`;
 

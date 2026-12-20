@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import {
   backToTitle,
   bgSrcFor,
@@ -12,9 +12,11 @@ import {
   ui,
 } from '../engine/useGame';
 import { audio } from '../engine/audio';
+import DiagnosisModal from './DiagnosisModal.vue';
 
 const ending = computed(() => config.endings.find((e) => e.id === state.endingId) ?? null);
 const endingIndex = computed(() => config.endings.findIndex((e) => e.id === state.endingId));
+const showDiagnosis = ref(false);
 
 onMounted(() => {
   // 结局片尾曲：无论从哪条线抵达，都用同一首温暖的钢琴为故事收尾。
@@ -84,7 +86,8 @@ function openGallery(): void {
         </div>
 
         <div class="ending-actions">
-          <button class="btn btn-primary" @click="again">再走一遍</button>
+          <button v-if="ending" class="btn btn-primary" @click="showDiagnosis = true">领取结局诊断书</button>
+          <button class="btn btn-paper" @click="again">再走一遍</button>
           <button class="btn btn-paper" @click="toTitle">回到标题</button>
         </div>
         <div class="ending-link-row">
@@ -92,5 +95,6 @@ function openGallery(): void {
         </div>
       </div>
     </div>
+    <DiagnosisModal v-if="showDiagnosis && ending" @close="showDiagnosis = false" />
   </div>
 </template>

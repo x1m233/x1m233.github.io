@@ -14,6 +14,7 @@ export const defaultSettings: Settings = {
   sfxVolume: 0.7,
   showStats: false,
   displayMode: 'auto',
+  performanceMode: false,
 };
 
 export function defaultProfile(): ProfileData {
@@ -22,6 +23,7 @@ export function defaultProfile(): ProfileData {
     endings: [],
     cgs: [],
     achievements: [],
+    quotes: [],
     settings: { ...defaultSettings },
   };
 }
@@ -53,6 +55,7 @@ function normalizeProfile(raw: unknown): ProfileData {
   p.endings = strings(r.endings);
   p.cgs = strings(r.cgs);
   p.achievements = strings(r.achievements);
+  p.quotes = strings(r.quotes);
   const s = r.settings as Record<string, unknown> | undefined;
   if (s && typeof s === 'object') {
     const num = (v: unknown, fallback: number, min: number, max: number) =>
@@ -64,6 +67,7 @@ function normalizeProfile(raw: unknown): ProfileData {
     p.settings.showStats = typeof s.showStats === 'boolean' ? s.showStats : false;
     p.settings.displayMode =
       s.displayMode === 'portrait' || s.displayMode === 'landscape' ? s.displayMode : 'auto';
+    p.settings.performanceMode = s.performanceMode === true;
   }
   return p;
 }

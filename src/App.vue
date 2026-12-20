@@ -7,10 +7,10 @@ import SettingsPanel from './components/SettingsPanel.vue';
 import GalleryPanel from './components/GalleryPanel.vue';
 import SaveLoadPanel from './components/SaveLoadPanel.vue';
 import OpeningIntro from './components/OpeningIntro.vue';
-import { deviceKind, layout, state, ui } from './engine/useGame';
+import { deviceKind, layout, profile, state, ui } from './engine/useGame';
 import { initOpening, opening } from './engine/opening';
 
-initOpening();
+initOpening(profile.settings.performanceMode);
 
 const showingEnding = computed(
   () => state.screen === 'game' && state.mode === 'ending' && state.endingId !== null,
@@ -24,7 +24,7 @@ const deviceClass = computed(() => [
 
 <template>
   <div class="app-backdrop">
-    <div class="device" :class="deviceClass">
+    <div class="device" :class="[deviceClass, { 'with-stats': state.screen === 'game' && profile.settings.showStats }]">
       <TitleScreen
         v-if="state.screen === 'title'"
         :intro-active="opening.active"

@@ -14,6 +14,7 @@ import type {
 import { evalCondition, interpolate } from '../../shared/expr';
 import { audio } from './audio';
 import { detectDevice } from './device';
+import { quotesForEnding, quotesInText, type QuoteEntry } from './quotes';
 import { apiEndpoint } from './runtime';
 import {
   deleteSnapshot,
@@ -36,6 +37,13 @@ export interface PhaseInfo extends PhaseDef {
 
 export const profile = reactive<ProfileData>(loadProfile());
 audio.setVolumes(profile.settings.bgmVolume, profile.settings.sfxVolume);
+
+/** 性能模式只在 <html> 上挂一个类：CSS 负责降载，开场初始化负责跳过自动播放。 */
+export function applyPerformanceMode(enabled = profile.settings.performanceMode): void {
+  if (typeof document === 'undefined') return;
+  document.documentElement.classList.toggle('moo-perf', enabled);
+}
+applyPerformanceMode();
 
 /** 启动时自动检测一次设备：手机走竖屏，电脑走横屏（设置里可强制覆盖） */
 export const deviceKind = detectDevice();
@@ -99,7 +107,23 @@ export const ui = reactive({
   showNamePrompt: false,
   toast: '',
   toastSeq: 0,
+  feedback: null as SelfStrategyFeedback | null,
+  pendingFeedback: null as SelfStrategyFeedback | null,
 });
+
+export interface SelfFeedbackDelta {
+  key: string;
+  label: string;
+  amount: number;
+}
+
+export interface SelfStrategyFeedback {
+  id: number;
+  title: string;
+  accent: string;
+  deltas: SelfFeedbackDelta[];
+  phase: string;
+}
 
 /* ------------------------------ 小工具 ------------------------------ */
 
@@ -119,12 +143,14 @@ export function persistProfile(): void {
     endings: [...profile.endings],
     cgs: [...profile.cgs],
     achievements: [...profile.achievements],
+    quotes: [...profile.quotes],
     settings: { ...profile.settings },
   });
 }
 
 export function updateSettings(patch: Partial<Settings>): void {
   Object.assign(profile.settings, patch);
+  if ('performanceMode' in patch) applyPerformanceMode();
   audio.setVolumes(profile.settings.bgmVolume, profile.settings.sfxVolume);
   persistProfile();
 }
@@ -152,6 +178,7 @@ function unlockEnding(id: string): void {
     profile.endings.push(id);
     persistProfile();
   }
+  collectQuotes(quotesForEnding(id));
 }
 
 function unlockCg(id: string): void {
@@ -170,6 +197,113 @@ function unlockAchievement(id: string): void {
     persistProfile();
     toast(`隐藏任务达成 · ${def.title}`);
   }
+}
+
+/* ------------------------------ 牛言牛语收藏 ------------------------------ */
+
+function collectQuotes(entries: QuoteEntry[]): void {
+  const added: QuoteEntry[] = [];
+  for (const entry of entries) {
+    if (!profile.quotes.includes(entry.id)) {
+      profile.quotes.push(entry.id);
+      added.push(entry);
+    }
+  }
+  if (added.length === 0) return;
+  persistProfile();
+  if (added.length === 1) toast(`牛言牛语收录 · ${added[0]!.source}`);
+  else toast(`牛言牛语收录 · ${added.length} 条新金句`);
+}
+
+function collectQuotesFromText(text: string): void {
+  collectQuotes(quotesInText(text));
+}
+
+/* ------------------------------ 脑内护短即时反馈 ------------------------------ */
+
+const FEEDBACK_COPY: Record<string, { up: string; down: string; accent: string }> = {
+  delusion: { up: '她心里有我！自我攻略继续', down: '脑内滤镜碎了一角', accent: '#ff8da5' },
+  breakdown: { up: '破防了，但嘴还硬', down: '牛主任长舒一口气', accent: '#ffc36e' },
+  clarity: { up: '人间清醒，拒绝入戏', down: '差点被带进他的剧本', accent: '#8ed9ff' },
+  fish: { up: '鱼塘水位上涨，他更来劲了', down: '鱼塘开始退潮', accent: '#8ed9c4' },
+  soft: { up: '心软了一秒，不代表原谅', down: '边界感重新上线', accent: '#ffa9c4' },
+  buddy: { up: '兄弟卡进度条又动了', down: '兄弟值回落', accent: '#d0b3ff' },
+  melon: { up: '小板凳搬好，继续看戏', down: '瓜吃完了？', accent: '#b8e986' },
+  evidence_count: { up: '黑料入袋，离塌房更近一步', down: '黑料数量有变', accent: '#f3d08b' },
+};
+
+let feedbackTimer: number | undefined;
+let feedbackSeq = 0;
+
+function clearFeedback(): void {
+  if (feedbackTimer !== undefined) {
+    window.clearTimeout(feedbackTimer);
+    feedbackTimer = undefined;
+  }
+  ui.feedback = null;
+  ui.pendingFeedback = null;
+}
+
+function showFeedback(feedback: SelfStrategyFeedback, ms = 4200): void {
+  if (feedbackTimer !== undefined) window.clearTimeout(feedbackTimer);
+  ui.feedback = feedback;
+  ui.pendingFeedback = null;
+  feedbackTimer = window.setTimeout(() => {
+    ui.feedback = null;
+    feedbackTimer = undefined;
+  }, ms);
+}
+
+function makeFeedback(before: Record<string, VarValue>): SelfStrategyFeedback | null {
+  const deltas: SelfFeedbackDelta[] = [];
+  for (const [key, def] of Object.entries(config.vars)) {
+    if (!def.label) continue;
+    const prev = Number(before[key] ?? 0);
+    const next = Number(state.vars[key] ?? 0);
+    const amount = next - prev;
+    if (Number.isFinite(amount) && amount !== 0) {
+      deltas.push({ key, label: def.label, amount });
+    }
+  }
+  if (deltas.length === 0) return null;
+
+  const get = (key: string): number => deltas.find((d) => d.key === key)?.amount ?? 0;
+  const primary = [...deltas].sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))[0]!;
+  const base = FEEDBACK_COPY[primary.key] ?? { up: '剧情雷达有反应', down: '数值回落', accent: '#ffb0c8' };
+  let title = primary.amount > 0 ? base.up : base.down;
+  let accent = base.accent;
+  // 最常见的喜剧效果：嘴上破防，脑内还在继续补镜头。
+  if (get('breakdown') > 0 && get('delusion') > 0) {
+    title = '破防了，但还在脑补她爱我';
+    accent = '#ffc36e';
+  } else if (get('clarity') > 0 && get('breakdown') > 0) {
+    title = '一句拆穿，他的破防你的清醒';
+    accent = '#8ed9ff';
+  } else if (get('delusion') >= 8) {
+    title = '脑补过载！他真的开始想孩子名字了';
+  } else if (get('fish') > 0 && get('delusion') > 0) {
+    title = '你随手一钓，他已经自己咬钩了';
+    accent = '#8ed9c4';
+  }
+  return {
+    id: ++feedbackSeq,
+    title,
+    accent,
+    deltas,
+    phase: currentPhase()?.name ?? '',
+  };
+}
+
+function announceChanges(before: Record<string, VarValue>, defer = false): void {
+  const feedback = makeFeedback(before);
+  if (!feedback) return;
+  if (defer || state.mode === 'phone') ui.pendingFeedback = feedback;
+  else showFeedback(feedback);
+}
+
+/** runLoop 会同步推进并改变 mode；通过函数读取，避免被赋值语句收窄成字面量 'idle'。 */
+function modeNow(): 'idle' | 'say' | 'choice' | 'ending' | 'phone' {
+  return state.mode;
 }
 
 /* ------------------------------ 变量与阶段 ------------------------------ */
@@ -362,6 +496,7 @@ function runLoop(): void {
         };
         state.choices = [];
         state.mode = 'say';
+        collectQuotesFromText(state.current.text);
         persistAutoNow();
         return;
       }
@@ -440,11 +575,14 @@ export function choose(index: number): void {
   if (state.mode !== 'choice') return;
   const opt = state.choices[index];
   if (!opt) return;
+  const before = { ...state.vars };
   audio.playSfx('click');
   state.choices = [];
   state.mode = 'idle';
   state.pc = labelIndex(opt.label);
   runLoop();
+  if (modeNow() === 'ending') clearFeedback();
+  else announceChanges(before);
 }
 
 /** 在手机事件里点选一个操作；应用 effects，并显示 resultText 等待“收起手机” */
@@ -453,6 +591,7 @@ export function phoneChoose(index: number): void {
   const def = config.phonePosts?.[state.phoneId];
   const act = def?.actions?.[index];
   if (!act) return;
+  const before = { ...state.vars };
   for (const eff of act.effects ?? []) applySet(eff.var, eff.mode, eff.value);
   audio.playSfx('click');
   if (act.jump) {
@@ -461,9 +600,13 @@ export function phoneChoose(index: number): void {
     state.mode = 'idle';
     state.pc = labelIndex(act.jump);
     runLoop();
+    if (modeNow() !== 'ending') announceChanges(before);
     return;
   }
   state.phoneResult = act.resultText ?? '';
+  collectQuotesFromText(state.phoneResult);
+  ui.feedback = null;
+  announceChanges(before, true);
 }
 
 /** 收起手机，继续下一条剧情指令 */
@@ -476,6 +619,12 @@ export function phoneContinue(): void {
   state.pc++;
   state.mode = 'idle';
   runLoop();
+  const pending = ui.pendingFeedback;
+  ui.pendingFeedback = null;
+  if (pending && modeNow() !== 'ending') {
+    if (modeNow() === 'phone') ui.pendingFeedback = pending;
+    else showFeedback(pending);
+  }
 }
 
 export function startNew(name?: string): void {
@@ -499,6 +648,7 @@ export function startNew(name?: string): void {
   state.fxKind = null;
   state.phoneId = null;
   state.phoneResult = null;
+  clearFeedback();
   if (chapterTimer !== undefined) window.clearTimeout(chapterTimer);
   audio.stopBgm();
   state.screen = 'game';
@@ -544,6 +694,7 @@ export function loadSnapshot(snap: SnapshotState | null): boolean {
   state.fxKind = null;
   state.phoneId = null;
   state.phoneResult = null;
+  clearFeedback();
   state.screen = 'game';
   closePanels();
   audio.stopBgm();
@@ -573,6 +724,7 @@ export function backToTitle(): void {
   state.fxKind = null;
   state.phoneId = null;
   state.phoneResult = null;
+  clearFeedback();
   audio.stopBgm();
   closePanels();
 }

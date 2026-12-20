@@ -1,0 +1,670 @@
+/* ============================================================
+   v1.1 体验升级：脑内雷达、即时护短反馈、结局诊断书、路线图、牛言牛语
+   仅新增组件使用这些类，不改动既有主题基础样式。
+   ============================================================ */
+
+/* ---------- 牛主任 · 脑内雷达 ---------- */
+
+.stats-hud {
+  width: 188px;
+  padding: 11px 13px 10px;
+  border-radius: 16px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.stats-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 3px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.stats-title i {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 141, 165, 0.4);
+  background: rgba(255, 141, 165, 0.14);
+  color: #ffb3c2;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.stats-title i::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff8da5;
+  box-shadow: 0 0 7px rgba(255, 141, 165, 0.9);
+  animation: sfLivePulse 1.15s ease-in-out infinite;
+}
+
+.stats-hud .stats-row {
+  display: block;
+  margin-top: 6px;
+}
+
+.stats-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stats-row-head span {
+  color: rgba(243, 223, 215, 0.8);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+}
+
+.stats-row-head b {
+  color: #ffe0e3;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-bar {
+  height: 4px;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 241, 229, 0.11);
+}
+
+.stats-bar i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 141, 165, 0.65), #ff8da5);
+  transition: width 0.28s ease;
+}
+
+.stats-row[data-stat='delusion'] .stats-bar i {
+  background: linear-gradient(90deg, #ffb0c0, #ff6f91);
+}
+.stats-row[data-stat='clarity'] .stats-bar i {
+  background: linear-gradient(90deg, #b8e7ff, #76c8ff);
+}
+.stats-row[data-stat='breakdown'] .stats-bar i {
+  background: linear-gradient(90deg, #ffe1a8, #ffb44d);
+}
+.stats-row[data-stat='fish'] .stats-bar i {
+  background: linear-gradient(90deg, #b6f0df, #62cfb3);
+}
+.stats-row[data-stat='soft'] .stats-bar i {
+  background: linear-gradient(90deg, #ffd2de, #ff9bb8);
+}
+.stats-row[data-stat='buddy'] .stats-bar i {
+  background: linear-gradient(90deg, #e1d0ff, #b59aff);
+}
+.stats-row[data-stat='melon'] .stats-bar i {
+  background: linear-gradient(90deg, #dbf5b4, #9bd56d);
+}
+.stats-row[data-stat='evidence_count'] .stats-bar i {
+  background: linear-gradient(90deg, #ffe5a9, #e9b75f);
+}
+
+.stats-hud .stats-phase {
+  margin-top: 8px;
+  padding-top: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+}
+
+/* 竖屏同时打开脑内雷达时，把通知移到雷达下方，别挡住面板标题。 */
+.device.layout-portrait.with-stats .toast {
+  top: 360px;
+}
+
+/* ---------- 选择后的「脑内护短」即时播报 ---------- */
+
+.self-feedback {
+  position: relative;
+  width: min(100%, 430px);
+  margin: 0 auto 9px;
+  padding: 11px 14px 11px 16px;
+  overflow: hidden;
+  border-radius: 17px;
+  border: 1px solid rgba(246, 214, 174, 0.3);
+  background:
+    radial-gradient(130% 160% at 0% 0%, rgba(255, 141, 165, 0.14), transparent 55%),
+    linear-gradient(150deg, rgba(54, 15, 31, 0.98) 0%, rgba(23, 8, 16, 0.985) 100%);
+  color: #fff2e8;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none !important;
+}
+
+.self-feedback::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--feedback-accent, #ff8da5);
+}
+
+.sf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--feedback-accent, #ff8da5);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  line-height: 1.3;
+}
+
+.sf-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.sf-live i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--feedback-accent, #ff8da5);
+  box-shadow: 0 0 8px var(--feedback-accent, #ff8da5);
+  animation: sfLivePulse 1.05s ease-in-out infinite;
+}
+
+.sf-phase {
+  color: rgba(255, 232, 202, 0.74);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.sf-title {
+  margin-top: 5px;
+  color: #fff6ea;
+  font-family: var(--e-serif, 'Songti SC', 'Microsoft YaHei', serif);
+  font-size: clamp(15px, 4.2vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
+}
+
+.sf-deltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.sf-deltas span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 240, 224, 0.1);
+  background: rgba(255, 240, 224, 0.075);
+  color: #edd7cf;
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+.sf-deltas b {
+  color: var(--feedback-accent, #ff8da5);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-deltas span.minus b {
+  color: #9bd4ff;
+}
+
+.feedback-pop-enter-active {
+  transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.feedback-pop-leave-active {
+  transition: opacity 0.24s ease, transform 0.22s ease;
+}
+.feedback-pop-enter-from,
+.feedback-pop-leave-to {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+}
+
+@keyframes sfLivePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.78);
+  }
+}
+
+/* ---------- 设置：性能模式 ---------- */
+
+.performance-row {
+  align-items: flex-start;
+}
+
+.performance-row .toggle {
+  margin-top: 3px;
+}
+
+.performance-row .switch-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.performance-row .switch-title em {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 208, 139, 0.35);
+  background: rgba(243, 208, 139, 0.11);
+  color: #f3d08b;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ---------- 图鉴：路线图 / 结局线索 / 牛言牛语 ---------- */
+
+.gallery-panel .tab-row {
+  gap: 4px;
+}
+
+.gallery-panel .tab-btn {
+  min-width: 0;
+  gap: 3px;
+  padding: 8px 4px;
+  font-size: 11.5px;
+}
+
+.gallery-endings-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.route-map {
+  flex: 0 0 auto;
+  margin-bottom: 10px;
+  padding: 10px 11px 9px;
+  border-radius: 15px;
+  border: 1px solid rgba(246, 214, 174, 0.2);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 127, 156, 0.11), transparent 58%),
+    rgba(255, 241, 229, 0.035);
+}
+
+.route-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.route-map-head span {
+  color: #f3d08b;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.route-map-head small {
+  color: rgba(240, 210, 199, 0.52);
+  font-size: 9.5px;
+}
+
+.route-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.route-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 214, 174, 0.2);
+  background: rgba(255, 241, 229, 0.055);
+  color: #efd5cc;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.route-chip b {
+  color: #f3d08b;
+  font-size: 9.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-chip i {
+  color: #9be7be;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.route-chip.active {
+  border-color: rgba(255, 185, 195, 0.68);
+  background: linear-gradient(135deg, #ff8ea4 0%, #e95577 100%);
+  color: #fff;
+}
+
+.route-chip.active b,
+.route-chip.active i {
+  color: #fff;
+}
+
+.route-chip.done:not(.active) {
+  border-color: rgba(155, 231, 190, 0.36);
+}
+
+.route-map-tip {
+  margin: 7px 0 0;
+  color: rgba(240, 210, 199, 0.64);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+.route-tag {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 214, 174, 0.17);
+  background: rgba(243, 208, 139, 0.06);
+  color: #d9b890;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ending-clue {
+  margin-top: 5px;
+  padding: 6px 9px;
+  border-left: 2px solid rgba(243, 208, 139, 0.58);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 241, 229, 0.045);
+  color: #e5c9c0;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ending-clue em {
+  margin-right: 6px;
+  color: #f3d08b;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.quote-gallery-list {
+  gap: 9px;
+}
+
+.quote-intro {
+  flex: 0 0 auto;
+  padding: 2px 2px 4px;
+}
+
+.quote-intro span {
+  display: block;
+  color: #f3d08b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.quote-intro small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(240, 210, 199, 0.58);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.quote-item {
+  padding: 12px 14px 11px;
+}
+
+.quote-source {
+  margin-left: auto;
+  color: #e2bf94;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.quote-text {
+  color: #fff0e3;
+  font-family: var(--e-kai, 'KaiTi', 'STKaiti', serif);
+  font-size: 14px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+}
+
+.quote-stamp {
+  margin-top: 7px;
+  color: rgba(243, 208, 139, 0.58);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: right;
+}
+
+/* ---------- 结局诊断书 / 分享卡弹窗 ---------- */
+
+.diagnosis-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    radial-gradient(620px 460px at 50% 42%, rgba(120, 32, 54, 0.3), transparent 72%),
+    rgba(7, 2, 6, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.diagnosis-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 430px);
+  max-height: 95%;
+  padding: 16px 16px 14px;
+  border-radius: 24px;
+  border: 1px solid rgba(246, 214, 174, 0.36);
+  background:
+    radial-gradient(100% 50% at 85% 0%, rgba(190, 53, 92, 0.22), transparent 62%),
+    linear-gradient(160deg, #2c0e1a 0%, #180710 100%);
+  color: #fff0e3;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  animation: panelIn 0.24s ease both;
+}
+
+.diagnosis-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.diagnosis-head .modal-title {
+  margin-top: 3px;
+  font-size: 21px;
+}
+
+.diagnosis-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  scrollbar-width: thin;
+}
+
+.diagnosis-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(246, 214, 174, 0.36);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.46);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: default;
+}
+
+.diagnosis-caption {
+  margin: 8px 4px 0;
+  color: rgba(255, 232, 220, 0.68);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+.diagnosis-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 300px;
+  border-radius: 16px;
+  border: 1px solid rgba(246, 214, 174, 0.16);
+  background: rgba(255, 241, 229, 0.035);
+  color: #e9c9bc;
+  font-size: 12px;
+}
+
+.diagnosis-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.diagnosis-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff9aac;
+  animation: diagDot 1s ease-in-out infinite;
+}
+
+.diagnosis-dots i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.diagnosis-dots i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes diagDot {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.diagnosis-error {
+  padding: 20px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 141, 165, 0.34);
+  background: rgba(255, 141, 165, 0.07);
+  color: #ffd9d6;
+  font-size: 12px;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.diagnosis-error p {
+  margin: 0 0 6px;
+}
+
+.diagnosis-save-tip {
+  flex: 0 0 auto;
+  margin: 9px 0 8px;
+  color: #d1aea9;
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.diagnosis-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+}
+
+.diagnosis-actions .btn {
+  flex: 1;
+  flex-direction: row;
+  padding: 12px 12px;
+  font-size: 13px;
+}
+
+.diagnosis-actions .btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+@media (max-width: 380px) {
+  .stats-hud {
+    width: 174px;
+    padding: 10px 11px 9px;
+  }
+
+  .gallery-panel .tab-btn {
+    font-size: 10.5px;
+  }
+
+  .route-chip {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+}

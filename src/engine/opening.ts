@@ -51,9 +51,17 @@ function prefersReducedMotion(): boolean {
  * 首次加载时调用一次。
  * 每个浏览器会话只自动播放一次；返回后标题页图鉴等照常工作。
  */
-export function initOpening(): void {
+export function initOpening(skipForPerformance = false): void {
   if (typeof window === 'undefined') return;
   if (opening.active) return;
+  if (skipForPerformance) {
+    // 性能模式：不预载 15 秒开场的图片/视频/双轨音乐，直接进入完整标题页。
+    // 不写“已看”标记；之后在设置里手动点「重看开场动画」仍可完整播放。
+    opening.active = false;
+    opening.phase = 'idle';
+    opening.assetsWarm = false;
+    return;
+  }
   try {
     if (prefersReducedMotion()) {
       // 本轮会话不自动播放动效；不把「已看」标记为永久，只记本轮降级状态。

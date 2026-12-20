@@ -35,6 +35,10 @@ function toggleStats(): void {
   updateSettings({ showStats: !profile.settings.showStats });
 }
 
+function togglePerformance(): void {
+  updateSettings({ performanceMode: !profile.settings.performanceMode });
+}
+
 function close(): void {
   ui.showSettings = false;
 }
@@ -157,8 +161,8 @@ function replayIntro(): void {
 
       <div class="switch-row">
         <div>
-          <span class="switch-title">显示心绪面板</span>
-          <small>游戏内显示变量与男主当前阶段（默认隐藏）</small>
+          <span class="switch-title">显示牛主任脑内雷达</span>
+          <small>实时显示脑补浓度、清醒值、破防值等八项数值与当前阶段（默认隐藏）</small>
         </div>
         <button
           class="toggle"
@@ -166,6 +170,23 @@ function replayIntro(): void {
           role="switch"
           :aria-checked="profile.settings.showStats"
           @click="toggleStats"
+        >
+          <span class="toggle-knob"></span>
+        </button>
+      </div>
+
+      <div class="switch-row performance-row">
+        <div>
+          <span class="switch-title">性能模式 <em>旧手机 / 微信推荐</em></span>
+          <small>关闭装饰动效、背景模糊和阴影，自动跳过开场动画；文字、选项、存档、音乐与图鉴不受影响，仍可在下方手动重看开场。</small>
+        </div>
+        <button
+          class="toggle"
+          :class="{ on: profile.settings.performanceMode }"
+          role="switch"
+          :aria-checked="profile.settings.performanceMode"
+          aria-label="性能模式"
+          @click="togglePerformance"
         >
           <span class="toggle-knob"></span>
         </button>

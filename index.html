@@ -25,10 +25,14 @@
           var touch = (navigator.maxTouchPoints || 0) > 0;
           if (coarse && noHover && touch) mobile = true;
           var mode = 'auto';
+          var performanceMode = false;
           try {
             var saved = JSON.parse(localStorage.getItem('moo-vn:profile') || '{}');
             if (saved && saved.settings && saved.settings.displayMode) mode = saved.settings.displayMode;
+            if (saved && saved.settings && saved.settings.performanceMode === true) performanceMode = true;
           } catch (e) {}
+          // 性能模式会直接跳过开场，不再预取任何开场大图。
+          if (performanceMode) return;
           var portrait = mode === 'portrait' || (mode !== 'landscape' && mobile);
           var files = [
             portrait ? 'hero_portrait.webp' : 'hero_poster.webp',

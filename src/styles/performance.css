@@ -1,0 +1,60 @@
+/* ============================================================
+   性能模式（设置里手动开启；自动跳过开场）
+   目标设备：微信内置浏览器、4 核中低端 Android、旧 iPhone。
+   - 停止所有常驻装饰动画与过渡；保留文字逐字机（JS）和剧情逻辑。
+   - 去掉 backdrop-filter、filter、阴影与混合模式，减少 GPU 合成层。
+   - 手动重看开场时 .moo-perf-playing 临时豁免，保证 15 秒分镜仍按节拍播放。
+   ============================================================ */
+
+html.moo-perf:not(.moo-perf-playing) *,
+html.moo-perf:not(.moo-perf-playing) *::before,
+html.moo-perf:not(.moo-perf-playing) *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+html.moo-perf:not(.moo-perf-playing) * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  will-change: auto !important;
+}
+
+/* 标题页只保留文字、主视觉相框、档案卡与菜单；隐藏漂浮装饰层。 */
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title::before,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title::after,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-petal,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-heart,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-bubble,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-corner-star,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-big-heart,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-glow,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-rose-glow,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-halo,
+html.moo-perf:not(.moo-perf-playing) .title-screen.e-title .e-halo::before {
+  display: none !important;
+}
+
+/* 无模糊模式下给遮罩更实的底，保证弹窗文字对比度。 */
+html.moo-perf:not(.moo-perf-playing) .modal-mask,
+html.moo-perf:not(.moo-perf-playing) .diagnosis-mask,
+html.moo-perf:not(.moo-perf-playing) .phone-overlay {
+  background-color: rgba(8, 3, 8, 0.9);
+}
+
+/* 游戏内不再对整张立绘做 drop-shadow，章节卡与对话保持即时切换。 */
+html.moo-perf:not(.moo-perf-playing) .game-screen .vignette {
+  display: none !important;
+}
+
+html.moo-perf:not(.moo-perf-playing) .self-feedback,
+html.moo-perf:not(.moo-perf-playing) .stats-hud {
+  background-color: #1c0811;
+}

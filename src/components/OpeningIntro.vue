@@ -116,6 +116,8 @@ function preloadClip(): Promise<boolean> {
 onMounted(() => {
   disposed = false;
   finishing = false;
+  // 手动重看时暂时豁免性能模式的“零动画”规则，保证 15 秒分镜仍按节拍播放。
+  document.documentElement.classList.add('moo-perf-playing');
   fx.onBlocked = () => {
     if (disposed || finishing) return;
     soundOn.value = false;
@@ -458,6 +460,7 @@ function finishAll(fromSkip: boolean): void {
 
 onBeforeUnmount(() => {
   disposed = true;
+  document.documentElement.classList.remove('moo-perf-playing');
   if (rafId) window.cancelAnimationFrame(rafId);
   if (waitTimer !== undefined) window.clearTimeout(waitTimer);
   window.removeEventListener('keydown', onKeydown);

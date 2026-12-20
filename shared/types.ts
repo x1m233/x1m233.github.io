@@ -70,6 +70,10 @@ export interface EndingDef {
   hidden?: boolean;
   desc?: string;
   quote?: string;
+  /** 所属路线，用于图鉴的结局线索图 */
+  route?: string;
+  /** 尚未解锁时显示的轻量提示，不直接剧透 */
+  hint?: string;
 }
 
 export interface AchievementDef {
@@ -227,6 +231,8 @@ export interface Settings {
   showStats: boolean;
   /** 画面模式：auto 按设备自动（手机竖屏 / 电脑横屏），也可强制 portrait / landscape */
   displayMode: DisplayMode;
+  /** 性能模式：关闭装饰动效、模糊与自动开场，优先保证低端手机/微信内流畅 */
+  performanceMode: boolean;
 }
 
 export interface ProfileData {
@@ -234,6 +240,8 @@ export interface ProfileData {
   endings: string[];
   cgs: string[];
   achievements: string[];
+  /** 已收录的「牛言牛语」id */
+  quotes: string[];
   settings: Settings;
 }
 

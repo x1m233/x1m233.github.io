@@ -219,17 +219,18 @@ function onExit(): void {
 
 const statRows = computed(() =>
   Object.entries(config.vars)
-    .filter(([, def]) => !!def.label && def.visible !== false)
-    .map(([key, def]) => ({
-      key,
-      label: def.label as string,
-      value:
-        typeof def.initial === 'boolean'
-          ? state.vars[key]
-            ? '是'
-            : '否'
-          : String(state.vars[key] ?? '—'),
-    })),
+    .filter(([, def]) => !!def.label && def.visible !== false && typeof def.initial === 'number')
+    .map(([key, def]) => {
+      const raw = Number(state.vars[key] ?? def.initial ?? 0);
+      const max = typeof def.max === 'number' && def.max > 0 ? def.max : Math.max(100, raw);
+      const clamped = Math.max(0, Math.min(max, raw));
+      return {
+        key,
+        label: def.label as string,
+        valueLabel: key === 'evidence_count' ? `${clamped} / ${max}` : String(clamped),
+        percent: Math.round((clamped / max) * 100),
+      };
+    }),
 );
 
 const phaseNow = computed(() => currentPhase());
@@ -314,14 +315,36 @@ onBeforeUnmount(() => {
     </header>
 
     <div v-if="profile.settings.showStats" class="stats-hud">
-      <div class="stats-title">心绪</div>
-      <div v-for="row in statRows" :key="row.key" class="stats-row">
-        <span>{{ row.label }}</span><b>{{ row.value }}</b>
+      <div class="stats-title"><span>牛主任 · 脑内雷达</span><i>LIVE</i></div>
+      <div v-for="row in statRows" :key="row.key" class="stats-row" :data-stat="row.key">
+        <div class="stats-row-head"><span>{{ row.label }}</span><b>{{ row.valueLabel }}</b></div>
+        <div class="stats-bar"><i :style="{ width: row.percent + '%' }"></i></div>
       </div>
-      <div v-if="phaseNow" class="stats-phase">阶段 · {{ phaseNow.name }}</div>
+      <div v-if="phaseNow" class="stats-phase">当前阶段 · {{ phaseNow.name }}</div>
     </div>
 
     <div class="dialogue-layer">
+      <Transition name="feedback-pop" mode="out-in">
+        <div
+          v-if="ui.feedback"
+          :key="ui.feedback.id"
+          class="self-feedback"
+          :style="{ '--feedback-accent': ui.feedback.accent }"
+          role="status"
+          aria-live="polite"
+        >
+          <div class="sf-head">
+            <span class="sf-live"><i></i>牛皓轩 · 脑内护短播报</span>
+            <span v-if="ui.feedback.phase" class="sf-phase">{{ ui.feedback.phase }}</span>
+          </div>
+          <div class="sf-title">{{ ui.feedback.title }}</div>
+          <div class="sf-deltas">
+            <span v-for="d in ui.feedback.deltas" :key="d.key" :class="{ minus: d.amount < 0 }">
+              {{ d.label }} <b>{{ d.amount > 0 ? '+' : '' }}{{ d.amount }}</b>
+            </span>
+          </div>
+        </div>
+      </Transition>
       <DialogueBox v-if="state.mode === 'say'" ref="dialogueRef" @typed="onTyped" />
       <ChoicePanel v-else-if="state.mode === 'choice'" :choices="state.choices" @choose="choose" />
     </div>
