@@ -1,22 +1,27 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { config, openExpansionHub, profile, ui } from '../engine/useGame';
+import { AFTERWORDS } from '../engine/afterwords';
+import { EXAM_SIZE, getExamGrade } from '../engine/niuExam';
 import { QUOTE_COLLECTION } from '../engine/quotes';
 import { serverFeaturesEnabled } from '../engine/runtime';
+import AfterwordModal from './AfterwordModal.vue';
 
-type TabId = 'endings' | 'cgs' | 'achievements' | 'quotes';
+type TabId = 'endings' | 'cgs' | 'achievements' | 'quotes' | 'afterwords';
 
 const tabs: { id: TabId; label: string }[] = [
   { id: 'endings', label: '结局' },
   { id: 'cgs', label: 'CG' },
   { id: 'achievements', label: '隐藏任务' },
   { id: 'quotes', label: '牛言牛语' },
+  { id: 'afterwords', label: '后日谈' },
 ];
 
 const ROUTE_ORDER = ['暧昧线', '恋爱线', '拒绝线', '养鱼线', '兄弟线', '吃瓜线', '隐藏线'];
 
 const tab = ref<TabId>('endings');
 const activeRoute = ref('all');
+const selectedAfterwordId = ref<string | null>(null);
 
 const endingRows = computed(() =>
   config.endings.map((e) => ({
@@ -56,6 +61,19 @@ const quoteRows = computed(() =>
   QUOTE_COLLECTION.map((q) => ({ ...q, unlocked: profile.quotes.includes(q.id) })),
 );
 const endingUnlockedCount = computed(() => endingRows.value.filter((e) => e.unlocked).length);
+const afterwordRows = computed(() =>
+  AFTERWORDS.map((a, idx) => {
+    const ending = config.endings.find((e) => e.id === a.endingId);
+    return {
+      ...a,
+      code: `ENDING ${String(idx + 1).padStart(2, '0')}`,
+      endingTitle: ending?.title || a.endingId,
+      unlocked: profile.endings.includes(a.endingId),
+    };
+  }),
+);
+const examUnlocked = computed(() => endingUnlockedCount.value > 0);
+const examGrade = computed(() => (profile.examAttempts > 0 ? getExamGrade(profile.examBest, EXAM_SIZE) : null));
 
 function kindLabel(kind?: string): string {
   if (kind === 'good') return 'GOOD END';
@@ -69,7 +87,8 @@ function count(key: TabId): string {
   if (key === 'endings') return `${endingUnlockedCount.value} / ${endingRows.value.length}`;
   if (key === 'cgs') return `${cgRows.value.filter((r) => r.unlocked).length} / ${cgRows.value.length}`;
   if (key === 'achievements') return `${achRows.value.filter((r) => r.unlocked).length} / ${achRows.value.length}`;
-  return `${quoteRows.value.filter((r) => r.unlocked).length} / ${quoteRows.value.length}`;
+  if (key === 'quotes') return `${quoteRows.value.filter((r) => r.unlocked).length} / ${quoteRows.value.length}`;
+  return `${afterwordRows.value.filter((r) => r.unlocked).length} / ${afterwordRows.value.length}`;
 }
 
 function close(): void {
@@ -78,6 +97,11 @@ function close(): void {
 
 function openExpansion(): void {
   openExpansionHub();
+}
+
+function openExam(): void {
+  if (!examUnlocked.value) return;
+  ui.showExam = true;
 }
 </script>
 
@@ -103,6 +127,28 @@ function openExpansion(): void {
           {{ t.label }}<span class="tab-count">{{ count(t.id) }}</span>
         </button>
       </div>
+
+      <button
+        class="gallery-exam-entry"
+        :class="{ 'is-locked': !examUnlocked }"
+        type="button"
+        :disabled="!examUnlocked"
+        @click="openExam"
+      >
+        <span class="gallery-exam-seal">考</span>
+        <span class="gallery-exp-copy">
+          <b>牛学水平测试 <em>v1.3 NEW</em></b>
+          <small v-if="examUnlocked">
+            {{
+              profile.examAttempts > 0
+                ? `历史最佳 ${profile.examBest}/${EXAM_SIZE} · ${examGrade?.title}`
+                : '12 题随机抽 · 成绩诊断书 + 错题本解析'
+            }}
+          </small>
+          <small v-else>先通关任意一个结局，再来参加牛学考试</small>
+        </span>
+        <span class="gallery-exp-arrow" aria-hidden="true">{{ examUnlocked ? '▶' : '锁' }}</span>
+      </button>
 
       <button class="gallery-expansion-entry" type="button" @click="openExpansion">
         <span class="gallery-exp-flag">NEW</span>
@@ -160,6 +206,7 @@ function openExpansion(): void {
               <div class="gallery-title">{{ e.title }}</div>
               <div v-if="e.quote" class="gallery-quote">{{ e.quote }}</div>
               <div v-if="e.desc" class="gallery-desc">{{ e.desc }}</div>
+              <button type="button" class="ending-afterword-link" @click="selectedAfterwordId = e.id">阅读后日谈 <span>→</span></button>
             </template>
             <template v-else>
               <div class="gallery-locked-text">？？？</div>
@@ -221,7 +268,7 @@ function openExpansion(): void {
       </div>
 
       <!-- 名场面 / 牛言牛语 -->
-      <div v-else class="gallery-list quote-gallery-list">
+      <div v-else-if="tab === 'quotes'" class="gallery-list quote-gallery-list">
         <div class="quote-intro">
           <span>牛言牛语 · 名场面收录</span>
           <small>在剧情或手机里亲眼看到那句话，就会自动收进这里。</small>
@@ -247,6 +294,36 @@ function openExpansion(): void {
         </div>
       </div>
 
+      <!-- 结局后日谈 -->
+      <div v-else class="gallery-list afterword-gallery-list">
+        <div class="afterword-intro">
+          <span>结局后日谈 · 后来呢</span>
+          <small>打通对应结局就解锁一小段后续。老玩家直接读，不用重走主线；原结局不变。</small>
+        </div>
+        <button
+          v-for="a in afterwordRows"
+          :key="a.endingId"
+          type="button"
+          class="afterword-card"
+          :class="{ locked: !a.unlocked }"
+          :disabled="!a.unlocked"
+          :style="{ '--aw-accent': a.accent }"
+          @click="a.unlocked && (selectedAfterwordId = a.endingId)"
+        >
+          <span class="aw-card-no">{{ a.code }}</span>
+          <template v-if="a.unlocked">
+            <b class="aw-card-title">{{ a.title }}</b>
+            <small>{{ a.endingTitle }} · {{ a.time }}</small>
+            <span class="aw-card-read">阅读后日谈 <i>→</i></span>
+          </template>
+          <template v-else>
+            <b class="aw-card-title is-locked">？？？</b>
+            <small>达成 {{ a.code }} 后解锁这段后来</small>
+            <span class="aw-card-read is-locked">尚未解锁</span>
+          </template>
+        </button>
+      </div>
+
       <p class="hint-line gallery-foot">
         {{
           serverFeaturesEnabled
@@ -255,5 +332,6 @@ function openExpansion(): void {
         }}
       </p>
     </div>
+    <AfterwordModal v-if="selectedAfterwordId" :ending-id="selectedAfterwordId" @close="selectedAfterwordId = null" />
   </div>
 </template>

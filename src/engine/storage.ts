@@ -26,6 +26,9 @@ export function defaultProfile(): ProfileData {
     achievements: [],
     quotes: [],
     expansions: [],
+    examBest: 0,
+    examAttempts: 0,
+    examWrong: [],
     settings: { ...defaultSettings },
   };
 }
@@ -59,6 +62,9 @@ function normalizeProfile(raw: unknown): ProfileData {
   p.achievements = strings(r.achievements);
   p.quotes = strings(r.quotes);
   p.expansions = strings(r.expansions);
+  p.examBest = typeof r.examBest === 'number' && Number.isFinite(r.examBest) ? Math.max(0, Math.min(12, Math.round(r.examBest))) : 0;
+  p.examAttempts = typeof r.examAttempts === 'number' && Number.isFinite(r.examAttempts) ? Math.max(0, Math.round(r.examAttempts)) : 0;
+  p.examWrong = strings(r.examWrong);
   const s = r.settings as Record<string, unknown> | undefined;
   if (s && typeof s === 'object') {
     const num = (v: unknown, fallback: number, min: number, max: number) =>

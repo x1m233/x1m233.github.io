@@ -246,6 +246,12 @@ export interface ProfileData {
   quotes: string[];
   /** 已解锁的番外扩展包影像 id */
   expansions: string[];
+  /** v1.3 牛学水平测试：历史最佳答对数（满分 12） */
+  examBest: number;
+  /** v1.3 牛学水平测试：累计完成次数 */
+  examAttempts: number;
+  /** v1.3 错题本：曾经答错过的题目 id（保留解析） */
+  examWrong: string[];
   settings: Settings;
 }
 

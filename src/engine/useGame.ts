@@ -125,6 +125,7 @@ export const ui = reactive({
   feedback: null as SelfStrategyFeedback | null,
   pendingFeedback: null as SelfStrategyFeedback | null,
   showExpansionHub: false,
+  showExam: false,
 });
 
 export interface SelfFeedbackDelta {
@@ -161,6 +162,9 @@ export function persistProfile(): void {
     achievements: [...profile.achievements],
     quotes: [...profile.quotes],
     expansions: [...profile.expansions],
+    examBest: profile.examBest,
+    examAttempts: profile.examAttempts,
+    examWrong: [...profile.examWrong],
     settings: { ...profile.settings },
   });
 }
@@ -847,6 +851,7 @@ export function closePanels(): void {
   ui.showSaveLoad = false;
   ui.showNamePrompt = false;
   ui.showExpansionHub = false;
+  ui.showExam = false;
 }
 
 /* ------------------------------ 云端存档码 ------------------------------ */

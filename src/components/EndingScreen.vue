@@ -13,10 +13,12 @@ import {
 } from '../engine/useGame';
 import { audio } from '../engine/audio';
 import DiagnosisModal from './DiagnosisModal.vue';
+import AfterwordModal from './AfterwordModal.vue';
 
 const ending = computed(() => config.endings.find((e) => e.id === state.endingId) ?? null);
 const endingIndex = computed(() => config.endings.findIndex((e) => e.id === state.endingId));
 const showDiagnosis = ref(false);
+const showAfterword = ref(false);
 
 onMounted(() => {
   // 结局片尾曲：无论从哪条线抵达，都用同一首温暖的钢琴为故事收尾。
@@ -91,10 +93,12 @@ function openGallery(): void {
           <button class="btn btn-paper" @click="toTitle">回到标题</button>
         </div>
         <div class="ending-link-row">
+          <button v-if="ending" class="btn btn-ghost" @click="showAfterword = true">阅读后日谈</button>
           <button class="btn btn-ghost" @click="openGallery">查看图鉴</button>
         </div>
       </div>
     </div>
     <DiagnosisModal v-if="showDiagnosis && ending" @close="showDiagnosis = false" />
+    <AfterwordModal v-if="showAfterword && ending" :ending-id="ending.id" @close="showAfterword = false" />
   </div>
 </template>

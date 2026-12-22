@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>牛之恋 v1.3 牛学水平测试 · 更新海报</title>
+<style>
+  :root{
+    --cream:#fff1df;
+    --gold:#f6d08e;
+    --gold2:#ffe9b6;
+    --rose:#ff7998;
+    --rose2:#ffb0be;
+    --cyan:#79e1ef;
+    --ink:#190812;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#070306}
+  body{
+    width:1080px;height:1920px;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    color:var(--cream);-webkit-font-smoothing:antialiased;
+  }
+  .poster{
+    position:relative;width:1080px;height:1920px;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(760px 650px at 92% 2%, rgba(224,70,112,.34), transparent 68%),
+      radial-gradient(700px 560px at 0% 34%, rgba(255,186,106,.12), transparent 72%),
+      radial-gradient(650px 560px at 82% 78%, rgba(130,92,231,.13), transparent 72%),
+      linear-gradient(158deg,#28101f 0%,#17070f 45%,#0b0409 100%);
+  }
+  .poster::before{
+    content:"";position:absolute;inset:26px;border:1.5px solid rgba(246,208,142,.32);border-radius:38px;
+    pointer-events:none;z-index:30;
+  }
+  .poster::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:29;opacity:.22;
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.024) 0 1px,transparent 1px 4px),
+      radial-gradient(circle at 20% 10%,rgba(255,255,255,.14) 0 1px,transparent 1.5px);
+    background-size:100% 4px,19px 19px;mix-blend-mode:screen;
+  }
+  .orb{position:absolute;border-radius:50%;pointer-events:none}
+  .orb1{width:470px;height:470px;right:-170px;top:-170px;border:1px solid rgba(255,205,145,.18);box-shadow:0 0 0 64px rgba(255,205,145,.025),0 0 0 130px rgba(255,205,145,.02)}
+  .orb2{width:300px;height:300px;left:-150px;top:700px;background:radial-gradient(circle,rgba(255,138,162,.13),transparent 68%)}
+  .watermark{position:absolute;right:-105px;bottom:170px;font-family:Georgia,serif;font-weight:900;font-size:350px;line-height:.8;letter-spacing:-.12em;color:rgba(255,192,160,.027);transform:rotate(-90deg);transform-origin:right bottom;pointer-events:none}
+  .corner-star{position:absolute;z-index:32;color:rgba(255,222,172,.8);font-size:26px;line-height:1}
+  .cs1{left:46px;top:40px}.cs2{right:46px;top:40px}.cs3{left:46px;bottom:40px}.cs4{right:46px;bottom:40px}
+
+  /* top bar */
+  .topbar{position:absolute;z-index:5;left:76px;right:76px;top:57px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand-mark{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:9px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-weight:800;font-size:19px;transform:rotate(45deg)}
+  .brand-mark span{transform:rotate(-45deg)}
+  .brand-copy{display:flex;flex-direction:column;gap:3px}
+  .brand-copy b{font-size:22px;letter-spacing:.18em;color:var(--gold2);font-weight:800}
+  .brand-copy small{font-size:15px;letter-spacing:.28em;color:#b98894;font-weight:700}
+  .version-pill{display:inline-flex;align-items:center;gap:12px;padding:11px 20px 11px 16px;border-radius:999px;background:linear-gradient(135deg,rgba(255,230,176,.18),rgba(255,123,156,.13));border:1px solid rgba(246,208,142,.46);color:var(--gold2);font-size:21px;font-weight:800;letter-spacing:.08em}
+  .version-pill i{display:block;width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 15px rgba(255,121,152,.9)}
+
+  /* hero */
+  .hero{position:absolute;z-index:4;left:0;right:0;top:124px;height:684px}
+  .hero-copy{position:absolute;left:78px;top:35px;width:560px}
+  .kicker{display:flex;align-items:center;gap:14px;color:var(--gold2);font-size:27px;font-weight:800;letter-spacing:.12em}
+  .kicker::before{content:"";width:45px;height:2px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+  .kicker em{font-style:normal;color:var(--rose2)}
+  h1{margin:20px 0 0;font-family:"STKaiti","KaiTi","Microsoft YaHei",serif;font-weight:900;font-size:136px;line-height:1.02;letter-spacing:.01em;white-space:nowrap}
+  h1 .l1{display:block;color:#fff1dd;text-shadow:0 12px 38px rgba(0,0,0,.3)}
+  h1 .l2{display:block;margin-top:2px;color:transparent;background:linear-gradient(110deg,#fff0c6 0%,#ffd283 26%,#ff96a4 62%,#ed557f 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:8px;filter:drop-shadow(0 12px 26px rgba(227,72,114,.2))}
+  .hero-sub{margin:18px 0 0;font-size:29px;line-height:1.55;font-weight:700;color:#f8dfd4;letter-spacing:.01em;white-space:nowrap}
+  .hero-sub b{color:var(--gold2);font-weight:800}
+  .hero-sub em{font-style:normal;color:#ffbbcb;font-weight:800}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+  .hero-tag{padding:7px 14px;border-radius:999px;border:1px solid rgba(246,208,142,.34);background:rgba(255,241,221,.055);font-size:20px;font-weight:700;color:#f5d9c7;letter-spacing:.035em}
+  .hero-tag.hot{border-color:rgba(255,138,164,.6);background:rgba(255,121,152,.12);color:#ffd0da}
+  .hero-quote{margin-top:18px;font-family:"KaiTi","STKaiti",serif;font-size:28px;font-weight:700;color:#dcae9f;letter-spacing:.065em}
+
+  .card-stack{position:absolute;right:64px;top:2px;width:360px;height:516px}
+  .card-glow{position:absolute;inset:28px 4px 8px;border-radius:50%;background:radial-gradient(circle,rgba(255,157,126,.34),transparent 68%);filter:blur(18px)}
+  .card-shadow{position:absolute;left:18px;top:20px;width:346px;height:470px;border-radius:27px;background:linear-gradient(150deg,#542447,#23112b);border:1px solid rgba(255,221,182,.34);transform:rotate(7deg);box-shadow:0 30px 55px rgba(0,0,0,.5)}
+  .card-front{position:absolute;left:0;top:0;width:360px;height:480px;padding:4px;border-radius:29px;background:linear-gradient(145deg,#fff0c4 0%,#ffb0a5 28%,#db5a82 63%,#f4c885 100%);box-shadow:0 36px 68px rgba(0,0,0,.58),0 0 56px rgba(255,120,151,.2);transform:rotate(-3deg)}
+  .card-front-inner{width:100%;height:100%;border-radius:25px;overflow:hidden;background:#1a0a1c}
+  .card-front img{display:block;width:100%;height:100%;object-fit:cover}
+  .card-sticker{position:absolute;z-index:6;left:-30px;top:-10px;transform:rotate(-7deg);padding:10px 16px;border-radius:8px;background:linear-gradient(135deg,#fff0c2,#ffc378);color:#3d1120;font-size:21px;font-weight:900;letter-spacing:.04em;box-shadow:0 8px 0 rgba(60,12,28,.5),0 18px 28px rgba(0,0,0,.28);border:1px solid rgba(255,250,225,.8);white-space:nowrap}
+  .card-sticker small{display:block;margin-top:2px;font-size:14px;font-weight:800;letter-spacing:.06em;opacity:.72}
+  .score-seal{position:absolute;z-index:7;right:-17px;bottom:10px;width:105px;height:105px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#ffe6a7 0%,#ffb07f 55%,#e95e7e 100%);border:2px solid #fff0c7;color:#431224;box-shadow:0 12px 28px rgba(0,0,0,.44);transform:rotate(8deg)}
+  .score-seal b{font-family:"KaiTi","STKaiti",serif;font-size:27px;font-weight:900;line-height:1.1}
+  .score-seal small{font-size:10px;font-weight:900;letter-spacing:.12em;margin-top:2px}
+  .card-under{position:absolute;left:0;bottom:-9px;width:360px;text-align:center;color:#d9b494;font-size:15px;font-weight:700;letter-spacing:.08em}
+
+  /* shared section header */
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+  .sec-kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:18px;font-weight:800;letter-spacing:.17em}
+  .sec-kicker::before{content:"✦";font-size:16px;color:var(--rose2)}
+  .sec-title{font-family:"KaiTi","STKaiti",serif;font-size:40px;font-weight:900;color:#fff0df;letter-spacing:.03em;line-height:1.25;margin-top:2px}
+  .sec-note{font-size:18px;color:#cba0a6;font-weight:600;letter-spacing:.025em;padding-bottom:4px;text-align:right;line-height:1.5}
+  .sec-note b{color:#ffd1da;font-weight:700}
+
+  /* three steps */
+  .steps{position:absolute;z-index:4;left:74px;right:74px;top:820px}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step-card{position:relative;height:154px;border-radius:20px;border:1px solid rgba(255,235,212,.15);background:linear-gradient(145deg,rgba(255,241,229,.075),rgba(255,241,229,.022));padding:15px 16px 13px 16px;overflow:hidden}
+  .step-card::after{content:"";position:absolute;right:-28px;top:-32px;width:115px;height:115px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,164,.14),transparent 70%)}
+  .step-top{display:flex;align-items:center;gap:10px}
+  .step-no{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,224,158,.22),rgba(255,125,152,.17));border:1px solid rgba(255,215,164,.34);color:#ffe2a8;font-family:Georgia,serif;font-size:16px;font-weight:900;letter-spacing:-.02em}
+  .step-card:nth-child(2) .step-no{color:#ffc1ce;border-color:rgba(255,154,175,.4)}
+  .step-card:nth-child(3) .step-no{color:#b6edf3;border-color:rgba(121,225,239,.38)}
+  .step-title{font-size:25px;font-weight:800;color:#fff1e2;letter-spacing:.025em;line-height:1.3}
+  .step-desc{margin-top:9px;color:#d4b0ac;font-size:17px;line-height:1.62;font-weight:500}
+  .step-desc b{color:#ffe0ba;font-weight:700}
+
+  /* grades */
+  .grades{position:absolute;z-index:4;left:74px;right:74px;top:1074px}
+  .grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 12px}
+  .grade{display:flex;align-items:center;justify-content:space-between;gap:8px;height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,233,205,.13);background:rgba(255,241,229,.04)}
+  .grade .name{display:flex;align-items:center;gap:8px;color:#fff2e4;font-size:21px;font-weight:800;letter-spacing:.025em;white-space:nowrap}
+  .grade .dot{width:8px;height:8px;border-radius:50%;background:var(--g,#ffd08a);box-shadow:0 0 9px var(--g,#ffd08a)}
+  .grade .range{font-size:16px;font-weight:700;color:var(--g,#ffd08a);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .grade.g1{--g:#ffd66d;border-color:rgba(255,214,109,.32);background:linear-gradient(90deg,rgba(255,214,109,.105),rgba(255,241,229,.025))}
+  .grade.g2{--g:#ff9eb1;border-color:rgba(255,158,177,.27)}
+  .grade.g3{--g:#86d8ff;border-color:rgba(134,216,255,.24)}
+  .grade.g4{--g:#bfa8ff;border-color:rgba(191,168,255,.24)}
+  .grade.g5{--g:#8fe4c4;border-color:rgba(143,228,196,.23)}
+  .grade.g6{--g:#ffc58d;border-color:rgba(255,197,141,.25)}
+
+  /* side updates */
+  .sides{position:absolute;z-index:4;left:74px;right:74px;top:1288px}
+  .sides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .side-card{height:220px;border-radius:21px;padding:15px 16px 13px;border:1px solid rgba(255,235,212,.15);background:linear-gradient(155deg,rgba(255,241,229,.07),rgba(255,241,229,.025));display:flex;flex-direction:column}
+  .side-top{display:flex;align-items:center;gap:11px}
+  .side-icon{flex:0 0 auto;width:45px;height:45px;border-radius:13px;display:grid;place-items:center;font-family:"KaiTi","STKaiti",serif;font-size:27px;font-weight:900;color:#fff4e6;border:1px solid rgba(255,235,205,.3)}
+  .side-card.wrong .side-icon{background:linear-gradient(150deg,rgba(92,213,168,.34),rgba(54,148,143,.12));color:#b6f6d4}
+  .side-card.after .side-icon{background:linear-gradient(150deg,rgba(255,174,144,.34),rgba(236,90,132,.16));color:#ffe1c0}
+  .side-card.fast .side-icon{background:linear-gradient(150deg,rgba(112,200,240,.32),rgba(153,115,244,.18));color:#d9edff}
+  .side-title{font-size:25px;font-weight:800;color:#fff1e2;line-height:1.25;letter-spacing:.025em}
+  .side-title small{display:block;margin-top:2px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.11em}
+  .side-desc{margin-top:10px;color:#d4b0ac;font-size:16.5px;line-height:1.65;font-weight:500}
+  .side-desc b{color:#ffe0c3;font-weight:700}
+  .side-chip{margin-top:auto;display:inline-flex;align-self:flex-start;padding:5px 9px;border-radius:5px;border:1px solid rgba(255,225,189,.18);background:rgba(255,241,229,.045);color:#e6c9b3;font-size:13px;font-weight:600;letter-spacing:.025em}
+
+  /* entry reminder */
+  .entry-banner{position:absolute;z-index:5;left:74px;right:74px;top:1612px;height:61px;border-radius:16px;border:1px solid rgba(255,211,151,.32);background:linear-gradient(90deg,rgba(255,197,125,.15),rgba(255,126,156,.09) 46%,rgba(255,241,229,.035));display:flex;align-items:center;justify-content:center;gap:11px;color:#f7dfd2;font-size:21px;font-weight:700;letter-spacing:.025em}
+  .entry-banner b{color:#ffe3aa;font-weight:900}
+  .entry-banner i{font-style:normal;color:#ff92a9;font-weight:800}
+  .entry-banner small{font-size:17px;color:#d4b0ac;font-weight:500;margin-left:5px}
+  .entry-pin{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:linear-gradient(145deg,#ffe8b4,#ffbc81);color:#3c1220;font-weight:900;font-family:"KaiTi",serif;font-size:18px;transform:rotate(-4deg);margin-right:-1px}
+
+  /* footer */
+  .footer{position:absolute;z-index:5;left:74px;right:74px;bottom:54px;height:166px;border-radius:28px;border:1px solid rgba(246,208,142,.3);background:linear-gradient(110deg,rgba(255,231,195,.115),rgba(255,138,165,.06) 48%,rgba(255,255,255,.025));box-shadow:0 18px 38px rgba(0,0,0,.26);display:flex;align-items:center;gap:22px;padding:17px 24px 17px 19px}
+  .qr-box{flex:0 0 auto;width:132px;height:132px;background:#fff4e5;border-radius:14px;padding:9px;box-shadow:inset 0 0 0 1px rgba(86,28,44,.12)}
+  .qr-box img{display:block;width:100%;height:100%}
+  .footer-copy{flex:1 1 auto;min-width:0}
+  .cta-top{display:flex;align-items:baseline;gap:13px}
+  .cta-top b{font-size:38px;font-weight:900;letter-spacing:.055em;color:#fff0df;white-space:nowrap}
+  .cta-top span{font-size:20px;color:#ffd3dd;font-weight:700;letter-spacing:.025em;white-space:nowrap}
+  .url-row{margin-top:5px;display:flex;align-items:center;gap:10px}
+  .url-row .dot{width:8px;height:8px;border-radius:50%;background:#8ce4b0;box-shadow:0 0 10px rgba(140,228,176,.7)}
+  .url-row .url{font-family:"Consolas","SFMono-Regular","Microsoft YaHei",monospace;font-size:27px;font-weight:700;letter-spacing:.01em;color:var(--gold2)}
+  .footer-tip{margin-top:7px;font-size:18px;color:#d8b3ad;font-weight:600;line-height:1.45;white-space:nowrap}
+  .footer-tip b{color:#ffd6de;font-weight:700}
+  .footer-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-left:15px;border-left:1px solid rgba(246,208,142,.23)}
+  .foot-pill{padding:6px 11px;border-radius:6px;border:1px solid rgba(255,223,190,.22);background:rgba(255,245,231,.055);font-size:16px;color:#f0d3c2;font-weight:700;white-space:nowrap;letter-spacing:.03em}
+  .node-line{font-size:14px;color:#a77e88;font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="watermark">TEST</div>
+  <i class="corner-star cs1">✦</i><i class="corner-star cs2">✦</i><i class="corner-star cs3">✦</i><i class="corner-star cs4">✦</i>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><span>M</span></div>
+      <div class="brand-copy"><b>MOO PICTURES · 牛之恋</b><small>CAMPUS HEARTBEAT STORY</small></div>
+    </div>
+    <div class="version-pill"><i></i>v1.3 大更新 · 现在开考</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">牛学水平测试 <em>· 现已上线</em></div>
+      <h1><span class="l1">你有多懂</span><span class="l2">牛主任？</span></h1>
+      <p class="hero-sub"><b>30 道题库</b>随机抽 12 题，<br />答完直接出你的牛学等级。<br /><em>答错当场解析，自动收进错题本。</em></p>
+      <div class="hero-tags">
+        <span class="hero-tag hot">成绩诊断书</span>
+        <span class="hero-tag">错题本 / 解析</span>
+        <span class="hero-tag">10 篇结局后日谈</span>
+      </div>
+      <div class="hero-quote">“他没变，是你越来越懂牛学了。”</div>
+    </div>
+
+    <div class="card-stack">
+      <div class="card-glow"></div>
+      <div class="card-shadow"></div>
+      <div class="card-sticker">成绩诊断书<small>1080×1440 PNG · 可存图可复制</small></div>
+      <div class="card-front">
+        <div class="card-front-inner"><img src="assets/exam-v13-perfect.png" alt="" /></div>
+      </div>
+      <div class="card-under">真实生成预览 · 12 / 12 · 牛学博士后</div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="sec-head">
+      <div><div class="sec-kicker">HOW IT WORKS · 考试流程</div><div class="sec-title">三步入考场</div></div>
+      <div class="sec-note"><b>每次随机组卷</b> · 选完即锁题 · 答错自动收录</div>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <div class="step-top"><span class="step-no">01</span><span class="step-title">随机抽 12 题</span></div>
+        <div class="step-desc">五大分类各抽 2 题，再随机补 2 题。脑内滤镜、手机考古、结局鉴定全都有。</div>
+      </article>
+      <article class="step-card">
+        <div class="step-top"><span class="step-no">02</span><span class="step-title">当场判卷 + 解析</span></div>
+        <div class="step-desc">答对拿<b>牛学认证</b>，答错滤镜碎裂。正确答案、脑内解析和剧情原句立刻讲透。</div>
+      </article>
+      <article class="step-card">
+        <div class="step-top"><span class="step-no">03</span><span class="step-title">领取成绩诊断书</span></div>
+        <div class="step-desc">等级、正确率、五类表现、最高连对全上卡。可存图、可复制文案，直接发群对答案。</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="grades">
+    <div class="sec-head">
+      <div><div class="sec-kicker">GRADE SYSTEM · 六档牛学等级</div><div class="sec-title">你能考上哪一档？</div></div>
+      <div class="sec-note">满分 12 题 · <b>就算 0 分也有称号</b></div>
+    </div>
+    <div class="grade-grid">
+      <div class="grade g1"><span class="name"><i class="dot"></i>牛学博士后</span><span class="range">12 / 12</span></div>
+      <div class="grade g2"><span class="name"><i class="dot"></i>牛学教授</span><span class="range">10–11</span></div>
+      <div class="grade g3"><span class="name"><i class="dot"></i>护短科主任</span><span class="range">8–9</span></div>
+      <div class="grade g4"><span class="name"><i class="dot"></i>牛学在读研究生</span><span class="range">6–7</span></div>
+      <div class="grade g5"><span class="name"><i class="dot"></i>正常人类观察员</span><span class="range">4–5</span></div>
+      <div class="grade g6"><span class="name"><i class="dot"></i>反滤镜特级教师</span><span class="range">0–3</span></div>
+    </div>
+  </section>
+
+  <section class="sides">
+    <div class="sec-head">
+      <div><div class="sec-kicker">ALSO IN v1.3 · 同场加映</div><div class="sec-title">一张卷子之外，还有三件新东西。</div></div>
+      <div class="sec-note">入口都在 <b>结局图鉴</b></div>
+    </div>
+    <div class="sides-grid">
+      <article class="side-card wrong">
+        <div class="side-top"><div class="side-icon">错</div><div class="side-title">错题本 · 全解析<small>WRONG BOOK</small></div></div>
+        <div class="side-desc">答错自动收录：原题、正确答案、<b>牛主任脑内解析</b>和剧情原句都留下。首页、成绩页随时复习。</div>
+        <span class="side-chip">错过的题，一直帮你记着</span>
+      </article>
+      <article class="side-card after">
+        <div class="side-top"><div class="side-icon">后</div><div class="side-title">10 篇结局后日谈<small>AFTERWORD</small></div></div>
+        <div class="side-desc">通关后解锁“后来呢”：从《PDF 的售后服务》到《照完镜子以后》。<b>老玩家直接读</b>，不用重走主线。</div>
+        <span class="side-chip">结局卡片 · 图鉴 · 结算页都能直达</span>
+      </article>
+      <article class="side-card fast">
+        <div class="side-top"><div class="side-icon">快</div><div class="side-title">性能再优化<small>LOAD ON DEMAND</small></div></div>
+        <div class="side-desc">结局页、图鉴、扩展包、牛学测试与分享卡<b>全部按需加载</b>。主入口 JS 比 v1.2 更小，旧手机更友好。</div>
+        <span class="side-chip">重型模块只在打开时下载</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="entry-banner">
+    <span class="entry-pin">考</span>
+    <span>入口：<b>结局图鉴 → 牛学水平测试</b></span>
+    <i>·</i><span>通关任意结局解锁</span>
+    <small>不占主页 · 不碰主线存档</small>
+  </div>
+
+  <footer class="footer">
+    <div class="qr-box"><img src="assets/qr-server.svg" alt="扫码打开牛之恋完整版" /></div>
+    <div class="footer-copy">
+      <div class="cta-top"><b>扫码开考</b><span>老玩家：去结局图鉴开考</span></div>
+      <div class="url-row"><span class="dot"></span><span class="url">http://124.221.0.97:8787/</span></div>
+      <div class="footer-tip"><b>免费网页版</b> · 手机电脑都能玩 · 原剧情与旧存档全兼容</div>
+    </div>
+    <div class="footer-side">
+      <span class="foot-pill">30 题题库 · 12 题/卷</span>
+      <span class="foot-pill">10 个结局 · 10 篇后日谈</span>
+      <span class="node-line">镜像站 x1m233.github.io</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

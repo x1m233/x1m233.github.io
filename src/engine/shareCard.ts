@@ -4,8 +4,12 @@ const W = 1080;
 const H = 1440;
 const SERIF = '"Songti SC","STSong","Noto Serif SC","SimSun","Microsoft YaHei",serif';
 const SANS = '"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif';
+export const CARD_W = W;
+export const CARD_H = H;
+export const CARD_SERIF = SERIF;
+export const CARD_SANS = SANS;
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
+export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
   const radius = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
   ctx.moveTo(x + radius, y);
@@ -40,7 +44,7 @@ function tokenize(paragraph: string): string[] {
   return tokens;
 }
 
-function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, balance = false): string[] {
+export function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, balance = false): string[] {
   const tokens = tokenize(text.replace(/\n/g, ''));
   const lines: string[] = [];
   let line = '';
@@ -83,7 +87,7 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
   return lines;
 }
 
-function drawLinesCentered(
+export function drawLinesCentered(
   ctx: CanvasRenderingContext2D,
   lines: string[],
   centerX: number,

@@ -182,7 +182,7 @@ try {
     await page.getByRole('button', { name: '结局图鉴' }).click();
     await page.locator('.gallery-panel').waitFor({ state: 'visible' });
     const tabs = (await page.locator('.gallery-panel .tab-btn').allInnerTexts()).map((t) => t.replace(/\s+/g, ''));
-    assert(tabs.length === 4 && tabs.some((t) => t.includes('牛言牛语')), `gallery exposes the new 牛言牛语 tab (${tabs.join(' | ')})`);
+    assert(tabs.length === 5 && tabs.some((t) => t.includes('牛言牛语')) && tabs.some((t) => t.includes('后日谈')), `gallery exposes 牛言牛语 and later-added tabs (${tabs.join(' | ')})`);
     assert((await page.locator('.route-chip').count()) === 8, 'ending clue map renders 全部 + seven routes');
     assert((await page.locator('.ending-gallery-item.locked .ending-clue').first().innerText()).includes('线索'), 'locked endings now show directional clues');
     await page.screenshot({ path: path.join(outDir, 'gallery-route-map.png') });
