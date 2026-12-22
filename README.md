@@ -98,6 +98,7 @@ npm start          # 生产模式，http://localhost:8787
 | `URL=http://127.0.0.1:8791/ node scripts/verify-v14.mjs` | v1.4 专项验收：动态封面三张自动轮播与性能模式暂停、主页与结局页更多模式入口、hub 四模式跳转、小杨陪看真实剧情弹幕/开关/清理/性能静置、手机考古 8 App 20 线索全量点开与持久化、手机视口无溢出 |
 | `node scripts/render-poster.mjs` | 把 `poster/update-v1.2.html` 渲染为 1080×1920 的 v1.2 更新海报（`poster/` 与 `public/poster-v1.2.png`） |
 | `node scripts/render-poster-v13.mjs` | 把 `poster/update-v1.3.html` 渲染为 1080×1920 的 v1.3 牛学水平测试海报（`poster/` 与 `public/poster-v1.3.png`，二维码指向 Node 主服务器） |
+| `node scripts/render-poster-v14.mjs` | 把 `poster/update-v1.4.html` 渲染为 1080×1920 的 v1.4 动态封面 / 更多模式海报（`poster/` 与 `public/poster-v1.4.png`，二维码指向 Node 主服务器） |
 | `powershell -ExecutionPolicy Bypass -File scripts\deploy-windows.ps1` | 一键部署到云服务器（详见 `docs/DEPLOY.md`） |
 | 推送到 `main` | GitHub Actions 自动部署静态站到 <https://x1m233.github.io/>（工作流见 `.github/workflows/pages.yml`） |
 
