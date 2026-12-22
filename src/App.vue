@@ -5,6 +5,7 @@ import GameScreen from './components/GameScreen.vue';
 import SettingsPanel from './components/SettingsPanel.vue';
 import SaveLoadPanel from './components/SaveLoadPanel.vue';
 import OpeningIntro from './components/OpeningIntro.vue';
+import WatchDanmaku from './components/WatchDanmaku.vue';
 import { deviceKind, layout, profile, state, ui } from './engine/useGame';
 import { initOpening, opening } from './engine/opening';
 
@@ -15,6 +16,8 @@ const GalleryPanel = defineAsyncComponent(() => import('./components/GalleryPane
 const ExpansionHub = defineAsyncComponent(() => import('./components/ExpansionHub.vue'));
 const ExpansionInterlude = defineAsyncComponent(() => import('./components/ExpansionInterlude.vue'));
 const NiuExam = defineAsyncComponent(() => import('./components/NiuExam.vue'));
+const MoreModesHub = defineAsyncComponent(() => import('./components/MoreModesHub.vue'));
+const PhoneArchaeology = defineAsyncComponent(() => import('./components/PhoneArchaeology.vue'));
 
 initOpening(profile.settings.performanceMode);
 
@@ -44,8 +47,11 @@ const deviceClass = computed(() => [
       <SaveLoadPanel v-if="ui.showSaveLoad" />
       <ExpansionHub v-if="ui.showExpansionHub" />
       <NiuExam v-if="ui.showExam" @close="ui.showExam = false" />
+      <MoreModesHub v-if="ui.showMoreModes" />
+      <PhoneArchaeology v-if="ui.showPhoneArch" @close="ui.showPhoneArch = false" />
       <OpeningIntro v-if="opening.active" />
       <ExpansionInterlude v-if="state.expansionId" />
+      <WatchDanmaku v-if="profile.settings.xiaoyangWatch" />
       <Transition name="toast">
         <div v-if="ui.toast" :key="ui.toastSeq" class="toast">{{ ui.toast }}</div>
       </Transition>

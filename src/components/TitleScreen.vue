@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
-import { config, continueGame, profile, startNew, ui } from '../engine/useGame';
+import { config, continueGame, openMoreModes, profile, startNew, ui } from '../engine/useGame';
 import { audio } from '../engine/audio';
 import { loadAuto } from '../engine/storage';
 import type { OpeningPhase } from '../engine/opening';
+import DynamicCover from './DynamicCover.vue';
 
 const props = defineProps<{
   introActive?: boolean;
@@ -80,6 +81,11 @@ function openLoad(): void {
   ui.showSaveLoad = true;
 }
 
+function onMoreModesClick(): void {
+  audio.unlock();
+  openMoreModes();
+}
+
 </script>
 
 <template>
@@ -125,6 +131,14 @@ function openLoad(): void {
         <button class="e-btn-continue" type="button" :disabled="!hasSave" @click="onContinue">
           <span>继续游戏</span><small>{{ hasSave ? '继续上次进度' : '暂无存档' }}</small>
         </button>
+        <button class="e-btn-more-modes" type="button" @click="onMoreModesClick">
+          <span class="e-more-flag">v1.4</span>
+          <span class="e-more-copy">
+            <b>更多模式</b>
+            <small>小杨陪看 · 手机考古 · 牛学测试 · 番外影像</small>
+          </span>
+          <span class="e-more-arrow" aria-hidden="true">▶</span>
+        </button>
         <div class="e-mini-links">
           <button type="button" @click="openLoad">读档</button><i>·</i>
           <button type="button" @click="openGallery">结局图鉴</button><i>·</i>
@@ -153,13 +167,9 @@ function openLoad(): void {
         <div class="e-ribbon">自封男主角<b>·</b>牛皓轩</div>
         <div class="e-frame">
           <div class="e-frame-inner">
-            <img v-if="warmTitleAssets" src="/assets/images/title/e_hero.webp" alt="" draggable="false" fetchpriority="high" decoding="async" />
+            <DynamicCover :ready="warmTitleAssets" :paused="introActive || profile.settings.performanceMode" />
             <span class="e-corner-star cs1">✦</span><span class="e-corner-star cs2">♡</span
             ><span class="e-corner-star cs3">✧</span>
-            <div class="e-frame-caption">
-              <div class="e-quote">“她说让我继续追。”</div>
-              <span class="e-by">—— 牛皓轩 · 自我攻略第 37 天</span>
-            </div>
           </div>
         </div>
       </div>

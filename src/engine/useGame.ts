@@ -17,6 +17,7 @@ import { detectDevice } from './device';
 import { EXPANSIONS, findExpansion, type ExpansionDef } from './expansions';
 import { quotesForEnding, quotesInText, type QuoteEntry } from './quotes';
 import { apiEndpoint } from './runtime';
+import { findWatchComment } from './watchComments';
 import {
   deleteSnapshot,
   loadAuto,
@@ -111,6 +112,7 @@ export const state = reactive({
   fxSeq: 0,
   expansionId: null as string | null,
   expansionMode: 'story' as 'story' | 'archive',
+  watchBullets: [] as WatchBullet[],
 });
 
 export const ui = reactive({
@@ -126,6 +128,8 @@ export const ui = reactive({
   pendingFeedback: null as SelfStrategyFeedback | null,
   showExpansionHub: false,
   showExam: false,
+  showMoreModes: false,
+  showPhoneArch: false,
 });
 
 export interface SelfFeedbackDelta {
@@ -140,6 +144,53 @@ export interface SelfStrategyFeedback {
   accent: string;
   deltas: SelfFeedbackDelta[];
   phase: string;
+}
+
+export interface WatchBullet {
+  id: number;
+  speaker: string;
+  text: string;
+  tone: 'snark' | 'tea' | 'shout' | 'serious';
+  lane: number;
+  duration: number;
+}
+
+let watchBulletSeq = 0;
+const watchBulletTimers = new Map<number, number>();
+
+export function removeWatchBullet(id: number): void {
+  const timer = watchBulletTimers.get(id);
+  if (timer !== undefined) {
+    window.clearTimeout(timer);
+    watchBulletTimers.delete(id);
+  }
+  const idx = state.watchBullets.findIndex((b) => b.id === id);
+  if (idx >= 0) state.watchBullets.splice(idx, 1);
+}
+
+export function clearWatchBullets(): void {
+  for (const timer of watchBulletTimers.values()) window.clearTimeout(timer);
+  watchBulletTimers.clear();
+  state.watchBullets.splice(0, state.watchBullets.length);
+}
+
+function emitWatchComment(text: string): void {
+  if (!profile.settings.xiaoyangWatch) return;
+  const comment = findWatchComment(text);
+  if (!comment) return;
+  const id = ++watchBulletSeq;
+  const duration = Math.min(11500, 7600 + Array.from(comment.text).length * 75);
+  state.watchBullets.push({
+    id,
+    speaker: comment.speaker,
+    text: comment.text,
+    tone: comment.tone,
+    lane: (watchBulletSeq - 1) % 3,
+    duration,
+  });
+  if (state.watchBullets.length > 5) removeWatchBullet(state.watchBullets[0]!.id);
+  const timer = window.setTimeout(() => removeWatchBullet(id), duration + 450);
+  watchBulletTimers.set(id, timer);
 }
 
 /* ------------------------------ 小工具 ------------------------------ */
@@ -165,6 +216,7 @@ export function persistProfile(): void {
     examBest: profile.examBest,
     examAttempts: profile.examAttempts,
     examWrong: [...profile.examWrong],
+    phoneClues: [...profile.phoneClues],
     settings: { ...profile.settings },
   });
 }
@@ -172,6 +224,7 @@ export function persistProfile(): void {
 export function updateSettings(patch: Partial<Settings>): void {
   Object.assign(profile.settings, patch);
   if ('performanceMode' in patch) applyPerformanceMode();
+  if ('xiaoyangWatch' in patch && !profile.settings.xiaoyangWatch) clearWatchBullets();
   audio.setVolumes(profile.settings.bgmVolume, profile.settings.sfxVolume);
   persistProfile();
 }
@@ -202,7 +255,43 @@ export function openExpansionHub(): void {
   ui.showGallery = false;
   ui.showBacklog = false;
   ui.showSaveLoad = false;
+  ui.showMoreModes = false;
+  ui.showExam = false;
   ui.showExpansionHub = true;
+}
+
+/* ------------------------------ 更多模式中心（v1.4） ------------------------------ */
+
+export function openMoreModes(): void {
+  ui.showSettings = false;
+  ui.showGallery = false;
+  ui.showBacklog = false;
+  ui.showSaveLoad = false;
+  ui.showExpansionHub = false;
+  ui.showExam = false;
+  ui.showPhoneArch = false;
+  ui.showMoreModes = true;
+}
+
+export function closeMoreModes(): void {
+  ui.showMoreModes = false;
+}
+
+export function openExamFromModes(): void {
+  ui.showMoreModes = false;
+  ui.showExam = true;
+}
+
+export function openPhoneArchaeology(): void {
+  ui.showMoreModes = false;
+  ui.showGallery = false;
+  ui.showExpansionHub = false;
+  ui.showExam = false;
+  ui.showPhoneArch = true;
+}
+
+export function closePhoneArchaeology(): void {
+  ui.showPhoneArch = false;
 }
 
 export function closeExpansionHub(): void {
@@ -581,6 +670,7 @@ function runLoop(): void {
         state.choices = [];
         state.mode = 'say';
         collectQuotesFromText(state.current.text);
+        emitWatchComment(state.current.text);
         persistAutoNow();
         return;
       }
@@ -609,6 +699,7 @@ function runLoop(): void {
         state.mode = 'ending';
         state.auto = false;
         state.skip = false;
+        clearWatchBullets();
         unlockEnding(ins.id);
         return;
       case 'phone': {
@@ -734,6 +825,7 @@ export function startNew(name?: string): void {
   state.phoneResult = null;
   state.expansionId = null;
   playedExpansionsInRun.clear();
+  clearWatchBullets();
   clearFeedback();
   if (chapterTimer !== undefined) window.clearTimeout(chapterTimer);
   audio.stopBgm();
@@ -782,6 +874,7 @@ export function loadSnapshot(snap: SnapshotState | null): boolean {
   state.phoneResult = null;
   state.expansionId = null;
   playedExpansionsInRun.clear();
+  clearWatchBullets();
   clearFeedback();
   state.screen = 'game';
   closePanels();
@@ -814,6 +907,7 @@ export function backToTitle(): void {
   state.phoneResult = null;
   state.expansionId = null;
   playedExpansionsInRun.clear();
+  clearWatchBullets();
   clearFeedback();
   audio.stopBgm();
   closePanels();
@@ -852,6 +946,8 @@ export function closePanels(): void {
   ui.showNamePrompt = false;
   ui.showExpansionHub = false;
   ui.showExam = false;
+  ui.showMoreModes = false;
+  ui.showPhoneArch = false;
 }
 
 /* ------------------------------ 云端存档码 ------------------------------ */

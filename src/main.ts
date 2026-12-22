@@ -9,6 +9,7 @@ import './styles/upgrade.css';
 import './styles/performance.css';
 import './styles/expansion.css';
 import './styles/exam.css';
+import './styles/v14.css';
 
 document.title = `${config.meta.title}${config.meta.subtitle ? ' · ' + config.meta.subtitle : ''}`;
 

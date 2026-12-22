@@ -235,6 +235,8 @@ export interface Settings {
   performanceMode: boolean;
   /** 主线经过扩展包锚点时自动插入真实影像番外；关闭后仍可从标题页扩展包入口直接观看 */
   expansionInterludes: boolean;
+  /** v1.4 小杨陪看弹幕：开启后名场面飘过小杨/阿凯的新吐槽，不改原剧情 */
+  xiaoyangWatch: boolean;
 }
 
 export interface ProfileData {
@@ -252,6 +254,8 @@ export interface ProfileData {
   examAttempts: number;
   /** v1.3 错题本：曾经答错过的题目 id（保留解析） */
   examWrong: string[];
+  /** v1.4 牛主任的手机考古：已发现的线索 id */
+  phoneClues: string[];
   settings: Settings;
 }
 

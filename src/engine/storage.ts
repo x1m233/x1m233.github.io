@@ -16,6 +16,7 @@ export const defaultSettings: Settings = {
   displayMode: 'auto',
   performanceMode: false,
   expansionInterludes: true,
+  xiaoyangWatch: false,
 };
 
 export function defaultProfile(): ProfileData {
@@ -29,6 +30,7 @@ export function defaultProfile(): ProfileData {
     examBest: 0,
     examAttempts: 0,
     examWrong: [],
+    phoneClues: [],
     settings: { ...defaultSettings },
   };
 }
@@ -65,6 +67,7 @@ function normalizeProfile(raw: unknown): ProfileData {
   p.examBest = typeof r.examBest === 'number' && Number.isFinite(r.examBest) ? Math.max(0, Math.min(12, Math.round(r.examBest))) : 0;
   p.examAttempts = typeof r.examAttempts === 'number' && Number.isFinite(r.examAttempts) ? Math.max(0, Math.round(r.examAttempts)) : 0;
   p.examWrong = strings(r.examWrong);
+  p.phoneClues = strings(r.phoneClues);
   const s = r.settings as Record<string, unknown> | undefined;
   if (s && typeof s === 'object') {
     const num = (v: unknown, fallback: number, min: number, max: number) =>
@@ -78,6 +81,7 @@ function normalizeProfile(raw: unknown): ProfileData {
       s.displayMode === 'portrait' || s.displayMode === 'landscape' ? s.displayMode : 'auto';
     p.settings.performanceMode = s.performanceMode === true;
     p.settings.expansionInterludes = s.expansionInterludes !== false;
+    p.settings.xiaoyangWatch = s.xiaoyangWatch === true;
   }
   return p;
 }

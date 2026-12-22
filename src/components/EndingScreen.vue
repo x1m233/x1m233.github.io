@@ -5,6 +5,7 @@ import {
   bgSrcFor,
   cgSrcFor,
   config,
+  openMoreModes,
   profile,
   startNew,
   state,
@@ -56,6 +57,11 @@ function toTitle(): void {
 function openGallery(): void {
   ui.showGallery = true;
 }
+
+function openModes(): void {
+  audio.unlock();
+  openMoreModes();
+}
 </script>
 
 <template>
@@ -89,8 +95,15 @@ function openGallery(): void {
 
         <div class="ending-actions">
           <button v-if="ending" class="btn btn-primary" @click="showDiagnosis = true">领取结局诊断书</button>
-          <button class="btn btn-paper" @click="again">再走一遍</button>
-          <button class="btn btn-paper" @click="toTitle">回到标题</button>
+          <button class="btn ending-more-btn" @click="openModes">
+            <span class="ending-more-seal">多</span>
+            <span class="ending-more-copy"><b>更多模式</b><small>小杨陪看 · 手机考古 · 牛学测试</small></span>
+            <i aria-hidden="true">→</i>
+          </button>
+          <div class="ending-pair">
+            <button class="btn btn-paper" @click="again">再走一遍</button>
+            <button class="btn btn-paper" @click="toTitle">回到标题</button>
+          </div>
         </div>
         <div class="ending-link-row">
           <button v-if="ending" class="btn btn-ghost" @click="showAfterword = true">阅读后日谈</button>
